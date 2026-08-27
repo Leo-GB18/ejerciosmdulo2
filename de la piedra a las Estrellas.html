@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. STONE - De la Piedra a las Estrellas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=VT323&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            800: '#23282f',
+                            850: '#191d23',
+                            900: '#111418',
+                            950: '#0a0c0f',
+                        },
+                        jungle: {
+                            800: '#1b2e23',
+                            700: '#254433',
+                            600: '#345e47',
+                            400: '#52966f',
+                            accent: '#65be87',
+                        },
+                        earth: {
+                            parchment: '#e5d5be',
+                            bark: '#3d2b1f',
+                            terracotta: '#c86432',
+                            amber: '#df8a28',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['VT323', 'monospace'],
+                        gothic: ['UnifrakturMaguntia', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0c0e12;
+            color: #d8cebe;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(27, 46, 35, 0.4) 0%, transparent 80%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z' fill='%23222831' fill-opacity='0.15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Custom Primitive Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111418;
+            border-left: 1px solid #23282f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #345e47;
+            border-radius: 4px;
+            border: 2px solid #111418;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52966f;
+        }
+
+        /* Stone Tablet Look */
+        .stone-tablet {
+            background: linear-gradient(145deg, #1d222a 0%, #13171d 100%);
+            border: 2px solid #353e4a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .stone-tablet::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 4px);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Primitive Parchment Look */
+        .parchment-card {
+            background-color: #201a14;
+            background-image: linear-gradient(to bottom, #261f18, #1a140e);
+            border: 2px solid #543f2e;
+            color: #e5d5be;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+
+        /* Petrified Cracking Overlay Effect */
+        .petrified-stone {
+            filter: grayscale(90%) contrast(140%) brightness(70%);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        .petrified-stone:hover {
+            filter: grayscale(0%) contrast(100%) brightness(100%);
+        }
+
+        /* Torchlight Glow */
+        .torch-glow {
+            box-shadow: 0 0 25px rgba(223, 138, 40, 0.25), inset 0 0 15px rgba(223, 138, 40, 0.15);
+        }
+
+        .emerald-glow {
+            box-shadow: 0 0 25px rgba(101, 190, 135, 0.25), inset 0 0 15px rgba(101, 190, 135, 0.15);
+        }
+
+        .text-stone-carved {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(101, 190, 135, 0.3);
+        }
+
+        /* Vine border decoration */
+        .vine-border {
+            border-image: linear-gradient(to bottom, #345e47, #543f2e, #345e47) 1;
+        }
+
+        @keyframes torchFlicker {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 0.75; transform: scale(0.98); }
+            75% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .animate-torch {
+            animation: torchFlicker 3s infinite ease-in-out;
+        }
+
+        @keyframes leafFloat {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .leaf-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: leafFloat 12s linear infinite;
+        }
+
+        /* Cracked statue animation */
+        .stone-shatter {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-3px, 3px) rotate(-1deg); }
+            40% { transform: translate(3px, -2px) rotate(1deg); }
+            60% { transform: translate(-2px, -3px) rotate(-1deg); }
+            80% { transform: translate(2px, 2px) rotate(1deg); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-earth-terracotta selection:text-white">
+
+    <!-- Ambient Canvas for Embers and Leaves -->
+    <canvas id="ambient-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- TOP PRIMITIVE HEADER -->
+    <header class="sticky top-0 z-50 bg-stone-900/90 backdrop-blur-md border-b-2 border-earth-bark px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-lg bg-earth-bark border-2 border-earth-terracotta flex items-center justify-center text-earth-amber text-2xl shadow-lg group-hover:rotate-6 transition-transform">
+                    🗿
+                </div>
+                <div>
+                    <span class="font-cinzel font-black text-2xl tracking-wider text-earth-parchment group-hover:text-jungle-accent transition-colors">
+                        Dr. <span class="text-earth-terracotta">STONE</span>
+                    </span>
+                    <span class="block text-[10px] font-mono text-jungle-accent tracking-widest uppercase">
+                        🌿 De la Piedra a las Estrellas — Año 5,738 D.C.
+                    </span>
+                </div>
+            </a>
+
+            <!-- Rustic Nav Links -->
+            <nav class="hidden md:flex items-center gap-6 font-cinzel text-xs tracking-widest uppercase text-earth-parchment">
+                <a href="#despertar" class="hover:text-jungle-accent transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-gem text-earth-terracotta"></i> Despertar
+                </a>
+                <a href="#historia" class="hover:text-jungle-accent transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-scroll text-earth-amber"></i> Leyenda
+                </a>
+                <a href="#arbol-tecnologia" class="hover:text-jungle-accent transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-hammer text-jungle-accent"></i> Artesanía
+                </a>
+                <a href="#mapa" class="hover:text-jungle-accent transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot text-earth-terracotta"></i> Mapa
+                </a>
+                <a href="#personajes" class="hover:text-jungle-accent transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-users text-earth-amber"></i> Habitantes
+                </a>
+                <a href="#cronologia" class="hover:text-jungle-accent transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-hourglass-half text-jungle-accent"></i> Eras
+                </a>
+            </nav>
+
+            <!-- Mode Controls -->
+            <div class="flex items-center gap-3">
+                <!-- Environment Toggle -->
+                <button onclick="toggleAtmosphere()" id="env-btn" class="px-3 py-1.5 rounded-lg border-2 border-earth-bark bg-stone-850 hover:bg-stone-800 text-xs font-cinzel text-earth-amber transition-all flex items-center gap-2" title="Cambiar clima del mundo">
+                    <i class="fa-solid fa-fire animate-torch text-earth-terracotta"></i>
+                    <span id="env-btn-text" class="hidden sm:inline">Noche de Antorchas</span>
+                </button>
+                <!-- Sound Effect Trigger -->
+                <button onclick="playPrimitiveSFX('crack')" class="p-2 rounded-lg bg-earth-bark border border-earth-terracotta text-earth-parchment hover:text-earth-amber transition-all" title="Sonido de Piedra">
+                    <i class="fa-solid fa-drum"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: INTERACTIVE AWAKENING -->
+    <section id="despertar" class="relative min-h-[92vh] flex items-center justify-center px-4 py-16 overflow-hidden z-10">
+        <!-- Torchlights Ambient Glow -->
+        <div class="absolute top-10 left-10 w-72 h-72 bg-earth-terracotta/20 rounded-full blur-3xl pointer-events-none animate-torch"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-jungle-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto text-center space-y-8 relative">
+            
+            <!-- Primitive Badge -->
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full parchment-card text-earth-amber text-xs font-cinzel font-bold tracking-widest uppercase">
+                <i class="fa-solid fa-skull text-earth-terracotta"></i>
+                3,700 AÑOS TRAS LA GRANDE PETRIFICACIÓN
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black font-cinzel tracking-tight text-earth-parchment leading-tight text-stone-carved">
+                DE LA PIEDRA A LAS ESTRELLAS <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-jungle-accent via-earth-amber to-earth-terracotta">
+                   
+                </span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg font-sans leading-relaxed">
+                Toda la humanidad ha sido convertida en piedra por una enigmática luz verde. Sin computadoras, sin electricidad y sin herramientas modernas: solo el genio científico de <strong class="text-jungle-accent">Senku Ishigami</strong> y la fuerza bruta de sus aliados reencenderán el fuego del conocimiento.
+            </p>
+
+            <!-- INTERACTIVE STATUE CRACKING MINI-GAME -->
+            <div class="stone-tablet p-6 rounded-2xl max-w-2xl mx-auto border-2 border-earth-bark torch-glow">
+                <h3 class="font-cinzel text-earth-amber font-bold text-sm uppercase tracking-widest mb-2 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-hand-fist text-earth-terracotta"></i> Mini-Juego: Despetrifica la Estatua
+                </h3>
+                <p class="text-xs text-slate-400 mb-4">
+                    Toca la estatua pétrea repetidamente para romper la capa de piedra usando el fluido milagroso.
+                </p>
+
+                <!-- Interactive Statue Container -->
+                <div id="statue-container" onclick="crackStatue()" class="relative w-48 h-64 mx-auto bg-stone-900 rounded-xl border-2 border-stone-800 flex flex-col items-center justify-center cursor-pointer select-none overflow-hidden group hover:border-earth-terracotta transition-all">
+                    
+                    <!-- Inner Statue Representation -->
+                    <div id="statue-body" class="text-7xl filter grayscale contrast-150 transition-all duration-300 transform group-hover:scale-105">
+                        🗿
+                    </div>
+
+                    <!-- Cracks SVG Overlay -->
+                    <svg id="crack-svg" class="absolute inset-0 w-full h-full pointer-events-none opacity-0 transition-opacity" viewBox="0 0 100 100">
+                        <path d="M50 10 L45 35 L55 50 L40 75 L50 90" stroke="#e5d5be" stroke-width="2" fill="none"/>
+                        <path d="M20 40 L45 35 L60 30 L80 45" stroke="#e5d5be" stroke-width="1.5" fill="none"/>
+                        <path d="M30 70 L55 50 L75 65" stroke="#e5d5be" stroke-width="1.5" fill="none"/>
+                    </svg>
+
+                    <!-- Fluid splash overlay -->
+                    <div id="fluid-splash" class="absolute inset-0 bg-jungle-accent/30 opacity-0 transition-opacity flex items-center justify-center">
+                        <span class="font-cinzel text-earth-parchment font-black text-xl text-center px-2">¡DESPETRIFICADO!</span>
+                    </div>
+
+                    <div class="absolute bottom-2 font-mono text-[10px] text-earth-amber bg-black/60 px-2 py-0.5 rounded">
+                        Grietas: <span id="crack-count">0</span> / 5
+                    </div>
+                </div>
+
+                <p id="statue-status" class="text-xs font-mono text-jungle-accent mt-3">
+                    ¡Haz click sobre la estatua para verter Ácido Nítrico!
+                </p>
+            </div>
+
+            <!-- Primitive Counters -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-4">
+                <div class="stone-tablet p-4 rounded-xl text-center">
+                    <div class="text-2xl lg:text-3xl font-black font-mono text-jungle-accent" id="senku-seconds">117,000,000,000</div>
+                    <div class="text-xs font-cinzel text-slate-400 mt-1">Segundos Contados por Senku</div>
+                </div>
+                <div class="stone-tablet p-4 rounded-xl text-center">
+                    <div class="text-2xl lg:text-3xl font-black font-mono text-earth-amber">3,700+</div>
+                    <div class="text-xs font-cinzel text-slate-400 mt-1">Años de Petrificación Global</div>
+                </div>
+                <div class="stone-tablet p-4 rounded-xl text-center">
+                    <div class="text-2xl lg:text-3xl font-black font-mono text-earth-terracotta">20M+</div>
+                    <div class="text-xs font-cinzel text-slate-400 mt-1">Copias del Manga Vendidas</div>
+                </div>
+                <div class="stone-tablet p-4 rounded-xl text-center">
+                    <div class="text-2xl lg:text-3xl font-black font-mono text-jungle-accent">27 Vol.</div>
+                    <div class="text-xs font-cinzel text-slate-400 mt-1">Manga Publicado (232 Cap)</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LEYENDA Y ARGUMENTO DE LA HISTORIA -->
+    <section id="historia" class="py-16 px-4 max-w-7xl mx-auto relative z-10">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-xs font-cinzel uppercase text-earth-terracotta tracking-widest font-bold">
+                // Crónica del Mundo de Piedra
+            </h2>
+            <h3 class="text-3xl sm:text-5xl font-black font-cinzel text-earth-parchment">
+                La Caída y la Chispa del Conocimiento
+            </h3>
+            <p class="max-w-2xl mx-auto text-slate-400 text-sm">
+                Basado en la obra oficial de Riichiro Inagaki y Boichi.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Story Card 1 -->
+            <div class="parchment-card p-6 rounded-2xl relative group hover:border-earth-terracotta transition-all">
+                <div class="w-12 h-12 rounded-xl bg-earth-bark border border-earth-terracotta flex items-center justify-center text-earth-amber text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    ⚡
+                </div>
+                <span class="text-xs font-mono text-earth-terracotta font-bold">FASE I — EL DESTELLO VERDE</span>
+                <h4 class="text-xl font-bold font-cinzel text-earth-parchment mt-1 mb-3">La Petrificación Instantánea</h4>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Un fatídico día, una misteriosa luz verde envolvió la Tierra entera. Toda la humanidad y las golondrinas quedaron petrificadas al instante. La naturaleza reclamó ciudades, puentes y edificios durante 3,700 años hasta borrarlos por completo.
+                </p>
+            </div>
+
+            <!-- Story Card 2 -->
+            <div class="parchment-card p-6 rounded-2xl relative group hover:border-earth-amber transition-all">
+                <div class="w-12 h-12 rounded-xl bg-earth-bark border border-earth-amber flex items-center justify-center text-earth-amber text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    🧪
+                </div>
+                <span class="text-xs font-mono text-earth-amber font-bold">FASE II — AÑO 5,738 D.C.</span>
+                <h4 class="text-xl font-bold font-cinzel text-earth-parchment mt-1 mb-3">La Cueva del Guano y el Nital</h4>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Senku despierta el 5 de octubre de 5738 tras mantener su mente activa contando cada segundo. Tras meses de experimentos combinando ácido nítrico de la cueva de murciélagos con alcohol de vino destilado, sintetiza la fórmula milagrosa de despetrificación.
+                </p>
+            </div>
+
+            <!-- Story Card 3 -->
+            <div class="parchment-card p-6 rounded-2xl relative group hover:border-jungle-accent transition-all">
+                <div class="w-12 h-12 rounded-xl bg-earth-bark border border-jungle-accent flex items-center justify-center text-jungle-accent text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    ⚔️
+                </div>
+                <span class="text-xs font-mono text-jungle-accent font-bold">FASE III — STONE WARS</span>
+                <h4 class="text-xl font-bold font-cinzel text-earth-parchment mt-1 mb-3">Fuerza Bruta vs Ciencia</h4>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    El peligroso ataque de leones obliga a revivir a Tsukasa Shishio. No obstante, Tsukasa pretende purgar a los adultos y crear una utopía sin ciencia. Senku marcha a la Aldea Ishigami para fundar el Reino de la Ciencia y ganar la Guerra de Piedra.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIMITIVE CRAFTING TREE WORKBENCH -->
+    <section id="arbol-tecnologia" class="py-16 px-4 max-w-7xl mx-auto relative z-10">
+        <div class="stone-tablet p-8 lg:p-12 rounded-3xl border-2 border-earth-bark torch-glow">
+            
+            <div class="text-center space-y-3 mb-10">
+                <span class="px-3 py-1 rounded-full bg-earth-bark text-earth-amber font-mono text-xs font-bold uppercase tracking-wider border border-earth-terracotta">
+                    🛠️ Mesa de Trabajo Primitiva
+                </span>
+                <h3 class="text-3xl sm:text-4xl font-black font-cinzel text-earth-parchment">
+                    Árbol de Artesanía e Invenciones
+                </h3>
+                <p class="text-slate-400 text-sm max-w-2xl mx-auto">
+                    Haz click en los componentes primitivos para simular el proceso real de creación de la tecnología moderna comenzando desde cero.
+                </p>
+            </div>
+
+            <!-- Interactive Crafting Bench -->
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Raw Materials Selection -->
+                <div class="lg:col-span-5 space-y-3">
+                    <h4 class="font-cinzel text-earth-amber font-bold text-sm uppercase tracking-wider mb-2">
+                        1. Selecciona Ingredeintes Primitivos:
+                    </h4>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectMaterial('conchas')" id="mat-conchas" class="craft-mat-btn p-3 rounded-xl bg-stone-900 border border-stone-700 hover:border-earth-terracotta text-left flex items-center gap-3 transition-all">
+                            <span class="text-2xl">🐚</span>
+                            <div>
+                                <p class="text-xs font-bold font-cinzel text-earth-parchment">Conchas de Mar</p>
+                                <p class="text-[10px] font-mono text-slate-500">Carbonato de Calcio</p>
+                            </div>
+                        </button>
+
+                        <button onclick="selectMaterial('guano')" id="mat-guano" class="craft-mat-btn p-3 rounded-xl bg-stone-900 border border-stone-700 hover:border-earth-terracotta text-left flex items-center gap-3 transition-all">
+                            <span class="text-2xl">🦇</span>
+                            <div>
+                                <p class="text-xs font-bold font-cinzel text-earth-parchment">Guano Murciélago</p>
+                                <p class="text-[10px] font-mono text-slate-500">Ácido Nítrico</p>
+                            </div>
+                        </button>
+
+                        <button onclick="selectMaterial('vino')" id="mat-vino" class="craft-mat-btn p-3 rounded-xl bg-stone-900 border border-stone-700 hover:border-earth-terracotta text-left flex items-center gap-3 transition-all">
+                            <span class="text-2xl">🍇</span>
+                            <div>
+                                <p class="text-xs font-bold font-cinzel text-earth-parchment">Vino de Uvas</p>
+                                <p class="text-[10px] font-mono text-slate-500">Alcohol Etílico</p>
+                            </div>
+                        </button>
+
+                        <button onclick="selectMaterial('azufre')" id="mat-azufre" class="craft-mat-btn p-3 rounded-xl bg-stone-900 border border-stone-700 hover:border-earth-terracotta text-left flex items-center gap-3 transition-all">
+                            <span class="text-2xl">🌋</span>
+                            <div>
+                                <p class="text-xs font-bold font-cinzel text-earth-parchment">Azufre Vulcánico</p>
+                                <p class="text-[10px] font-mono text-slate-500">Ácido Sulfúrico</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex gap-3">
+                        <button onclick="synthesizeCraft()" class="w-full py-3 rounded-xl bg-gradient-to-r from-earth-terracotta to-earth-amber hover:from-earth-amber hover:to-earth-terracotta text-stone-950 font-cinzel font-black text-xs tracking-wider uppercase transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-fire-burner"></i> Encender Horno y Mezclar
+                        </button>
+                        <button onclick="resetCraft()" class="px-4 py-3 rounded-xl bg-stone-850 border border-stone-700 hover:bg-stone-800 text-slate-400 font-cinzel text-xs">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Crafting Crucible Display -->
+                <div class="lg:col-span-7 parchment-card p-6 rounded-2xl text-center space-y-4">
+                    <h4 class="font-cinzel text-earth-amber font-bold text-sm uppercase tracking-wider">
+                        Crisol de Alquimia Primitiva
+                    </h4>
+
+                    <!-- Selected Inventory slots -->
+                    <div class="flex justify-center gap-4 py-2">
+                        <div id="slot-1" class="w-16 h-16 rounded-xl border-2 border-dashed border-earth-bark bg-stone-950/80 flex items-center justify-center text-2xl text-slate-600">
+                            ?
+                        </div>
+                        <div class="text-2xl self-center text-earth-terracotta font-bold">+</div>
+                        <div id="slot-2" class="w-16 h-16 rounded-xl border-2 border-dashed border-earth-bark bg-stone-950/80 flex items-center justify-center text-2xl text-slate-600">
+                            ?
+                        </div>
+                    </div>
+
+                    <!-- Result Box -->
+                    <div id="craft-result-box" class="p-4 rounded-xl bg-stone-900 border border-stone-800 transition-all">
+                        <p class="text-xs font-mono text-slate-400">
+                            Selecciona 2 reactivos para iniciar la síntesis.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIMITIVE PARCHMENT MAP OF THE STONE WORLD -->
+    <section id="mapa" class="py-16 px-4 max-w-7xl mx-auto relative z-10">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-xs font-cinzel uppercase text-jungle-accent tracking-widest font-bold">
+                // Geografía del Nuevo Mundo
+            </h2>
+            <h3 class="text-3xl sm:text-5xl font-black font-cinzel text-earth-parchment">
+                Mapa Territorio del Reino Científico
+            </h3>
+            <p class="max-w-2xl mx-auto text-slate-400 text-sm">
+                Explora las ubicaciones clave descubiertas por Senku y el Barco Perseo a lo largo de la historia.
+            </p>
+        </div>
+
+        <!-- Map parchment container -->
+        <div class="parchment-card p-6 lg:p-10 rounded-3xl relative overflow-hidden">
+            
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Map Graphic Pins Grid -->
+                <div class="lg:col-span-7 relative min-h-[320px] bg-stone-950/90 rounded-2xl border-2 border-earth-bark p-6 bg-cover bg-center flex flex-col justify-between" style="background-image: radial-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.95));">
+                    
+                    <div class="text-xs font-mono text-earth-amber flex justify-between border-b border-earth-bark/50 pb-2">
+                        <span>🧭 CARTOGRAFÍA PRIMITIVA</span>
+                        <span>JAPÓN Y OCÉANOS 5,738 D.C.</span>
+                    </div>
+
+                    <!-- Map Pins -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
+                        <button onclick="showLocation('cueva')" class="p-3 rounded-xl bg-stone-900/90 border border-earth-amber/50 hover:border-earth-terracotta text-left transition-all hover:scale-105">
+                            <span class="text-xs font-bold font-cinzel text-earth-terracotta block">📍 Cueva Milagro</span>
+                            <span class="text-[10px] text-slate-400">Origen del Nital</span>
+                        </button>
+
+                        <button onclick="showLocation('aldea')" class="p-3 rounded-xl bg-stone-900/90 border border-jungle-accent/50 hover:border-jungle-accent text-left transition-all hover:scale-105">
+                            <span class="text-xs font-bold font-cinzel text-jungle-accent block">📍 Aldea Ishigami</span>
+                            <span class="text-[10px] text-slate-400">40 Descendientes</span>
+                        </button>
+
+                        <button onclick="showLocation('imperio')" class="p-3 rounded-xl bg-stone-900/90 border border-earth-amber/50 hover:border-earth-amber text-left transition-all hover:scale-105">
+                            <span class="text-xs font-bold font-cinzel text-earth-amber block">📍 Imperio Tsukasa</span>
+                            <span class="text-[10px] text-slate-400">Cueva de Fuerza</span>
+                        </button>
+
+                        <button onclick="showLocation('sagara')" class="p-3 rounded-xl bg-stone-900/90 border border-earth-terracotta/50 hover:border-earth-terracotta text-left transition-all hover:scale-105">
+                            <span class="text-xs font-bold font-cinzel text-earth-terracotta block">📍 Campo Sagara</span>
+                            <span class="text-[10px] text-slate-400">Petróleo & Combustible</span>
+                        </button>
+
+                        <button onclick="showLocation('isla')" class="p-3 rounded-xl bg-stone-900/90 border border-jungle-accent/50 hover:border-jungle-accent text-left transition-all hover:scale-105">
+                            <span class="text-xs font-bold font-cinzel text-jungle-accent block">📍 Isla del Tesoro</span>
+                            <span class="text-[10px] text-slate-400">El Rayo Medusa</span>
+                        </button>
+
+                        <button onclick="showLocation('usa')" class="p-3 rounded-xl bg-stone-900/90 border border-earth-amber/50 hover:border-earth-amber text-left transition-all hover:scale-105">
+                            <span class="text-xs font-bold font-cinzel text-earth-amber block">📍 Colonia USA</span>
+                            <span class="text-[10px] text-slate-400">Territorio de Dr. Xeno</span>
+                        </button>
+                    </div>
+
+                    <div class="text-[11px] font-mono text-slate-500 italic">
+                        * Toca una ubicación en el mapa para consultar su historia.
+                    </div>
+                </div>
+
+                <!-- Location Info Card -->
+                <div class="lg:col-span-5 stone-tablet p-6 rounded-2xl border border-stone-700">
+                    <div id="loc-display">
+                        <span class="text-xs font-mono text-earth-amber">INFORMACIÓN REGIONAL</span>
+                        <h4 class="text-2xl font-bold font-cinzel text-earth-parchment mt-1 mb-3">
+                            📍 Cueva del Guano Milagroso
+                        </h4>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Ubicada en los bosques prístinos de Kanto. Durante miles de años, millones de murciélagos habitaron la cueva produciendo guano rico en ácido nítrico, el componente clave descubierto por Senku para romper la petrificación.
+                        </p>
+                        <div class="p-3 rounded-lg bg-stone-900 border border-stone-800 text-xs font-mono text-jungle-accent">
+                            Recurso Clave: Ácido Nítrico (HNO₃)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PERSONAJES / CARVED STONE TABLETS GALLERY -->
+    <section id="personajes" class="py-16 px-4 max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <h2 class="text-xs font-cinzel uppercase text-earth-amber tracking-widest font-bold">
+                    // Registro de la Humanidad
+                </h2>
+                <h3 class="text-3xl sm:text-5xl font-black font-cinzel text-earth-parchment">
+                    Personajes de la Era de Piedra
+                </h3>
+            </div>
+
+            <!-- Affiliation Filter Buttons -->
+            <div class="flex flex-wrap gap-2 font-cinzel text-xs">
+                <button onclick="filterCharacters('all')" class="char-btn px-4 py-2 rounded-lg bg-earth-terracotta text-stone-950 font-bold transition-all" data-cat="all">Todos</button>
+                <button onclick="filterCharacters('ciencia')" class="char-btn px-4 py-2 rounded-lg stone-tablet hover:border-earth-terracotta text-slate-300 transition-all" data-cat="ciencia">Reino Ciencia</button>
+                <button onclick="filterCharacters('imperio')" class="char-btn px-4 py-2 rounded-lg stone-tablet hover:border-earth-terracotta text-slate-300 transition-all" data-cat="imperio">Imperio Tsukasa</button>
+                <button onclick="filterCharacters('aldea')" class="char-btn px-4 py-2 rounded-lg stone-tablet hover:border-earth-terracotta text-slate-300 transition-all" data-cat="aldea">Aldea Ishigami</button>
+                <button onclick="filterCharacters('usa')" class="char-btn px-4 py-2 rounded-lg stone-tablet hover:border-earth-terracotta text-slate-300 transition-all" data-cat="usa">USA / Enemigos</button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="mb-8 max-w-md">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                <input type="text" id="char-search-input" oninput="searchCharacters()" placeholder="Buscar habitante o habilidad..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-stone-900 border-2 border-stone-800 text-earth-parchment placeholder-slate-500 font-sans focus:outline-none focus:border-earth-terracotta">
+            </div>
+        </div>
+
+        <!-- Character Cards Grid -->
+        <div id="character-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- ANIME & MANGA CHRONOLOGY / EVOLUTION OF ERAS -->
+    <section id="cronologia" class="py-16 px-4 max-w-7xl mx-auto relative z-10">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="text-xs font-cinzel uppercase text-jungle-accent tracking-widest font-bold">
+                // Publicación y Adaptación
+            </h2>
+            <h3 class="text-3xl sm:text-5xl font-black font-cinzel text-earth-parchment">
+                Cronología de Emisiones & Manga
+            </h3>
+            <p class="max-w-2xl mx-auto text-slate-400 text-sm">
+                Trayectoria de la obra desde el manga en Weekly Shōnen Jump hasta la gran conclusión del anime.
+            </p>
+        </div>
+
+        <div class="space-y-6 relative before:absolute before:inset-0 before:left-4 md:before:left-1/2 before:-translate-x-1/2 before:w-1 before:bg-earth-bark">
+            
+            <!-- Season 1 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="w-full md:w-1/2 md:pr-10 md:text-right">
+                    <span class="text-xs font-mono text-earth-amber">Julio - Diciembre 2019</span>
+                    <h4 class="text-xl font-bold font-cinzel text-earth-parchment mt-1">Temporada 1: Dr. STONE</h4>
+                    <p class="text-slate-300 text-sm mt-2">
+                        Despertar de Senku y Taiju, invención de la sulfamida en la Aldea Ishigami para curar a Ruri y establecimiento de la base científica.
+                    </p>
+                </div>
+                <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-earth-terracotta border-4 border-stone-950 flex items-center justify-center text-stone-950 font-bold text-xs z-10">1</div>
+                <div class="w-full md:w-1/2 md:pl-10 hidden md:block"></div>
+            </div>
+
+            <!-- Season 2 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="w-full md:w-1/2 md:pr-10 hidden md:block"></div>
+                <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-earth-terracotta border-4 border-stone-950 flex items-center justify-center text-stone-950 font-bold text-xs z-10">2</div>
+                <div class="w-full md:w-1/2 md:pl-10">
+                    <span class="text-xs font-mono text-earth-amber">Enero - Marzo 2021</span>
+                    <h4 class="text-xl font-bold font-cinzel text-earth-parchment mt-1">Temporada 2: Stone Wars</h4>
+                    <p class="text-slate-300 text-sm mt-2">
+                        Guerra campal contra el Imperio de Tsukasa. Invención de teléfonos de vapor, tanques de combate y dinamita sin humo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Special Ryusui -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="w-full md:w-1/2 md:pr-10 md:text-right">
+                    <span class="text-xs font-mono text-jungle-accent">Julio 2022</span>
+                    <h4 class="text-xl font-bold font-cinzel text-jungle-accent mt-1">Especial TV: Dr. STONE Ryusui</h4>
+                    <p class="text-slate-300 text-sm mt-2">
+                        Reanimación del prodigioso navegante Ryusui Nanami, búsqueda de petróleo en Sagara y construcción del globo aerostático.
+                    </p>
+                </div>
+                <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-jungle-accent border-4 border-stone-950 flex items-center justify-center text-stone-950 font-bold text-xs z-10">TV</div>
+                <div class="w-full md:w-1/2 md:pl-10 hidden md:block"></div>
+            </div>
+
+            <!-- Season 3 -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="w-full md:w-1/2 md:pr-10 hidden md:block"></div>
+                <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-earth-terracotta border-4 border-stone-950 flex items-center justify-center text-stone-950 font-bold text-xs z-10">3</div>
+                <div class="w-full md:w-1/2 md:pl-10">
+                    <span class="text-xs font-mono text-earth-amber">Abril - Diciembre 2023 (2 Partes)</span>
+                    <h4 class="text-xl font-bold font-cinzel text-earth-parchment mt-1">Temporada 3: New World</h4>
+                    <p class="text-slate-300 text-sm mt-2">
+                        Travesía en el barco de motor "Perseo" hacia la Isla del Tesoro. Enfrentamiento contra el dispositivo petrificador Medusa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Season 4 Final -->
+            <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="w-full md:w-1/2 md:pr-10 md:text-right">
+                    <span class="text-xs font-mono text-jungle-accent">Enero 2025 - Junio 2026 (3 Partes)</span>
+                    <h4 class="text-xl font-bold font-cinzel text-jungle-accent mt-1">Temporada 4: Science Future (Final)</h4>
+                    <p class="text-slate-300 text-sm mt-2">
+                        La conclusión definitiva emitida en 3 partes divididas. Viaje global para construir un cohete espacial rumbo a la Luna a revelar a Why-Man.
+                    </p>
+                </div>
+                <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-jungle-accent border-4 border-stone-950 flex items-center justify-center text-stone-950 font-bold text-xs z-10 animate-pulse">4</div>
+                <div class="w-full md:w-1/2 md:pl-10 hidden md:block"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHARACTER DETAIL MODAL -->
+    <div id="char-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-opacity">
+        <div class="stone-tablet max-w-2xl w-full p-6 sm:p-8 rounded-3xl border-2 border-earth-bark relative text-earth-parchment max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-stone-900 border border-stone-700 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-body-content">
+                <!-- JS populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIMITIVE FOOTER -->
+    <footer class="bg-stone-950 border-t-2 border-earth-bark py-10 px-4 relative z-10 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-earth-bark border border-earth-terracotta flex items-center justify-center text-earth-amber font-cinzel font-bold">
+                    🗿
+                </div>
+                <div>
+                    <p class="font-cinzel font-bold text-earth-parchment text-sm">Dr. STONE - Codex Primitivo</p>
+                    <p class="text-slate-500">Basado en la obra original de Riichiro Inagaki & Boichi (Shueisha)</p>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right font-mono">
+                <p class="text-jungle-accent font-bold">10,000,000% Exceso de Motivación Científica</p>
+                <p class="text-slate-600">Reino de la Ciencia — Año 5,738 D.C.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Character Data Database based on text document
+        const characters = [
+            {
+                id: 'senku',
+                name: 'Senku Ishigami',
+                jpName: '石神 千空',
+                role: 'Líder del Reino de la Ciencia',
+                affiliation: 'ciencia',
+                icon: '🧪',
+                desc: 'Protagonista. Joven prodigio e hijo adoptivo de un astronauta. Mantuvo su mente consciente durante 3,700 años contando cada segundo sin fallar.',
+                quote: '¡Esto es 10,000,000% emocionante!',
+                stats: { Ciencia: 100, Fuerza: 20, Astucia: 95, Artesanía: 90 }
+            },
+            {
+                id: 'taiju',
+                name: 'Taiju Oki',
+                jpName: '大木 大樹',
+                role: 'Escudo del Reino',
+                affiliation: 'ciencia',
+                icon: '🛡️',
+                desc: 'Mejor amigo de Senku. Destaca por su estamina sobrehumana e inagotable resistencia. Enamorado de Yuzuriha desde la secundaria.',
+                quote: '¡No lastimaré a nadie, pero protegeré a Senku con mi cuerpo!',
+                stats: { Ciencia: 10, Fuerza: 95, Astucia: 30, Artesanía: 40 }
+            },
+            {
+                id: 'yuzuriha',
+                name: 'Yuzuriha Ogawa',
+                jpName: '小川 杠',
+                role: 'Especialista en Manualidades',
+                affiliation: 'ciencia',
+                icon: '✂️',
+                desc: 'Amiga de la infancia. Experta artesana textil capaz de reconstruir minuciosamente estatuas petrificadas que fueron fragmentadas.',
+                quote: '¡Cada trozo de estatua es una vida humana que salvaremos!',
+                stats: { Ciencia: 40, Fuerza: 30, Astucia: 60, Artesanía: 100 }
+            },
+            {
+                id: 'tsukasa',
+                name: 'Tsukasa Shishio',
+                jpName: '獅子王 司',
+                role: 'Líder del Imperio Primate',
+                affiliation: 'imperio',
+                icon: '👊',
+                desc: 'El estudiante de secundaria más fuerte. Desea destruir a las estatuas de adultos corruptos para crear una utopía basada en la fuerza.',
+                quote: 'Un mundo puro sin la corrupción de los adultos del viejo orden.',
+                stats: { Ciencia: 75, Fuerza: 100, Astucia: 90, Artesanía: 85 }
+            },
+            {
+                id: 'hyoga',
+                name: 'Hyoga',
+                jpName: '氷夜',
+                role: 'Maestro de la Lanza',
+                affiliation: 'imperio',
+                icon: '🔱',
+                desc: 'Mano derecha de Tsukasa. Dominador absoluto de la lanza giratoria estilo Kan. Frío, metódico y guiado por la pura eficiencia.',
+                quote: 'Hacer las cosas con elegancia y lógica es lo correcto.',
+                stats: { Ciencia: 60, Fuerza: 90, Astucia: 85, Artesanía: 80 }
+            },
+            {
+                id: 'gen',
+                name: 'Gen Asagiri',
+                jpName: 'あさぎり ゲン',
+                role: 'Mentalista y Mago',
+                affiliation: 'ciencia',
+                icon: '🃏',
+                desc: 'Mentalista del antiguo mundo. Enviado inicialmente como espía por Tsukasa, pero se unió a Senku a cambio de una botella de cola helada.',
+                quote: 'Soy el hombre más superficial del mundo, pero adoro la ciencia.',
+                stats: { Ciencia: 50, Fuerza: 20, Astucia: 100, Artesanía: 75 }
+            },
+            {
+                id: 'kohaku',
+                name: 'Kohaku',
+                jpName: 'コハク',
+                role: 'Guerrera de la Aldea',
+                affiliation: 'aldea',
+                icon: '⚔️',
+                desc: 'Guerrera experta de la Aldea Ishigami. Posee una vista aguda y un ágil manejo de espadas dobles. Hermana menor de la sacerdotisa Ruri.',
+                quote: '¡Que no me llames ni leona ni gorila!',
+                stats: { Ciencia: 30, Fuerza: 90, Astucia: 70, Artesanía: 80 }
+            },
+            {
+                id: 'chrome',
+                name: 'Chrome',
+                jpName: 'クロム',
+                role: 'Cienticero de la Aldea',
+                affiliation: 'aldea',
+                icon: '💎',
+                desc: 'Autoproclamado hechicero de minerales. Al conocer a Senku se convierte en un científico apasionado capaz de deducir inventos por sí mismo.',
+                quote: '¡Qué malote! (¡Yabē!)',
+                stats: { Ciencia: 85, Fuerza: 50, Astucia: 80, Artesanía: 85 }
+            },
+            {
+                id: 'suika',
+                name: 'Suika',
+                jpName: 'スイカ',
+                role: 'Rastreadora y Espía',
+                affiliation: 'aldea',
+                icon: '🍉',
+                desc: 'Niña miope que usa un casco de sandía con un agujero estenopeico para ver con claridad. Es la espía perfecta en infiltraciones.',
+                quote: '¡Suika quiere ser de utilidad para todos!',
+                stats: { Ciencia: 60, Fuerza: 20, Astucia: 85, Artesanía: 90 }
+            },
+            {
+                id: 'ryusui',
+                name: 'Ryusui Nanami',
+                jpName: '七海 龍水',
+                role: 'Capitán del Barco Perseo',
+                affiliation: 'usa',
+                icon: '⛵',
+                desc: 'Hijo del Conglomerado Nanami. Capitán de barco y navegante experto con un deseo insaciable de conquistar el mundo y sus recursos.',
+                quote: '¡Deseo todo en este mundo! ¡Es un exceso de motivación!',
+                stats: { Ciencia: 70, Fuerza: 65, Astucia: 95, Artesanía: 90 }
+            },
+            {
+                id: 'xeno',
+                name: 'Dr. Xeno Wingfield',
+                jpName: 'ゼノ',
+                role: 'Científico de la NASA',
+                affiliation: 'usa',
+                icon: '🚀',
+                desc: 'Científico estadounidense y ex mentor de Senku antes de la petrificación. Antagonista que buscaba la dominación mediante poder militar.',
+                quote: 'La ciencia es la dictadura de la mente superior.',
+                stats: { Ciencia: 100, Fuerza: 30, Astucia: 95, Artesanía: 90 }
+            },
+            {
+                id: 'whyman',
+                name: 'Why-Man',
+                jpName: 'ホワイマン',
+                role: 'Entidad Antagonista Final',
+                affiliation: 'usa',
+                icon: '📡',
+                desc: 'Enigmática entidad biomecánica de origen espacial responsable del rayo verde petrificador que detuvo la historia humana.',
+                quote: 'WHY? WHY? WHY?',
+                stats: { Ciencia: 100, Fuerza: 100, Astucia: 100, Artesanía: 100 }
+            }
+        ];
+
+        // Atmosphere visual state
+        let isNight = true;
+
+        function toggleAtmosphere() {
+            isNight = !isNight;
+            const btnText = document.getElementById('env-btn-text');
+            if (!isNight) {
+                document.body.style.backgroundColor = '#1c241e';
+                btnText.innerText = 'Día Soleado en la Selva';
+            } else {
+                document.body.style.backgroundColor = '#0c0e12';
+                btnText.innerText = 'Noche de Antorchas';
+            }
+            playPrimitiveSFX('crack');
+        }
+
+        // Statue Cracking Game State
+        let statueCrackHits = 0;
+        function crackStatue() {
+            statueCrackHits++;
+            const crackCountEl = document.getElementById('crack-count');
+            const crackSvg = document.getElementById('crack-svg');
+            const fluidSplash = document.getElementById('fluid-splash');
+            const statueBody = document.getElementById('statue-body');
+            const statueContainer = document.getElementById('statue-container');
+            const statusEl = document.getElementById('statue-status');
+
+            statueContainer.classList.add('stone-shatter');
+            setTimeout(() => statueContainer.classList.remove('stone-shatter'), 300);
+
+            crackCountEl.innerText = statueCrackHits;
+            crackSvg.style.opacity = (statueCrackHits * 0.2).toString();
+
+            playPrimitiveSFX('crack');
+
+            if (statueCrackHits >= 5) {
+                fluidSplash.style.opacity = '1';
+                statueBody.innerText = '👨‍🔬';
+                statueBody.classList.remove('grayscale');
+                statusEl.innerText = '🧪 ¡RESTAURACIÓN EXITOSA! Senku ha despertado de la piedra.';
+                playPrimitiveSFX('chime');
+            } else {
+                statusEl.innerText = `¡Viertes Nital! Faltan ${5 - statueCrackHits} impactos para liberar el cuerpo.`;
+            }
+        }
+
+        // Primitive Crafting Workbench
+        let selectedMats = [];
+
+        function selectMaterial(matKey) {
+            if (selectedMats.length >= 2) selectedMats = [];
+            selectedMats.push(matKey);
+            updateCraftUI();
+            playPrimitiveSFX('crack');
+        }
+
+        function updateCraftUI() {
+            const slot1 = document.getElementById('slot-1');
+            const slot2 = document.getElementById('slot-2');
+
+            const matIcons = {
+                conchas: '🐚 Conchas',
+                guano: '🦇 Guano',
+                vino: '🍇 Vino',
+                azufre: '🌋 Azufre'
+            };
+
+            slot1.innerText = selectedMats[0] ? matIcons[selectedMats[0]].split(' ')[0] : '?';
+            slot2.innerText = selectedMats[1] ? matIcons[selectedMats[1]].split(' ')[0] : '?';
+        }
+
+        function synthesizeCraft() {
+            const resultBox = document.getElementById('craft-result-box');
+            if (selectedMats.length < 2) {
+                resultBox.innerHTML = '<p class="text-xs font-mono text-earth-terracotta">Debes elegir 2 ingredientes para mezclar.</p>';
+                return;
+            }
+
+            const combo = selectedMats.sort().join('+');
+
+            let resultHTML = '';
+            if (combo === 'guano+vino') {
+                resultHTML = `
+                    <div class="text-jungle-accent font-cinzel font-bold text-sm">🧪 ¡FLUIDO MILAGROSO (NITAL)!</div>
+                    <p class="text-xs text-slate-300 mt-1">Mezcla exacta de Ácido Nítrico y Alcohol para disolver la cáscara de petrificación.</p>
+                `;
+            } else if (combo === 'azufre+conchas') {
+                resultHTML = `
+                    <div class="text-earth-amber font-cinzel font-bold text-sm">💊 SULFAMIDA (PENICILINA PRIMITIVA)</div>
+                    <p class="text-xs text-slate-300 mt-1">El primer antibiótico de la Edad de Piedra sintetizado por Senku para curar a Ruri.</p>
+                `;
+            } else {
+                resultHTML = `
+                    <div class="text-earth-terracotta font-cinzel font-bold text-sm">🔥 REACCIÓN INESTABLE</div>
+                    <p class="text-xs text-slate-300 mt-1">Mezcla sin efecto milagroso. Prueba combinando (Guano + Vino) o (Azufre + Conchas).</p>
+                `;
+            }
+
+            resultBox.innerHTML = resultHTML;
+            playPrimitiveSFX('fizz');
+        }
+
+        function resetCraft() {
+            selectedMats = [];
+            updateCraftUI();
+            document.getElementById('craft-result-box').innerHTML = '<p class="text-xs font-mono text-slate-400">Selecciona 2 reactivos para iniciar la síntesis.</p>';
+        }
+
+        // Map Location Details
+        const locations = {
+            cueva: {
+                title: '📍 Cueva del Guano Milagroso',
+                desc: 'Ubicada en la selva de Kanto. Refugio de millones de murciélagos cuyo guano acumulado por siglos provee el Ácido Nítrico esencial para despetrificar.',
+                tag: 'Recurso: Ácido Nítrico (HNO₃)'
+            },
+            aldea: {
+                title: '📍 Aldea Ishigami',
+                desc: 'Fundada por Byakuya Ishigami y los 6 astronautas sobrevivientes de la Estación Espacial. Habitada por 40 descendientes que mantuvieron vivas las 100 Historias.',
+                tag: 'Población: 4 Descendientes y Guerreros'
+            },
+            imperio: {
+                title: '📍 Imperio Tsukasa',
+                desc: 'Fortaleza erigida por Tsukasa Shishio en la cueva de fuerza física bruta. Sede de la facción anti-adultos destruidores de estatuas.',
+                tag: 'Fuerza: Combate Primitivo'
+            },
+            sagara: {
+                title: '📍 Campo Petrolero Sagara',
+                desc: 'Yacimiento petrolífero descubierto con la ayuda del jabalí de Suika para refinar combustible de barco y motor.',
+                tag: 'Recurso: Petróleo Crudo'
+            },
+            isla: {
+                title: '📍 Isla del Tesoro',
+                desc: 'Lugar donde cayó el cápsula espacial con metales preciosos acumulados por Byakuya y origen del dispositivo petrificador Medusa.',
+                tag: 'Artefacto: Dispositivo Medusa'
+            },
+            usa: {
+                title: '📍 Colonia Estadounidense',
+                desc: 'Asentamiento liderado por Dr. Xeno con acceso a cultivos masivos de maíz y fábricas de armas automáticas.',
+                tag: 'Poder: Ciencia Industrial'
+            }
+        };
+
+        function showLocation(key) {
+            const loc = locations[key];
+            if (!loc) return;
+
+            document.getElementById('loc-display').innerHTML = `
+                <span class="text-xs font-mono text-earth-amber">INFORMACIÓN REGIONAL</span>
+                <h4 class="text-2xl font-bold font-cinzel text-earth-parchment mt-1 mb-3">${loc.title}</h4>
+                <p class="text-slate-300 text-sm leading-relaxed mb-4">${loc.desc}</p>
+                <div class="p-3 rounded-lg bg-stone-900 border border-stone-800 text-xs font-mono text-jungle-accent">${loc.tag}</div>
+            `;
+            playPrimitiveSFX('crack');
+        }
+
+        // Render Character Cards
+        function renderCharacters(list) {
+            const grid = document.getElementById('character-grid');
+            grid.innerHTML = '';
+
+            list.forEach(c => {
+                const card = document.createElement('div');
+                card.className = "stone-tablet p-5 rounded-2xl border border-stone-700 hover:border-earth-terracotta transition-all cursor-pointer group flex flex-col justify-between";
+                card.onclick = () => openModal(c.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl p-2 rounded-xl bg-stone-900 border border-stone-800 group-hover:scale-110 transition-transform">
+                                ${c.icon}
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-earth-bark text-earth-amber font-mono text-[10px] uppercase font-bold">
+                                ${c.role}
+                            </span>
+                        </div>
+
+                        <h4 class="text-lg font-bold font-cinzel text-earth-parchment group-hover:text-jungle-accent transition-colors">
+                            ${c.name}
+                        </h4>
+                        <p class="text-[11px] font-mono text-slate-500 mb-2">${c.jpName}</p>
+                        <p class="text-slate-300 text-xs leading-relaxed line-clamp-3 mb-4">
+                            ${c.desc}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-stone-800 flex justify-between items-center text-xs">
+                        <span class="font-mono text-slate-500 italic text-[11px]">"${c.quote.substring(0, 24)}..."</span>
+                        <span class="font-cinzel text-earth-terracotta font-bold group-hover:translate-x-1 transition-transform">Ver <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCharacters(cat) {
+            document.querySelectorAll('.char-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'char-btn px-4 py-2 rounded-lg bg-earth-terracotta text-stone-950 font-bold transition-all';
+                } else {
+                    btn.className = 'char-btn px-4 py-2 rounded-lg stone-tablet hover:border-earth-terracotta text-slate-300 transition-all';
+                }
+            });
+
+            if (cat === 'all') {
+                renderCharacters(characters);
+            } else {
+                renderCharacters(characters.filter(c => c.affiliation === cat));
+            }
+        }
+
+        function searchCharacters() {
+            const query = document.getElementById('char-search-input').value.toLowerCase();
+            const filtered = characters.filter(c => 
+                c.name.toLowerCase().includes(query) || 
+                c.role.toLowerCase().includes(query) ||
+                c.desc.toLowerCase().includes(query)
+            );
+            renderCharacters(filtered);
+        }
+
+        function openModal(id) {
+            const c = characters.find(item => item.id === id);
+            if (!c) return;
+
+            document.getElementById('modal-body-content').innerHTML = `
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="text-4xl p-3 rounded-2xl bg-stone-900 border border-earth-bark">${c.icon}</span>
+                    <div>
+                        <h3 class="text-2xl font-bold font-cinzel text-earth-parchment">${c.name}</h3>
+                        <p class="text-xs font-mono text-jungle-accent">${c.jpName} // ${c.role}</p>
+                    </div>
+                </div>
+
+                <div class="parchment-card p-3 rounded-xl mb-4 italic text-xs text-earth-amber">
+                    "${c.quote}"
+                </div>
+
+                <p class="text-slate-300 text-sm leading-relaxed mb-6">${c.desc}</p>
+
+                <h5 class="font-cinzel text-xs font-bold uppercase text-earth-amber mb-3">Estadísticas Primitivas</h5>
+                <div class="space-y-3">
+                    ${Object.entries(c.stats).map(([k, v]) => `
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span>${k}</span>
+                                <span class="text-jungle-accent font-bold">${v}%</span>
+                            </div>
+                            <div class="w-full bg-stone-900 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-earth-terracotta to-jungle-accent h-full" style="width: ${v}%"></div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('char-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('char-modal').classList.add('hidden');
+        }
+
+        // Web Audio Primitive Synthesizer
+        function playPrimitiveSFX(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'crack') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(120, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                } else if (type === 'fizz') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(800, ctx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                } else if (type === 'chime') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.4);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.4);
+                }
+            } catch(e) {}
+        }
+
+        // Ambient Particle Canvas (Embers and Spores)
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedY = -(Math.random() * 0.5 + 0.1);
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.color = Math.random() > 0.5 ? '#df8a28' : '#52966f';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) particles.push(new Particle());
+
+        function renderParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(renderParticles);
+        }
+        renderParticles();
+
+        window.onload = function() {
+            renderCharacters(characters);
+        };
+    </script>
+</body>
+</html>

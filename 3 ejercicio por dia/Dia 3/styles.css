@@ -1,0 +1,1641 @@
+/* ==========================================================================
+   CHAINSAW MAN: BOMB GIRL ARC (DENJI & REZE) - SCROLLYTELLING STYLESHEET
+   Aesthetics: Cinematic Manga, Dark Tragic Romance, Explosive Grunge
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS & ROOT VARIABLES
+   -------------------------------------------------------------------------- */
+:root {
+    /* Base Colors */
+    --bg-dark: #0a0a0c;
+    --bg-surface: #111116;
+    --bg-surface-elevated: #181820;
+    --bg-border: rgba(255, 255, 255, 0.08);
+
+    /* Phase 1: Cafetería Crossroads (Warm Coffee & Morning Rain) */
+    --coffee-warm: #2a1b15;
+    --coffee-glow: #e6a76e;
+    --coffee-surface: #1f1410;
+    --coffee-accent: #d48b52;
+    --coffee-border: rgba(212, 139, 82, 0.25);
+
+    /* Phase 2: Noche / Piscina / Fuegos Artificiales (Festival Purple) */
+    --festival-purple: #4a154b;
+    --festival-glow: #c084fc;
+    --festival-surface: #1d0e22;
+    --festival-cyan: #38bdf8;
+    --festival-border: rgba(192, 132, 252, 0.25);
+
+    /* Phase 3: Revelación & Explosión (Bomb Orange & Blood Red) */
+    --bomb-orange: #ff4500;
+    --bomb-glow: #ff7700;
+    --blood-red: #8b0000;
+    --blood-crimson: #e50914;
+    --bomb-surface: #200808;
+    --bomb-border: rgba(255, 69, 0, 0.35);
+
+    /* Phase 4: El Callejón & Tragedia (Rain Blue & Muted Cold) */
+    --rain-blue: #1a2332;
+    --rain-glow: #60a5fa;
+    --rain-surface: #0f1724;
+    --text-muted: #8a8f99;
+    --rain-border: rgba(96, 165, 250, 0.2);
+
+    /* Typography Colors */
+    --text-pure: #ffffff;
+    --text-bone: #f3f3f5;
+    --text-secondary: #c4c8d3;
+    --text-dim: #6b7280;
+
+    /* Typography Families */
+    --font-title: 'Bebas Neue', 'Syne', sans-serif;
+    --font-glitch: 'Rubik Glitch', 'Bebas Neue', cursive;
+    --font-manga: 'Syne', 'Cinzel Decorative', sans-serif;
+    --font-body: 'Inter', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Transitions & Timings */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-cinematic: 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Spacings */
+    --header-height: 75px;
+    --container-max-w: 1200px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & GLOBAL BASE STYLES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--bg-dark);
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-bone);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--transition-cinematic);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2a32;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bomb-orange);
+}
+
+::selection {
+    background: var(--bomb-orange);
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max-w);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. PROGRESS BAR & OVERLAYS (HALTONE, PARTICLES & CURSOR)
+   -------------------------------------------------------------------------- */
+
+/* Scroll Progress Bar at the Top */
+.scroll-progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.scroll-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--coffee-glow), var(--festival-glow), var(--bomb-orange), var(--rain-glow));
+    box-shadow: 0 0 12px var(--bomb-orange);
+    transition: width 0.08s linear;
+}
+
+/* Manga Halftone Screen Dot Overlay */
+.manga-texture-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: 0.035;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+    background-size: 8px 8px;
+}
+
+/* Ambient Particles Canvas */
+.particles-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Contextual Custom Cursor */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    color: var(--bomb-orange);
+    filter: drop-shadow(0 0 8px currentColor);
+    transition: color 0.3s ease, transform 0.1s ease-out;
+    display: none;
+}
+
+.cursor-icon-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.cursor-svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100000;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px #fff;
+    display: none;
+}
+
+@media (pointer: fine) {
+    .custom-cursor, .cursor-dot {
+        display: block;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. CINEMATIC EXPLOSION OVERLAY (TONGUE BITE / DETONATION)
+   -------------------------------------------------------------------------- */
+.explosion-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.explosion-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    animation: screen-shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.explosion-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #fff 0%, var(--bomb-orange) 45%, var(--blood-red) 90%);
+    mix-blend-mode: screen;
+}
+
+.explosion-shockwave {
+    position: absolute;
+    width: 120vmax;
+    height: 120vmax;
+    border-radius: 50%;
+    border: 8px solid rgba(255, 255, 255, 0.85);
+    animation: shockwave-expand 0.55s ease-out forwards;
+}
+
+.speed-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from 0deg, transparent 0deg 4deg, rgba(0, 0, 0, 0.4) 4deg 8deg);
+}
+
+.bomb-scream-text {
+    position: relative;
+    z-index: 3;
+    font-family: var(--font-glitch);
+    font-size: clamp(4rem, 15vw, 11rem);
+    color: #fff;
+    text-shadow: 0 0 30px var(--bomb-orange), 0 0 60px var(--blood-red);
+    letter-spacing: 8px;
+    animation: text-pop 0.4s ease-out forwards;
+}
+
+@keyframes screen-shake {
+    10%, 90% { transform: translate3d(-6px, 4px, 0) rotate(-0.5deg); }
+    20%, 80% { transform: translate3d(8px, -6px, 0) rotate(1deg); }
+    30%, 50%, 70% { transform: translate3d(-10px, 8px, 0) rotate(-1deg); }
+    40%, 60% { transform: translate3d(10px, -8px, 0) rotate(0.5deg); }
+}
+
+@keyframes shockwave-expand {
+    0% { transform: scale(0.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes text-pop {
+    0% { transform: scale(0.4) rotate(-10deg); opacity: 0; }
+    50% { transform: scale(1.2) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   5. HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    z-index: 800;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(10, 10, 12, 0.85);
+    border-bottom: 1px solid var(--bg-border);
+    transition: all var(--transition-smooth);
+}
+
+.site-header.scrolled {
+    background: rgba(10, 10, 12, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.nav-container {
+    max-width: var(--container-max-w);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text-pure);
+}
+
+.manga-tag {
+    font-size: 0.65rem;
+    color: var(--bomb-orange);
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.logo-title {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.accent-dot {
+    color: var(--bomb-orange);
+}
+
+.main-nav .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.6rem;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 0.4rem 0;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--bomb-orange);
+    box-shadow: 0 0 8px var(--bomb-orange);
+    transition: width var(--transition-smooth);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-pure);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sound-toggle-btn {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--bg-border);
+    color: var(--text-bone);
+    padding: 0.5rem 0.9rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-fast);
+}
+
+.sound-toggle-btn:hover {
+    border-color: var(--bomb-orange);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(255, 69, 0, 0.3);
+}
+
+.sound-wave-icon {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 12px;
+}
+
+.sound-wave-icon span {
+    width: 2px;
+    height: 100%;
+    background: var(--text-dim);
+    border-radius: 2px;
+    transition: all var(--transition-fast);
+}
+
+.sound-toggle-btn.playing .sound-wave-icon span {
+    background: var(--bomb-orange);
+    animation: wave-pulse 1s infinite alternate ease-in-out;
+}
+
+.sound-toggle-btn.playing .sound-wave-icon span:nth-child(2) { animation-delay: 0.2s; }
+.sound-toggle-btn.playing .sound-wave-icon span:nth-child(3) { animation-delay: 0.4s; }
+.sound-toggle-btn.playing .sound-wave-icon span:nth-child(4) { animation-delay: 0.1s; }
+
+@keyframes wave-pulse {
+    0% { height: 3px; }
+    100% { height: 12px; }
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--text-pure);
+}
+
+/* --------------------------------------------------------------------------
+   6. SCROLL REVEAL UTILITY
+   -------------------------------------------------------------------------- */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Story Section Shared */
+.story-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 8rem 0 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   7. HERO SECTION
+   -------------------------------------------------------------------------- */
+.hero-section {
+    padding-top: calc(var(--header-height) + 3rem);
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(30, 20, 25, 0.5) 0%, var(--bg-dark) 75%);
+}
+
+.hero-bg-glow {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(600px, 80vw);
+    height: min(600px, 80vw);
+    background: radial-gradient(circle, rgba(255, 69, 0, 0.18) 0%, rgba(74, 21, 75, 0.15) 50%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+    animation: glow-pulse 6s infinite alternate ease-in-out;
+}
+
+@keyframes glow-pulse {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.6; }
+    100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.95; }
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+}
+
+.hero-eyebrow-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.hero-pill-badge {
+    background: rgba(255, 69, 0, 0.15);
+    color: var(--bomb-orange);
+    border: 1px solid rgba(255, 69, 0, 0.35);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.japanese-title {
+    font-family: var(--font-manga);
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    letter-spacing: 4px;
+}
+
+.hero-main-title {
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.title-line {
+    display: block;
+}
+
+.title-saw {
+    color: var(--text-pure);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.title-ampersand {
+    display: inline-block;
+    color: var(--bomb-orange);
+    font-size: 0.65em;
+    vertical-align: middle;
+    margin: 0.1rem 0;
+}
+
+.title-bomb {
+    color: var(--bomb-orange);
+    text-shadow: 0 0 30px rgba(255, 69, 0, 0.6);
+}
+
+.hero-subtitle {
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+/* Reze Choker Pin Trigger */
+.hero-interactive-action {
+    margin-bottom: 3.5rem;
+}
+
+.pin-pull-container {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    padding: 1.2rem 2rem;
+    background: rgba(20, 20, 26, 0.65);
+    border: 1px solid var(--bg-border);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-smooth);
+}
+
+.pin-pull-container:hover {
+    border-color: var(--bomb-orange);
+    box-shadow: 0 0 30px rgba(255, 69, 0, 0.35);
+    transform: translateY(-3px);
+}
+
+.reze-choker-ring {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-metal {
+    width: 32px;
+    height: 32px;
+    border: 4px solid var(--text-pure);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transition: transform var(--transition-fast);
+}
+
+.pin-pull-container:hover .ring-metal {
+    border-color: var(--bomb-orange);
+    transform: scale(1.15) rotate(15deg);
+    box-shadow: 0 0 15px var(--bomb-orange);
+}
+
+.ring-pulse {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid var(--bomb-orange);
+    opacity: 0;
+    animation: ring-ping 1.8s infinite;
+}
+
+@keyframes ring-ping {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.ring-action-text {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--text-pure);
+}
+
+/* Hero Meta Cards */
+.hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 1rem;
+}
+
+.meta-card {
+    background: rgba(18, 18, 24, 0.7);
+    border: 1px solid var(--bg-border);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.meta-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-bottom: 0.3rem;
+}
+
+.meta-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-bone);
+}
+
+.accent-val {
+    color: var(--coffee-glow);
+}
+
+.hero-scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    transition: color var(--transition-fast);
+}
+
+.hero-scroll-cue:hover {
+    color: var(--text-pure);
+}
+
+.scroll-arrow-down {
+    animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* --------------------------------------------------------------------------
+   8. COMMON STORYTELLING COMPONENTS (BADGES, DUO-GRID, DIALOGUES)
+   -------------------------------------------------------------------------- */
+.section-container {
+    position: relative;
+    z-index: 2;
+}
+
+.section-badge-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+}
+
+.phase-number {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--coffee-glow);
+    letter-spacing: 2px;
+}
+
+.phase-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.badge-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--coffee-accent), transparent);
+}
+
+.festival-line {
+    background: linear-gradient(90deg, var(--festival-glow), transparent);
+}
+
+.bomb-line {
+    background: linear-gradient(90deg, var(--bomb-orange), transparent);
+}
+
+.rain-line {
+    background: linear-gradient(90deg, var(--rain-glow), transparent);
+}
+
+.danger-number { color: var(--bomb-orange); }
+.danger-name { color: var(--bomb-orange); }
+.rain-number { color: var(--rain-glow); }
+.rain-name { color: var(--rain-glow); }
+
+/* Story Duo Grid */
+.story-duo-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.reversed-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+}
+
+.section-title {
+    font-family: var(--font-title);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: 1px;
+    margin-bottom: 1.8rem;
+}
+
+.warm-title { color: var(--coffee-glow); text-shadow: 0 0 20px rgba(230, 167, 110, 0.2); }
+.purple-title { color: var(--festival-glow); text-shadow: 0 0 20px rgba(192, 132, 252, 0.25); }
+.bomb-title { color: var(--bomb-orange); text-shadow: 0 0 25px rgba(255, 69, 0, 0.4); }
+.rain-title { color: var(--rain-glow); text-shadow: 0 0 20px rgba(96, 165, 250, 0.25); }
+
+.story-paragraph {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.4rem;
+    font-weight: 300;
+}
+
+.story-paragraph.highlight-p {
+    font-size: 1.18rem;
+    color: var(--text-pure);
+    font-weight: 400;
+}
+
+/* Character Dialogue Quotebox */
+.character-dialogue {
+    display: flex;
+    gap: 1.2rem;
+    background: rgba(18, 18, 24, 0.7);
+    border: 1px solid var(--bg-border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    margin: 2rem 0;
+    backdrop-filter: blur(8px);
+}
+
+.reze-dialogue {
+    border-left: 3px solid var(--coffee-accent);
+    background: rgba(31, 20, 16, 0.6);
+}
+
+.denji-dialogue {
+    border-left: 3px solid var(--festival-glow);
+    background: rgba(29, 14, 34, 0.6);
+}
+
+.reze-final-dialogue {
+    border-left: 3px solid var(--rain-glow);
+    background: rgba(15, 23, 36, 0.7);
+}
+
+.dialogue-avatar {
+    font-size: 2rem;
+}
+
+.dialogue-body .quote {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-bone);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.speaker-tag {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.story-tags {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+}
+
+/* Manga Polaroid Graphics */
+.manga-polaroid-card {
+    background: #15151c;
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1px solid var(--bg-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    transition: all var(--transition-smooth);
+}
+
+.manga-polaroid-card:hover {
+    transform: translateY(-5px);
+}
+
+.warm-card {
+    background: var(--coffee-surface);
+    border-color: var(--coffee-border);
+}
+
+.warm-card:hover {
+    box-shadow: 0 20px 50px rgba(42, 27, 21, 0.8), 0 0 30px rgba(212, 139, 82, 0.2);
+}
+
+.purple-card {
+    background: var(--festival-surface);
+    border-color: var(--festival-border);
+}
+
+.purple-card:hover {
+    box-shadow: 0 20px 50px rgba(74, 21, 75, 0.6), 0 0 30px rgba(192, 132, 252, 0.2);
+}
+
+.polaroid-image-wrapper {
+    height: 240px;
+    background: #0d0d12;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.polaroid-caption {
+    margin-top: 1.2rem;
+}
+
+.caption-title {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--text-pure);
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+}
+
+.caption-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+}
+
+.card-interactive-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    color: var(--coffee-glow);
+}
+
+/* --------------------------------------------------------------------------
+   9. FASE 1: CAFETERÍA GRAPHICS (COFFEE & STEAM)
+   -------------------------------------------------------------------------- */
+.encuentro-section {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(42, 27, 21, 0.25) 50%, var(--bg-dark) 100%);
+}
+
+.coffee-cup-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cup-body {
+    width: 90px;
+    height: 70px;
+    background: #2a1b15;
+    border: 3px solid var(--coffee-glow);
+    border-radius: 0 0 45px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(230, 167, 110, 0.3);
+}
+
+.latte-art {
+    font-size: 1.8rem;
+}
+
+.flower-bloom-fx {
+    position: absolute;
+    top: -40px;
+    font-size: 2.2rem;
+    animation: flower-float 3s infinite ease-in-out alternate;
+}
+
+@keyframes flower-float {
+    0% { transform: translateY(0) rotate(0deg) scale(0.9); }
+    100% { transform: translateY(-10px) rotate(15deg) scale(1.1); }
+}
+
+.steam {
+    position: absolute;
+    width: 8px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    filter: blur(3px);
+}
+
+.steam-1 { left: 30%; top: -35px; animation: steam-rise 2.2s infinite; }
+.steam-2 { left: 50%; top: -45px; animation: steam-rise 2.8s infinite 0.5s; }
+.steam-3 { left: 70%; top: -35px; animation: steam-rise 2s infinite 0.9s; }
+
+@keyframes steam-rise {
+    0% { transform: translateY(0) scaleX(1); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-30px) scaleX(2); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   10. FASE 2: PISCINA & FESTIVAL (FIREWORKS & CHOICE HUD)
+   -------------------------------------------------------------------------- */
+.piscina-section {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(74, 21, 75, 0.2) 50%, var(--bg-dark) 100%);
+}
+
+.night-pool-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at bottom, #1e0926 0%, #0a060e 100%);
+    overflow: hidden;
+}
+
+.pool-water-reflection {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, rgba(74, 21, 75, 0.4) 100%);
+    border-top: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.fireworks-burst {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.burst-1 {
+    top: 25%; left: 30%;
+    background: var(--festival-glow);
+    box-shadow: 0 0 25px 10px rgba(192, 132, 252, 0.8);
+    animation: burst-anim 3s infinite ease-out;
+}
+
+.burst-2 {
+    top: 35%; left: 70%;
+    background: var(--festival-cyan);
+    box-shadow: 0 0 30px 12px rgba(56, 189, 248, 0.8);
+    animation: burst-anim 3.5s infinite ease-out 1.2s;
+}
+
+.burst-3 {
+    top: 15%; left: 55%;
+    background: #ff55aa;
+    box-shadow: 0 0 20px 8px rgba(255, 85, 170, 0.7);
+    animation: burst-anim 2.6s infinite ease-out 0.6s;
+}
+
+@keyframes burst-anim {
+    0% { transform: scale(0.2); opacity: 0; }
+    50% { transform: scale(1.6); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+.philosophical-box {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    background: rgba(10, 10, 14, 0.7);
+    border-radius: 8px;
+    border-left: 2px solid var(--festival-glow);
+}
+
+.mouse-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--festival-glow);
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.mouse-quote {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-secondary);
+}
+
+/* Choice Interactive HUD */
+.choice-interactive-hud {
+    background: rgba(18, 18, 24, 0.75);
+    border: 1px solid var(--festival-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.hud-title {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--festival-glow);
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.choice-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.choice-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--bg-border);
+    transition: all var(--transition-fast);
+}
+
+.choice-btn.active, .choice-btn:hover {
+    background: rgba(192, 132, 252, 0.2);
+    border-color: var(--festival-glow);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(192, 132, 252, 0.3);
+}
+
+.choice-feedback {
+    font-size: 0.9rem;
+    color: var(--festival-glow);
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   11. FASE 3: LA TRAICIÓN (BOMB DEVIL BATTLE HUD & GLITCH)
+   -------------------------------------------------------------------------- */
+.traicion-section {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(139, 0, 0, 0.25) 50%, var(--bg-dark) 100%);
+}
+
+.section-headline-center {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3.5rem;
+}
+
+.section-lead-text {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+}
+
+/* Battle HUD Interface */
+.bomb-battle-hud {
+    background: var(--bomb-surface);
+    border: 2px solid var(--bomb-border);
+    border-radius: 14px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(255, 69, 0, 0.2);
+}
+
+.hud-top-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 69, 0, 0.2);
+}
+
+.fighter-name {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.4rem;
+}
+
+.fighter-reze .fighter-name {
+    text-align: right;
+    color: var(--bomb-orange);
+}
+
+.hp-bar {
+    width: 100%;
+    height: 8px;
+    background: #141419;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+}
+
+.hp-fill {
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+.denji-hp {
+    width: 35%;
+    background: #e63946;
+}
+
+.reze-hp {
+    width: 95%;
+    background: var(--bomb-orange);
+    box-shadow: 0 0 10px var(--bomb-orange);
+    float: right;
+}
+
+.status-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #e63946;
+    letter-spacing: 1px;
+}
+
+.status-badge.danger {
+    float: right;
+    color: var(--bomb-orange);
+}
+
+.versus-stamp {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    color: #fff;
+    background: #8b0000;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    box-shadow: 0 0 15px #8b0000;
+}
+
+/* Transformation Interactive Card */
+.transformation-interactive-card {
+    margin-bottom: 2rem;
+}
+
+.manga-impact-box {
+    background: #0f0808;
+    border: 1px solid rgba(255, 69, 0, 0.4);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.bomb-head-silhouette {
+    width: 90px;
+    height: 90px;
+    background: #1a0a0a;
+    border: 2px solid var(--bomb-orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.5);
+}
+
+.bomb-body-shape {
+    width: 45px;
+    height: 45px;
+    background: var(--bomb-orange);
+    border-radius: 50%;
+}
+
+.fuse-spark {
+    position: absolute;
+    top: -8px;
+    right: 15px;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px 5px #ffcc00;
+    animation: spark-flash 0.3s infinite alternate;
+}
+
+@keyframes spark-flash {
+    0% { transform: scale(0.8); }
+    100% { transform: scale(1.4); }
+}
+
+.sound-effect-kanji {
+    font-family: var(--font-manga);
+    font-size: 1.8rem;
+    color: var(--bomb-orange);
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.impact-heading {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.impact-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+    max-width: 600px;
+}
+
+.detonate-trigger-btn {
+    background: linear-gradient(90deg, #8b0000 0%, var(--bomb-orange) 100%);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 20px rgba(255, 69, 0, 0.4);
+    transition: all var(--transition-fast);
+}
+
+.detonate-trigger-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 30px var(--bomb-orange);
+}
+
+/* Manga Panels Grid */
+.manga-panels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+}
+
+.manga-panel {
+    background: rgba(10, 10, 14, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.2rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    transition: border-color var(--transition-fast);
+}
+
+.manga-panel:hover {
+    border-color: var(--bomb-orange);
+}
+
+.panel-num {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--bomb-orange);
+    letter-spacing: 1px;
+    margin-bottom: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. FASE 4: EL CALLEJÓN (TRAGEDY, RAIN & MEMORIAL)
+   -------------------------------------------------------------------------- */
+.callejon-section {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(26, 35, 50, 0.35) 50%, var(--bg-dark) 100%);
+}
+
+.tragedy-climax-box {
+    margin: 1.5rem 0;
+    padding: 1.2rem;
+    background: rgba(15, 23, 36, 0.8);
+    border-left: 3px solid #e63946;
+    border-radius: 0 8px 8px 0;
+}
+
+.makima-warning {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #e63946;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.4rem;
+}
+
+.makima-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Memorial Player Card */
+.memorial-player-card {
+    background: var(--rain-surface);
+    border: 1px solid var(--rain-border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(96, 165, 250, 0.15);
+}
+
+.player-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.player-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rain-glow);
+    box-shadow: 0 0 8px var(--rain-glow);
+    animation: dot-pulse 2s infinite;
+}
+
+@keyframes dot-pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+.player-title {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    color: var(--text-pure);
+    letter-spacing: 1.5px;
+}
+
+.unreached-elements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.memorial-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(10, 15, 24, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all var(--transition-fast);
+}
+
+.memorial-item:hover {
+    border-color: var(--rain-glow);
+    background: rgba(10, 15, 24, 0.9);
+    transform: translateX(4px);
+}
+
+.item-icon {
+    font-size: 1.8rem;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-pure);
+}
+
+.item-status {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.item-time {
+    font-size: 0.75rem;
+    color: var(--rain-glow);
+    font-weight: 600;
+}
+
+.makima-item:hover {
+    border-color: #e63946;
+}
+
+.danger-time {
+    color: #e63946;
+}
+
+.memorial-quote-footer {
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   13. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+    background: #060608;
+    border-top: 1px solid var(--bg-border);
+    padding: 4rem 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--bg-border);
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-manga-title {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--bomb-orange);
+    letter-spacing: 2px;
+}
+
+.footer-sub {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-bone);
+    margin: 0.2rem 0;
+}
+
+.footer-author {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+}
+
+.footer-nav {
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+
+.footer-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color var(--transition-fast);
+}
+
+.footer-nav a:hover {
+    color: var(--bomb-orange);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-tags {
+    display: flex;
+    gap: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   14. RESPONSIVE BREAKPOINTS (MOBILE FIRST ADAPTATIONS)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .story-duo-grid, .reversed-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .hero-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manga-impact-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .manga-panels-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --header-height: 65px;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .main-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: rgba(10, 10, 12, 0.98);
+        padding: 2rem 1.5rem;
+        border-bottom: 1px solid var(--bomb-border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+        display: none;
+    }
+
+    .main-nav.menu-open {
+        display: block;
+    }
+
+    .main-nav .nav-links {
+        flex-direction: column;
+        gap: 1.4rem;
+    }
+
+    .hud-top-bar {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .fighter-reze .fighter-name, .status-badge.danger {
+        text-align: center;
+        float: none;
+    }
+
+    .versus-stamp {
+        margin: 0 auto;
+    }
+
+    .choice-buttons {
+        flex-direction: column;
+    }
+}

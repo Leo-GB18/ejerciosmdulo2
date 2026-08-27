@@ -1,0 +1,38 @@
+body {
+    background-color: #8efbff;
+    color: #000000;
+    font-family: sans-serif;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #350d94;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #350d94;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #475569;
+    margin-bottom: 15px;
+}
+
+ul {
+    color: #475569;
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+img {
+    border-radius: 8px;
+    margin-top: 10px;
+}

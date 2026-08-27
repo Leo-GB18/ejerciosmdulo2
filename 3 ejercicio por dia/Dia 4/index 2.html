@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jujutsu Kaisen - El Dominio de la Energía Maldita</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet">
+
+    <style>
+        /* Variables globales dinámicas para el Aura Shift */
+        :root {
+            --aura-color: #00E5FF;
+            --aura-glow: rgba(0, 229, 255, 0.4);
+            --aura-dark: #0088FF;
+        }
+
+        body {
+            background-color: #050505;
+            color: #E2E8F0;
+            font-family: 'Oswald', sans-serif;
+            transition: background-color 0.5s ease, border-color 0.5s ease;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Clases de UI reactivas al aura */
+        .aura-border {
+            border-color: var(--aura-color) !important;
+            box-shadow: 0 0 15px var(--aura-glow);
+        }
+
+        .aura-text-glow {
+            color: var(--aura-color);
+            text-shadow: 0 0 10px var(--aura-glow), 0 0 20px var(--aura-color);
+        }
+
+        .aura-bg-glow {
+            background-color: var(--aura-color);
+            box-shadow: 0 0 20px var(--aura-glow);
+        }
+
+        /* Animación de Expansión de Dominio */
+        @keyframes domainPulse {
+            0% {
+                box-shadow: 0 0 10px var(--aura-glow), inset 0 0 15px var(--aura-glow);
+            }
+
+            50% {
+                box-shadow: 0 0 35px var(--aura-color), inset 0 0 40px var(--aura-color);
+            }
+
+            100% {
+                box-shadow: 0 0 10px var(--aura-glow), inset 0 0 15px var(--aura-glow);
+            }
+        }
+
+        .domain-active {
+            animation: domainPulse 2s infinite ease-in-out;
+        }
+
+        /* Overlay de Energía Residual / Grid Scanline */
+        .cursed-overlay {
+            background: radial-gradient(circle, transparent 40%, #000 150%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.4) 2px, rgba(0, 0, 0, 0.4) 4px);
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--aura-color);
+        }
+    </style>
+</head>
+
+<body id="app-body" class="min-h-screen relative flex flex-col selection:bg-white selection:text-black">
+    <div class="cursed-overlay fixed inset-0 z-50"></div>
+
+    <!-- NAVBAR -->
+    <header
+        class="bg-black/90 border-b border-white/10 sticky top-0 z-40 px-6 py-4 flex justify-between items-center backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined aura-text-glow text-3xl">auto_awesome</span>
+            <h1 class="font-cinzel text-xl md:text-2xl font-black tracking-widest text-white">JUJUTSU KAISEN</h1>
+        </div>
+
+        <nav class="hidden md:flex gap-6 text-sm tracking-widest font-mono-tech">
+            <a href="#hero" class="hover:text-white transition-colors aura-text-glow">DOMINIO</a>
+            <a href="#lore" class="hover:text-white transition-colors">LORE INTERACTIVO</a>
+            <a href="#roster" class="hover:text-white transition-colors">HECHICEROS & MALDICIONES</a>
+            <a href="#arena" class="hover:text-white transition-colors">DUELO DE DOMINIOS</a>
+        </nav>
+
+        <button onclick="playCursedAudio()"
+            class="aura-border border px-3 py-1.5 rounded font-mono-tech text-xs flex items-center gap-2 hover:bg-white/10 transition-all">
+            <span class="material-symbols-outlined text-sm aura-text-glow">graphic_eq</span>
+            <span id="audio-status">ECO DE DOMINIO</span>
+        </button>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 flex flex-col gap-12 z-10">
+
+        <!-- HERO SECTION -->
+        <section id="hero"
+            class="relative bg-neutral-950 border border-white/10 rounded-xl p-8 overflow-hidden domain-active aura-border">
+            <div
+                class="absolute top-4 right-4 font-mono-tech text-xs px-3 py-1 rounded bg-black/60 border border-white/20">
+                AURA ACTIVA: <span id="current-aura-name" class="aura-text-glow font-bold">SATORU GOJO</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="font-mono-tech text-xs tracking-widest aura-text-glow uppercase">// EXPANSIÓN DE
+                        DOMINIO Y ENERGÍA MALDITA</span>
+                    <h2 class="font-cinzel text-4xl md:text-6xl text-white font-black leading-tight">
+                        EL DOMINIO DE LA ENERGÍA MALDITA
+                    </h2>
+                    <p class="font-mono-tech text-sm text-neutral-400 max-w-2xl">
+                        Controla el flujo de la energía residual, desata expansiones territoriales letales y experimenta
+                        el choque supremo entre la fuerza de la humanidad y las maldiciones de grado especial.
+                    </p>
+
+                    <!-- SELECTOR RÁPIDO DE AURAS -->
+                    <div class="pt-4">
+                        <span class="font-mono-tech text-xs text-neutral-500 block mb-2 uppercase">SELECCIONAR AURA Y
+                            HECHICERO:</span>
+                        <div class="flex flex-wrap gap-3" id="aura-selector-container">
+                            <!-- Inyectado mediante JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="lg:col-span-4 bg-black/80 border border-white/10 rounded-lg p-6 flex flex-col items-center justify-center text-center">
+                    <div id="hero-portrait"
+                        class="w-32 h-32 rounded-full border-2 aura-border flex items-center justify-center mb-4 transition-all duration-500">
+                        <span class="material-symbols-outlined text-6xl aura-text-glow">eye_tracking</span>
+                    </div>
+                    <h3 id="hero-char-name" class="font-cinzel text-2xl font-bold text-white">SATORU GOJO</h3>
+                    <p id="hero-char-title" class="font-mono-tech text-xs text-neutral-400 mt-1">El Hechicero Más Fuerte
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LORE INTERACTIVO (MINI-HISTORIA) -->
+        <section id="lore" class="bg-neutral-950 border border-white/10 rounded-xl p-6 md:p-8 space-y-6">
+            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                <div>
+                    <h3 class="font-cinzel text-2xl text-white font-bold">CRÓNICAS MALDITAS (MINI-HISTORIA)</h3>
+                    <p class="font-mono-tech text-xs text-neutral-400">Toma decisiones y altera el destino del Incidente
+                        de la Pasarela Celestial o el Despertar de Sukuna.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="loadStory('gojo')"
+                        class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 rounded hover:bg-white/10">PASARELA
+                        CELESTIAL</button>
+                    <button onclick="loadStory('sukuna')"
+                        class="font-mono-tech text-xs px-3 py-1.5 border border-white/20 rounded hover:bg-white/10">EL
+                        DESPERTAR</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div
+                    class="lg:col-span-8 bg-black/60 border border-white/10 rounded-lg p-6 font-mono-tech text-sm space-y-4">
+                    <div id="story-title" class="aura-text-glow font-bold text-base"></div>
+                    <p id="story-text" class="text-neutral-300 leading-relaxed"></p>
+                    <div id="story-choices" class="flex flex-wrap gap-3 pt-4 border-t border-white/10"></div>
+                </div>
+
+                <div
+                    class="lg:col-span-4 bg-black/60 border border-white/10 rounded-lg p-6 font-mono-tech text-xs flex flex-col justify-between">
+                    <div>
+                        <span class="aura-text-glow block font-bold mb-2 uppercase">REGISTRO DE CONSECUENCIAS</span>
+                        <div id="story-log" class="text-neutral-400 space-y-2">
+                            > Elige un camino para comenzar la simulación del relato...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roster" class="space-y-6">
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/10 pb-4 gap-4">
+                <div>
+                    <h3 class="font-cinzel text-3xl text-white font-bold">ENCICLOPEDIA DE HECHICEROS Y MALDICIONES</h3>
+                    <p class="font-mono-tech text-xs text-neutral-400">Selecciona un personaje para sintonizar la
+                        interfaz con su aura innata.</p>
+                </div>
+
+                <div class="flex gap-2 font-mono-tech text-xs">
+                    <button onclick="filterRoster('all')"
+                        class="px-3 py-1.5 border border-white/20 rounded bg-white/10">TODOS</button>
+                    <button onclick="filterRoster('hero')"
+                        class="px-3 py-1.5 border border-white/20 rounded hover:bg-white/10">HÉROES</button>
+                    <button onclick="filterRoster('villain')"
+                        class="px-3 py-1.5 border border-white/20 rounded hover:bg-white/10">VILLANOS</button>
+                </div>
+            </div>
+
+            <div id="roster-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjetas inyectadas por JS -->
+            </div>
+        </section>
+
+        <!-- SIMULADOR DE COMBATE (DUELO DE DOMINIOS) -->
+        <section id="arena" class="bg-neutral-950 border border-white/10 rounded-xl p-6 md:p-8 space-y-6 aura-border">
+            <div class="border-b border-white/10 pb-4">
+                <h3 class="font-cinzel text-3xl text-white font-bold">DUELO DE DOMINIOS: SIMULADOR DE COMBATE</h3>
+                <p class="font-mono-tech text-xs text-neutral-400">Configura un choque táctico en tiempo real.
+                    Selecciona tu hechicero y rival.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- COMBATIENTE 1 (JUGADOR) -->
+                <div class="lg:col-span-5 bg-black/80 border border-white/10 rounded-lg p-5 space-y-4">
+                    <div class="flex justify-between items-center font-mono-tech text-xs">
+                        <span class="text-neutral-400">JUGADOR 1</span>
+                        <select id="p1-select" onchange="setupArena()"
+                            class="bg-neutral-900 border border-white/20 text-white rounded px-2 py-1 outline-none">
+                            <!-- JS Inject -->
+                        </select>
+                    </div>
+
+                    <h4 id="p1-name" class="font-cinzel text-2xl font-bold text-white">SATORU GOJO</h4>
+
+                    <!-- BARRAS HP/CE -->
+                    <div class="space-y-2 font-mono-tech text-xs">
+                        <div>
+                            <div class="flex justify-between text-neutral-400 mb-1">
+                                <span>SALUD (HP)</span>
+                                <span id="p1-hp-txt">100 / 100</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="p1-hp-bar" class="bg-emerald-500 h-full w-full transition-all"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-neutral-400 mb-1">
+                                <span>ENERGÍA MALDITA (CE)</span>
+                                <span id="p1-ce-txt">100 / 100</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="p1-ce-bar" class="aura-bg-glow h-full w-full transition-all"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACCIONES DE COMBATE -->
+                    <div class="grid grid-cols-3 gap-2 font-mono-tech text-xs pt-2">
+                        <button onclick="executeTurn('basic')"
+                            class="bg-neutral-900 border border-white/20 hover:border-white text-white p-2 rounded">BÁSICO
+                            (+15 CE)</button>
+                        <button onclick="executeTurn('special')"
+                            class="bg-neutral-900 border border-white/20 hover:border-white text-white p-2 rounded">TÉCNICA
+                            (-30 CE)</button>
+                        <button onclick="executeTurn('domain')"
+                            class="bg-neutral-900 border border-white/20 aura-border text-white p-2 rounded font-bold">DOMINIO
+                            (-60 CE)</button>
+                    </div>
+                </div>
+
+                <!-- VERSUS -->
+                <div
+                    class="lg:col-span-2 flex flex-col items-center justify-center text-center space-y-2 font-mono-tech">
+                    <span class="font-cinzel text-4xl font-black aura-text-glow">VS</span>
+                    <button onclick="resetArena()" class="text-xs text-neutral-500 hover:text-white underline">REINICIAR
+                        COMBATE</button>
+                </div>
+
+                <!-- COMBATIENTE 2 (RIVAL / IA) -->
+                <div class="lg:col-span-5 bg-black/80 border border-white/10 rounded-lg p-5 space-y-4">
+                    <div class="flex justify-between items-center font-mono-tech text-xs">
+                        <span class="text-neutral-400">RIVAL (IA)</span>
+                        <select id="p2-select" onchange="setupArena()"
+                            class="bg-neutral-900 border border-white/20 text-white rounded px-2 py-1 outline-none">
+                            <!-- JS Inject -->
+                        </select>
+                    </div>
+
+                    <h4 id="p2-name" class="font-cinzel text-2xl font-bold text-white">RYOMEN SUKUNA</h4>
+
+                    <!-- BARRAS HP/CE -->
+                    <div class="space-y-2 font-mono-tech text-xs">
+                        <div>
+                            <div class="flex justify-between text-neutral-400 mb-1">
+                                <span>SALUD (HP)</span>
+                                <span id="p2-hp-txt">100 / 100</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="p2-hp-bar" class="bg-emerald-500 h-full w-full transition-all"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-neutral-400 mb-1">
+                                <span>ENERGÍA MALDITA (CE)</span>
+                                <span id="p2-ce-txt">100 / 100</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="p2-ce-bar" class="bg-red-600 h-full w-full transition-all"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-neutral-900/50 border border-white/10 rounded p-2 text-center font-mono-tech text-xs text-neutral-400">
+                        IA LISTA PARA REACCIONAR
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOG DE EVENTOS -->
+            <div class="bg-black border border-white/10 rounded-lg p-4 font-mono-tech text-xs">
+                <span class="text-neutral-500 block mb-2 font-bold">// REGISTRO DE EVENTOS DEL COMBATE:</span>
+                <div id="battle-log" class="h-28 overflow-y-auto space-y-1 text-neutral-300">
+                    <p class="text-neutral-500">> Duelo inicializado. Elige una acción táctica.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black border-t border-white/10 py-4 text-center font-mono-tech text-xs text-neutral-500 z-10">
+        JUJUTSU KAISEN - CONSOLA DE ENERGÍA MALDITA &copy; 2026
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT ES6+ -->
+    <script>
+        // BASE DE DATOS DE PERSONAJES Y AURAS
+        const characters = [
+            {
+                id: 'gojo',
+                name: 'Satoru Gojo',
+                title: 'El Hechicero Más Fuerte',
+                type: 'hero',
+                auraColor: '#00E5FF',
+                auraGlow: 'rgba(0, 229, 255, 0.4)',
+                auraDark: '#0088FF',
+                technique: 'Ilimitado (Azul, Rojo, Púrpura)',
+                domain: 'Vacío Inconmensurable',
+                stats: { hp: 100, ce: 100, atk: 35 },
+                icon: 'eye_tracking',
+                description: 'Poseedor de los Seis Ojos y la técnica del Ilimitado. Capaz de manipular el espacio a escala atómica.'
+            },
+            {
+                id: 'sukuna',
+                name: 'Ryomen Sukuna',
+                title: 'El Rey de las Maldiciones',
+                type: 'villain',
+                auraColor: '#FF0033',
+                auraGlow: 'rgba(255, 0, 51, 0.4)',
+                auraDark: '#8B0000',
+                technique: 'Corte y Desmantelar / Furia del Fuego',
+                domain: 'Santuario Malevolente',
+                stats: { hp: 100, ce: 100, atk: 38 },
+                icon: 'skull',
+                description: 'Maldición encarnada con cuatro brazos y dos rostros. Domina cortes invisibles capaces de partir la realidad.'
+            },
+            {
+                id: 'yuji',
+                name: 'Yuji Itadori',
+                title: 'El Recipiente del Rey',
+                type: 'hero',
+                auraColor: '#FF9900',
+                auraGlow: 'rgba(255, 153, 0, 0.4)',
+                auraDark: '#FFD700',
+                technique: 'Puño Divergente / Destello Negro',
+                domain: 'Puño del Alma Enlazada',
+                stats: { hp: 95, ce: 85, atk: 30 },
+                icon: 'fitness_center',
+                description: 'Posee una fuerza física sobrehumana y un control instintivo del Destello Negro.'
+            },
+            {
+                id: 'megumi',
+                name: 'Megumi Fushiguro',
+                title: 'Líder del Clan Zenin',
+                type: 'hero',
+                auraColor: '#00FF88',
+                auraGlow: 'rgba(0, 255, 136, 0.4)',
+                auraDark: '#05445E',
+                technique: 'Técnica de las Diez Sombras',
+                domain: 'Jardín de las Sombras Quiméricas',
+                stats: { hp: 85, ce: 90, atk: 25 },
+                icon: 'dark_mode',
+                description: 'Invoca Shikigamis usando las sombras como catalizador, incluyendo a Mahoraga.'
+            },
+            {
+                id: 'geto',
+                name: 'Suguru Geto / Kenjaku',
+                title: 'El Hechicero de la Era Heian',
+                type: 'villain',
+                auraColor: '#9D00FF',
+                auraGlow: 'rgba(157, 0, 255, 0.4)',
+                auraDark: '#4B0082',
+                technique: 'Manipulación de Espíritus Malditos / Uzumaki',
+                domain: 'Útero Womb Profano',
+                stats: { hp: 90, ce: 95, atk: 28 },
+                icon: 'coronavirus',
+                description: 'Absorbe y domina miles de maldiciones para desatar ataques masivos devastadores.'
+            },
+            {
+                id: 'yuta',
+                name: 'Yuta Okkotsu',
+                title: 'El Hechicero Prodigio',
+                type: 'hero',
+                auraColor: '#E0E6ED',
+                auraGlow: 'rgba(224, 230, 237, 0.4)',
+                auraDark: '#94A3B8',
+                technique: 'Copia Incondicional de Técnicas / Rika',
+                domain: 'Amor Mutuo e Incondicional',
+                stats: { hp: 95, ce: 100, atk: 32 },
+                icon: 'swords',
+                description: 'Posee reservas de energía maldita superiores a Gojo y la manifestación de la reina de las maldiciones, Rika.'
+            }
+        ];
+
+        let activeCharacter = characters[0];
+
+        // LÓGICA DE CAMBIO DE AURA Y TEMA (AURA SHIFT)
+        function setAuraTheme(char) {
+            activeCharacter = char;
+            const root = document.documentElement;
+            root.style.setProperty('--aura-color', char.auraColor);
+            root.style.setProperty('--aura-glow', char.auraGlow);
+            root.style.setProperty('--aura-dark', char.auraDark);
+
+            document.getElementById('current-aura-name').innerText = char.name.toUpperCase();
+            document.getElementById('hero-char-name').innerText = char.name;
+            document.getElementById('hero-char-title').innerText = char.title;
+
+            const portrait = document.getElementById('hero-portrait');
+            portrait.innerHTML = `<span class="material-symbols-outlined text-6xl aura-text-glow">${char.icon}</span>`;
+        }
+
+        function renderAuraSelector() {
+            const container = document.getElementById('aura-selector-container');
+            container.innerHTML = characters.map(c => `
+                <button onclick="setAuraTheme(characters.find(x=>x.id==='${c.id}'))" 
+                        class="font-mono-tech text-xs px-3 py-1.5 rounded border border-white/20 hover:border-white transition-all flex items-center gap-2"
+                        style="background: linear-gradient(90deg, transparent, ${c.auraGlow})">
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${c.auraColor}"></span>
+                    <span>${c.name}</span>
+                </button>
+            `).join('');
+        }
+
+        // RENDER DE LA ENCICLOPEDIA (ROSTER)
+        function renderRoster(list) {
+            const container = document.getElementById('roster-grid');
+            container.innerHTML = list.map(c => `
+                <div class="bg-neutral-950 border border-white/10 rounded-lg p-5 flex flex-col justify-between hover:border-white/40 transition-all cursor-pointer"
+                     onclick="setAuraTheme(characters.find(x=>x.id==='${c.id}'))">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded border border-white/20 uppercase" style="color: ${c.auraColor}">${c.type}</span>
+                            <span class="material-symbols-outlined text-2xl" style="color: ${c.auraColor}">${c.icon}</span>
+                        </div>
+                        <h4 class="font-cinzel text-xl font-bold text-white">${c.name}</h4>
+                        <span class="font-mono-tech text-xs text-neutral-400 block mb-3">${c.title}</span>
+                        <p class="font-mono-tech text-xs text-neutral-300 mb-4">${c.description}</p>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-3 space-y-1 font-mono-tech text-[11px]">
+                        <div class="text-neutral-400"><strong class="text-white">TÉCNICA:</strong> ${c.technique}</div>
+                        <div class="text-neutral-400"><strong class="text-white">DOMINIO:</strong> ${c.domain}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterRoster(type) {
+            if (type === 'all') renderRoster(characters);
+            else renderRoster(characters.filter(c => c.type === type));
+        }
+
+        // LÓGICA DE LA MINI-HISTORIA INTERACTIVA
+        const stories = {
+            gojo: {
+                title: "EL INCIDENTE DE LA PASARELA CELESTIAL",
+                text: "Año 2006. Satoru Gojo y Suguru Geto custodian al Recipiente del Plasma Estelar. De pronto, la presencia invisible de Toji Fushiguro quiebra el espacio. Tu percepción de los Seis Ojos detecta la falta total de energía maldita.",
+                choices: [
+                    { text: "Mantener la Inviolabilidad y contraatacar con Azul", log: "Mantienes la guardia alta. Toji evalúa tu distancia desde la penumbra." },
+                    { text: "Bajar la guardia temporalmente para salvar al Recipiente", log: "Riesgo extremo. Toji aprovecha la brecha con la Lanza Invertida del Cielo." }
+                ]
+            },
+            sukuna: {
+                title: "EL DESPERTAR DEL REY EN SHIBUYA",
+                text: "Yuji Itadori ha consumido 15 dedos de golpe. El control del cuerpo pasa instantáneamente a Ryomen Sukuna. Frente a ti, la maldición de grado especial Jogo aguarda órdenes.",
+                choices: [
+                    { text: "Desplegar el Santuario Malevolente de inmediato", log: "Cortes de 200 metros reducen la zona a polvo atómico." },
+                    { text: "Desafiar a Jogo a un duelo de fuego sin usar cortes", log: "Usas la técnica de llama innata. Jogo es incinerado en su propio elemento." }
+                ]
+            }
+        };
+
+        function loadStory(key) {
+            const st = stories[key];
+            document.getElementById('story-title').innerText = st.title;
+            document.getElementById('story-text').innerText = st.text;
+
+            const choicesContainer = document.getElementById('story-choices');
+            choicesContainer.innerHTML = st.choices.map(ch => `
+                <button onclick="makeChoice('${ch.log}')" class="bg-neutral-900 border border-white/20 hover:border-white px-3 py-2 rounded text-xs text-white">
+                    ${ch.text}
+                </button>
+            `).join('');
+        }
+
+        function makeChoice(logText) {
+            const log = document.getElementById('story-log');
+            log.innerHTML += `<p class="aura-text-glow">> ${logText}</p>`;
+        }
+
+        // MOTOR DEL SIMULADOR DE COMBATE (DUELO DE DOMINIOS)
+        let p1State = { hp: 100, ce: 100 };
+        let p2State = { hp: 100, ce: 100 };
+        let p1Char, p2Char;
+
+        function populateArenaSelects() {
+            const s1 = document.getElementById('p1-select');
+            const s2 = document.getElementById('p2-select');
+
+            const options = characters.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            s1.innerHTML = options;
+            s2.innerHTML = options;
+
+            s1.value = 'gojo';
+            s2.value = 'sukuna';
+            setupArena();
+        }
+
+        function setupArena() {
+            const id1 = document.getElementById('p1-select').value;
+            const id2 = document.getElementById('p2-select').value;
+
+            p1Char = characters.find(c => c.id === id1);
+            p2Char = characters.find(c => c.id === id2);
+
+            document.getElementById('p1-name').innerText = p1Char.name;
+            document.getElementById('p2-name').innerText = p2Char.name;
+
+            resetArena();
+        }
+
+        function resetArena() {
+            p1State = { hp: 100, ce: 100 };
+            p2State = { hp: 100, ce: 100 };
+            updateArenaUI();
+            document.getElementById('battle-log').innerHTML = '<p class="text-neutral-500">> Combate reiniciado. Elige una acción.</p>';
+        }
+
+        function updateArenaUI() {
+            document.getElementById('p1-hp-bar').style.width = `${Math.max(0, p1State.hp)}%`;
+            document.getElementById('p1-hp-txt').innerText = `${Math.max(0, p1State.hp)} / 100`;
+            document.getElementById('p1-ce-bar').style.width = `${Math.max(0, p1State.ce)}%`;
+            document.getElementById('p1-ce-txt').innerText = `${Math.max(0, p1State.ce)} / 100`;
+
+            document.getElementById('p2-hp-bar').style.width = `${Math.max(0, p2State.hp)}%`;
+            document.getElementById('p2-hp-txt').innerText = `${Math.max(0, p2State.hp)} / 100`;
+            document.getElementById('p2-ce-bar').style.width = `${Math.max(0, p2State.ce)}%`;
+            document.getElementById('p2-ce-txt').innerText = `${Math.max(0, p2State.ce)} / 100`;
+        }
+
+        function appendLog(msg) {
+            const blog = document.getElementById('battle-log');
+            blog.innerHTML += `<p>${msg}</p>`;
+            blog.scrollTop = blog.scrollHeight;
+        }
+
+        function executeTurn(action) {
+            if (p1State.hp <= 0 || p2State.hp <= 0) return;
+
+            // TURNO JUGADOR
+            let dmg = 0;
+            if (action === 'basic') {
+                dmg = 15;
+                p1State.ce = Math.min(100, p1State.ce + 15);
+                appendLog(`> <strong class="text-white">${p1Char.name}</strong> ejecuta un ataque físico reforzado (+15 CE, -${dmg} HP).`);
+            } else if (action === 'special') {
+                if (p1State.ce < 30) {
+                    appendLog(`> <span class="text-red-400">Energía Maldita insuficiente para Técnica Innata.</span>`);
+                    return;
+                }
+                dmg = 30;
+                p1State.ce -= 30;
+                appendLog(`> <strong class="aura-text-glow">${p1Char.name}</strong> desata su técnica: <em>${p1Char.technique}</em> (-${dmg} HP).`);
+            } else if (action === 'domain') {
+                if (p1State.ce < 60) {
+                    appendLog(`> <span class="text-red-400">Energía Maldita insuficiente para Expansión de Dominio.</span>`);
+                    return;
+                }
+                dmg = 50;
+                p1State.ce -= 60;
+                appendLog(`> <strong class="text-yellow-400">¡EXPANSIÓN DE DOMINIO!</strong> ${p1Char.name} abre <em>"${p1Char.domain}"</em> (-${dmg} HP).`);
+            }
+
+            p2State.hp -= dmg;
+            updateArenaUI();
+
+            if (p2State.hp <= 0) {
+                appendLog(`> <strong class="text-emerald-400">¡VICTORIA! ${p2Char.name} ha sido exorcizado/derrotado.</strong>`);
+                return;
+            }
+
+            // TURNO IA (RIVAL)
+            setTimeout(() => {
+                let aiDmg = 12;
+                if (p2State.ce >= 60 && Math.random() > 0.4) {
+                    aiDmg = 45;
+                    p2State.ce -= 60;
+                    appendLog(`> <strong class="text-red-500">¡CHOQUE DE DOMINIOS!</strong> ${p2Char.name} responde con <em>"${p2Char.domain}"</em> (-${aiDmg} HP).`);
+                } else if (p2State.ce >= 30) {
+                    aiDmg = 25;
+                    p2State.ce -= 30;
+                    appendLog(`> <strong class="text-orange-400">${p2Char.name}</strong> contraataca con <em>${p2Char.technique}</em> (-${aiDmg} HP).`);
+                } else {
+                    p2State.ce = Math.min(100, p2State.ce + 15);
+                    appendLog(`> ${p2Char.name} recupera energía y realiza un golpe directo (-${aiDmg} HP).`);
+                }
+
+                p1State.hp -= aiDmg;
+                updateArenaUI();
+
+                if (p1State.hp <= 0) {
+                    appendLog(`> <strong class="text-red-600">DERROTA... Has sucumbido ante el poder de ${p2Char.name}.</strong>`);
+                }
+            }, 600);
+        }
+
+        function playCursedAudio() {
+            const btn = document.getElementById('audio-status');
+            btn.innerText = btn.innerText === 'ECO DE DOMINIO' ? 'DOMINIO RESONANDO' : 'ECO DE DOMINIO';
+        }
+
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAuraSelector();
+            renderRoster(characters);
+            loadStory('gojo');
+            populateArenaSelects();
+            setAuraTheme(characters[0]);
+        });
+    </script>
+</body>
+
+</html>

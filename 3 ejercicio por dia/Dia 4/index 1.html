@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Casa de Papel - Centro de Mando Táctico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Oswald:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dali-red': '#E50914',
+                        'dali-red-dark': '#93000A',
+                        'tactical-black': '#0A0A0A',
+                        'tactical-gray': '#121212',
+                        'tactical-surface': '#1E1E1E',
+                        'gold-accent': '#FFD700',
+                        'gold-dim': '#C5A000',
+                        'steel-gray': '#2A2A2A',
+                        'border-red': 'rgba(229, 9, 20, 0.4)'
+                    },
+                    fontFamily: {
+                        bebas: ['"Bebas Neue"', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #E5E2E1;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.3) 2px, rgba(0, 0, 0, 0.3) 4px);
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 51%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.4;
+        }
+
+        .pulse-alarm {
+            animation: red-alarm 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes red-alarm {
+            0% {
+                box-shadow: inset 0 0 20px rgba(229, 9, 20, 0.2);
+            }
+
+            100% {
+                box-shadow: inset 0 0 80px rgba(229, 9, 20, 0.7);
+            }
+        }
+
+        .glitch-card {
+            transition: all 0.2s ease;
+        }
+
+        .glitch-card:hover {
+            transform: translateY(-4px);
+            border-color: #FFD700;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #E50914;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD700;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-oswald flex flex-col selection:bg-dali-red selection:text-white">
+
+    <div class="scanline"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header
+        class="bg-tactical-gray border-b border-steel-gray px-4 py-3 sticky top-0 z-50 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-dali-red animate-ping"></span>
+                <span class="font-bebas text-3xl text-dali-red tracking-widest leading-none">PROFESOR // MANDO
+                    TÁCTICO</span>
+            </div>
+            <span
+                class="hidden md:inline-block bg-dali-red-dark text-white text-xs font-mono px-2 py-0.5 border border-dali-red">
+                ESTADO: ENCRIPTADO AES-256
+            </span>
+        </div>
+
+        <nav class="hidden lg:flex gap-6 font-bebas text-xl text-gray-400">
+            <a href="#hero" class="hover:text-gold-accent transition-colors">CENTRO DE CONTROL</a>
+            <a href="#expedientes" class="hover:text-gold-accent transition-colors">EXPEDIENTES BANDA</a>
+            <a href="#operaciones" class="hover:text-gold-accent transition-colors">OPERACIONES</a>
+            <a href="#simulador" class="hover:text-gold-accent transition-colors">SIMULADOR</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+            <button id="btn-bella-ciao" onclick="toggleBellaCiao()"
+                class="bg-dali-red hover:bg-red-700 text-white font-bebas text-lg px-4 py-1.5 border border-red-400 flex items-center gap-2 transition-all transform active:scale-95">
+                <span class="material-symbols-outlined text-sm">volume_up</span>
+                <span id="txt-bella-ciao">MODO BELLA CIAO</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col gap-10">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="bg-tactical-surface border border-steel-gray p-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-dali-red text-white font-mono text-xs px-3 py-1 font-bold">
+                EN VIVO // OBJETIVO NACIONAL
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 flex flex-col gap-3">
+                    <div class="flex items-center gap-2 text-gold-accent font-mono text-sm">
+                        <span class="material-symbols-outlined text-base">radar</span>
+                        <span>PLAN DE OPERACIONES: CENTRO DE MANDO CENTRAL</span>
+                    </div>
+                    <h1 class="font-bebas text-5xl md:text-7xl text-white tracking-wider leading-none">
+                        "LA VERDADERA GUERRA NO ES DE ARMAS, ES DE ESTRATEGIA"
+                    </h1>
+                    <p class="font-mono text-sm text-gray-400 max-w-xl">
+                        Consola táctica de monitoreo para la supervisión de la Reserva Nacional de Oro y producción de
+                        papel moneda. Sistema de mando directo de El Profesor.
+                    </p>
+                </div>
+
+                <div
+                    class="lg:col-span-5 bg-tactical-black border border-dali-red p-6 flex flex-col justify-center items-center text-center relative">
+                    <span class="font-mono text-xs text-gray-400 tracking-widest mb-1">BOTÍN TOTAL ACUMULADO /
+                        ESCAPADO</span>
+                    <div id="counter-yield"
+                        class="font-bebas text-5xl md:text-6xl text-gold-accent tracking-wider font-bold">
+                        €2,400,000,000
+                    </div>
+                    <div class="w-full bg-steel-gray h-2 mt-4 relative overflow-hidden">
+                        <div class="bg-gold-accent h-full w-[85%] animate-pulse"></div>
+                    </div>
+                    <div class="flex justify-between w-full font-mono text-[10px] text-gray-400 mt-2">
+                        <span>FÁBRICA DE MONEDA: €984M</span>
+                        <span>BANCO DE ESPAÑA: €1,416M</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EXPEDIENTES DE LA BANDA -->
+        <section id="expedientes" class="flex flex-col gap-6">
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-steel-gray pb-4 gap-4">
+                <div>
+                    <h2 class="font-bebas text-4xl text-dali-red tracking-wider">EXPEDIENTES DE LA BANDA (DOSSIER
+                        TÁCTICO)</h2>
+                    <p class="font-mono text-xs text-gray-400">Selecciona o filtra por rol táctico para examinar
+                        antecedentes y logros principales.</p>
+                </div>
+
+                <!-- FILTROS DE HABILIDADES -->
+                <div class="flex flex-wrap gap-2 font-mono text-xs">
+                    <button onclick="filterCrew('all')"
+                        class="btn-filter bg-dali-red text-white px-3 py-1.5 border border-dali-red">TODOS</button>
+                    <button onclick="filterCrew('Estrategia')"
+                        class="btn-filter bg-tactical-surface text-gray-300 hover:text-white px-3 py-1.5 border border-steel-gray">ESTRATEGIA</button>
+                    <button onclick="filterCrew('Fuerza')"
+                        class="btn-filter bg-tactical-surface text-gray-300 hover:text-white px-3 py-1.5 border border-steel-gray">FUERZA</button>
+                    <button onclick="filterCrew('Logística')"
+                        class="btn-filter bg-tactical-surface text-gray-300 hover:text-white px-3 py-1.5 border border-steel-gray">LOGÍSTICA</button>
+                    <button onclick="filterCrew('Ingeniería')"
+                        class="btn-filter bg-tactical-surface text-gray-300 hover:text-white px-3 py-1.5 border border-steel-gray">INGENIERÍA</button>
+                </div>
+            </div>
+
+            <!-- GRID DE LADRONES -->
+            <div id="crew-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Se inyecta dinámicamente desde JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. LOGROS TÁCTICOS Y OPERACIONES -->
+        <section id="operaciones" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- TIMELINE OPERACIÓN MONEDA -->
+            <div class="lg:col-span-6 bg-tactical-surface border border-steel-gray p-6 flex flex-col gap-4">
+                <div class="border-b border-steel-gray pb-2 flex justify-between items-center">
+                    <h3 class="font-bebas text-2xl text-gold-accent tracking-wider">OPERACIÓN MONEDA: 11 DÍAS EN LA FNMT
+                    </h3>
+                    <span class="font-mono text-xs text-dali-red">MINT_HEIST_LOG</span>
+                </div>
+
+                <div class="space-y-4 font-mono text-xs">
+                    <div class="border-l-2 border-dali-red pl-4 py-1">
+                        <span class="text-gold-accent font-bold">DÍA 1 - INCURSIÓN:</span>
+                        <p class="text-gray-300 mt-0.5">Toma exitosa de la Fábrica Nacional de Moneda y Timbre. Control
+                            de 67 rehenes y bloqueo de comunicaciones.</p>
+                    </div>
+                    <div class="border-l-2 border-dali-red pl-4 py-1">
+                        <span class="text-gold-accent font-bold">DÍA 3 - IMPRENTA A MÁXIMA CAPACIDAD:</span>
+                        <p class="text-gray-300 mt-0.5">Nairobi bate récord de impresión continua en billetes de 50€ no
+                            correlativos.</p>
+                    </div>
+                    <div class="border-l-2 border-dali-red pl-4 py-1">
+                        <span class="text-gold-accent font-bold">DÍA 8 - EXCAVACIÓN DEL TÚNEL:</span>
+                        <p class="text-gray-300 mt-0.5">Moscú y Denver conectan el túnel de escape con el taller del
+                            Profesor en Toledo.</p>
+                    </div>
+                    <div class="border-l-2 border-dali-red pl-4 py-1">
+                        <span class="text-gold-accent font-bold">DÍA 11 - EXTRACCIÓN Y SACRIFICIO:</span>
+                        <p class="text-gray-300 mt-0.5">Escape con €984,000,000 tras contención táctica de Berlín en la
+                            cámara principal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAGRAMA OPERACIÓN ORO -->
+            <div class="lg:col-span-6 bg-tactical-surface border border-steel-gray p-6 flex flex-col gap-4">
+                <div class="border-b border-steel-gray pb-2 flex justify-between items-center">
+                    <h3 class="font-bebas text-2xl text-gold-accent tracking-wider">OPERACIÓN ORO: LÓGICA DE EXTRACCIÓN
+                    </h3>
+                    <span class="font-mono text-xs text-dali-red">GOLD_EXTRACTION_SYS</span>
+                </div>
+
+                <div class="bg-tactical-black border border-steel-gray p-4 flex flex-col gap-3 font-mono text-xs">
+                    <div class="flex items-center gap-3 bg-tactical-gray p-2 border border-steel-gray">
+                        <span class="material-symbols-outlined text-gold-accent">local_fire_department</span>
+                        <div>
+                            <span class="text-white font-bold">PASO 1: FUNDICIÓN A GRANALLA</span>
+                            <p class="text-gray-400 text-[11px]">Conversión de 90 toneladas de lingotes de oro en
+                                pepitas de 3mm dentro de la cámara acorazada.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-tactical-gray p-2 border border-steel-gray">
+                        <span class="material-symbols-outlined text-dali-red">water_pump</span>
+                        <div>
+                            <span class="text-white font-bold">PASO 2: BOMBEO DE ALTA PRESIÓN</span>
+                            <p class="text-gray-400 text-[11px]">Uso de la máquina industrial Tomsk para bombear la
+                                granalla por el alcantarillado hasta el Estanque de Tormentas.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-tactical-gray p-2 border border-steel-gray">
+                        <span class="material-symbols-outlined text-gold-accent">view_in_ar</span>
+                        <div>
+                            <span class="text-white font-bold">PASO 3: RE-LINGOTEADO EN CLANDESTINIDAD</span>
+                            <p class="text-gray-400 text-[11px]">Re-fundición del oro en nuevos lingotes con sello
+                                personal en el centro táctico subterráneo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SIMULADOR DE ATRACO (MINI-JUEGO) -->
+        <section id="simulador" class="bg-tactical-surface border border-steel-gray p-6 flex flex-col gap-6">
+            <div class="border-b border-steel-gray pb-2">
+                <h2 class="font-bebas text-3xl text-dali-red tracking-wider">SIMULADOR TÁCTICO DE ATRACO (WIDGET DE
+                    EVALUACIÓN)</h2>
+                <p class="font-mono text-xs text-gray-400">Selecciona 3 miembros del equipo y un objetivo táctico para
+                    evaluar la probabilidad de éxito.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- SELECCIÓN -->
+                <div class="lg:col-span-7 flex flex-col gap-4">
+                    <div>
+                        <label class="font-mono text-xs text-gold-accent block mb-2">SELECCIONA 3 OPERATIVOS:</label>
+                        <div id="sim-operator-selector" class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-xs">
+                            <!-- Inyectado por JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="font-mono text-xs text-gold-accent block mb-2">OBJETIVO TÁCTICO:</label>
+                        <select id="sim-target"
+                            class="w-full bg-tactical-black border border-steel-gray text-white font-mono text-xs p-2.5 outline-none focus:border-dali-red">
+                            <option value="fnmt">FÁBRICA NACIONAL DE MONEDA Y TIMBRE (DIFICULTAD: MEDIA)</option>
+                            <option value="banco">BANCO DE ESPAÑA - RESERVA DE ORO (DIFICULTAD: EXTREMA)</option>
+                            <option value="reserva_federal">RESERVA FEDERAL DE NUEVA YORK (DIFICULTAD: IMPOSIBLE)
+                            </option>
+                        </select>
+                    </div>
+
+                    <button onclick="runSimulation()"
+                        class="bg-gold-accent hover:bg-gold-dim text-tactical-black font-bebas text-xl py-2 px-6 font-bold tracking-wider transition-all">
+                        EVALUAR PROBABILIDAD DE ÉXITO
+                    </button>
+                </div>
+
+                <!-- RESULTADO -->
+                <div
+                    class="lg:col-span-5 bg-tactical-black border border-steel-gray p-6 flex flex-col justify-between items-center text-center">
+                    <span class="font-mono text-xs text-gray-400">RESULTADO DE LA SIMULACIÓN TÁCTICA</span>
+
+                    <div class="my-4">
+                        <div id="sim-score" class="font-bebas text-6xl text-gray-500">0%</div>
+                        <div id="sim-verdict" class="font-mono text-xs text-gray-400 mt-1">SELECCIONA 3 INTEGRANTES
+                        </div>
+                    </div>
+
+                    <div id="sim-details"
+                        class="w-full font-mono text-[11px] text-gray-400 border-t border-steel-gray pt-3">
+                        Esperando configuración de equipo...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+        class="bg-tactical-gray border-t border-steel-gray py-4 px-6 text-center font-mono text-xs text-gray-500 flex justify-between items-center">
+        <span>© LA CASA DE PAPEL - CONSOLA TÁCTICA PROFESOR-01</span>
+        <span>STATUS: SISTEMA OPERATIVO // V-2026.8</span>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // DATOS DE LOS LADRONES
+        const crewMembers = [
+            {
+                id: 'profesor',
+                name: 'El Profesor',
+                realName: 'Sergio Marquina',
+                role: 'Estrategia',
+                title: 'El Cerebro',
+                achievements: 'Planificación integral de los atracos a la FNMT y Banco de España. Neutralización del mando policial mediante guerra de información.',
+                stats: { estrategia: 99, fuerza: 30, logistica: 95 },
+                icon: 'psychology'
+            },
+            {
+                id: 'berlin',
+                name: 'Berlín',
+                realName: 'Andrés de Fonollosa',
+                role: 'Estrategia',
+                title: 'Comandante de Campo',
+                achievements: 'Liderazgo de choque en la FNMT. Mantenimiento del orden en crisis y sacrificio táctico para asegurar la huida de la banda.',
+                stats: { estrategia: 90, fuerza: 75, logistica: 70 },
+                icon: 'gavel'
+            },
+            {
+                id: 'tokio',
+                name: 'Tokio',
+                realName: 'Silene Oliveira',
+                role: 'Fuerza',
+                title: 'La Fuerza Impredecible',
+                achievements: 'Incursión heroica en motocicleta al Banco de España. Contención de choque contra el comando militar de élite Sagasta.',
+                stats: { estrategia: 50, fuerza: 95, logistica: 40 },
+                icon: 'bolt'
+            },
+            {
+                id: 'nairobi',
+                name: 'Nairobi',
+                realName: 'Ágata Jiménez',
+                role: 'Logística',
+                title: 'La Maestra de Ceca',
+                achievements: 'RRecord histórico en producción ininterrumpida de papel moneda. Dirección logística del lingoteado de oro.',
+                stats: { estrategia: 75, fuerza: 60, logistica: 98 },
+                icon: 'payments'
+            },
+            {
+                id: 'palermo',
+                name: 'Palermo',
+                realName: 'Martín Berrote',
+                role: 'Ingeniería',
+                title: 'El Ingeniero del Caos',
+                achievements: 'Diseño del plan de extracción del oro del Banco de España mediante conversión a granalla y bombeo de fluido.',
+                stats: { estrategia: 88, fuerza: 70, logistica: 90 },
+                icon: 'engineering'
+            },
+            {
+                id: 'denver',
+                name: 'Denver y Moscú',
+                realName: 'D. Ramos & A. Ramos',
+                role: 'Ingeniería',
+                title: 'Operaciones de Extracción',
+                achievements: 'Perforación y excavación subterránea del túnel de escape en la FNMT bajo presión extrema de las fuerzas policiales.',
+                stats: { estrategia: 40, fuerza: 85, logistica: 80 },
+                icon: 'construction'
+            }
+        ];
+
+        let selectedCrewForSim = [];
+
+        // RENDERING DE TARJETAS
+        function renderCrewGrid(members) {
+            const container = document.getElementById('crew-grid');
+            container.innerHTML = members.map(m => `
+                <div class="glitch-card bg-tactical-surface border border-steel-gray p-5 flex flex-col justify-between relative">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <span class="font-mono text-[10px] text-gold-accent border border-gold-dim px-2 py-0.5">${m.role.toUpperCase()}</span>
+                            <h3 class="font-bebas text-3xl text-white tracking-wider mt-1 leading-none">${m.name}</h3>
+                            <span class="font-mono text-xs text-gray-400">${m.realName}</span>
+                        </div>
+                        <span class="material-symbols-outlined text-dali-red text-3xl">${m.icon}</span>
+                    </div>
+
+                    <div class="my-3 border-t border-b border-steel-gray py-3">
+                        <span class="font-mono text-[11px] text-gold-accent block font-bold mb-1">LOGROS TÁCTICOS DESTACADOS:</span>
+                        <p class="font-mono text-xs text-gray-300 leading-relaxed">${m.achievements}</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 font-mono text-[10px] text-gray-400">
+                        <div>ESTRATEGIA: <span class="text-white">${m.stats.estrategia}%</span></div>
+                        <div>FUERZA: <span class="text-white">${m.stats.fuerza}%</span></div>
+                        <div>LOGÍSTICA: <span class="text-white">${m.stats.logistica}%</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // FILTRADO
+        function filterCrew(role) {
+            const buttons = document.querySelectorAll('.btn-filter');
+            buttons.forEach(b => {
+                b.classList.remove('bg-dali-red', 'text-white');
+                b.classList.add('bg-tactical-surface', 'text-gray-300');
+            });
+            event.target.classList.add('bg-dali-red', 'text-white');
+            event.target.classList.remove('bg-tactical-surface', 'text-gray-300');
+
+            if (role === 'all') {
+                renderCrewGrid(crewMembers);
+            } else {
+                const filtered = crewMembers.filter(m => m.role === role);
+                renderCrewGrid(filtered);
+            }
+        }
+
+        // SETUP SIMULADOR
+        function setupSimulator() {
+            const container = document.getElementById('sim-operator-selector');
+            container.innerHTML = crewMembers.map(m => `
+                <button onclick="toggleSimMember('${m.id}')" id="sim-btn-${m.id}" class="bg-tactical-black border border-steel-gray p-2 text-left hover:border-gold-accent transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-gray-400">check_box_outline_blank</span>
+                    <span class="text-gray-200">${m.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function toggleSimMember(id) {
+            const index = selectedCrewForSim.indexOf(id);
+            const btn = document.getElementById(`sim-btn-${id}`);
+            const checkbox = btn.querySelector('.material-symbols-outlined');
+
+            if (index > -1) {
+                selectedCrewForSim.splice(index, 1);
+                btn.classList.remove('border-dali-red', 'bg-tactical-surface');
+                checkbox.innerText = 'check_box_outline_blank';
+                checkbox.classList.remove('text-dali-red');
+            } else {
+                if (selectedCrewForSim.length < 3) {
+                    selectedCrewForSim.push(id);
+                    btn.classList.add('border-dali-red', 'bg-tactical-surface');
+                    checkbox.innerText = 'check_box';
+                    checkbox.classList.add('text-dali-red');
+                }
+            }
+        }
+
+        function runSimulation() {
+            if (selectedCrewForSim.length !== 3) {
+                alert('Debes seleccionar exactamente 3 integrantes para la operación.');
+                return;
+            }
+
+            const target = document.getElementById('sim-target').value;
+            let diffFactor = 1.0;
+            if (target === 'banco') diffFactor = 0.8;
+            if (target === 'reserva_federal') diffFactor = 0.5;
+
+            const selectedObjects = crewMembers.filter(m => selectedCrewForSim.includes(m.id));
+
+            const totalEstrategia = selectedObjects.reduce((acc, curr) => acc + curr.stats.estrategia, 0) / 3;
+            const totalFuerza = selectedObjects.reduce((acc, curr) => acc + curr.stats.fuerza, 0) / 3;
+            const totalLogistica = selectedObjects.reduce((acc, curr) => acc + curr.stats.logistica, 0) / 3;
+
+            const rawScore = (totalEstrategia * 0.45 + totalFuerza * 0.25 + totalLogistica * 0.30) * diffFactor;
+            const finalScore = Math.min(Math.round(rawScore), 99);
+
+            const scoreElem = document.getElementById('sim-score');
+            const verdictElem = document.getElementById('sim-verdict');
+            const detailsElem = document.getElementById('sim-details');
+
+            scoreElem.innerText = `${finalScore}%`;
+
+            if (finalScore > 75) {
+                scoreElem.className = 'font-bebas text-6xl text-gold-accent';
+                verdictElem.innerText = 'VIABILIDAD TÁCTICA ALTA // PLAN APROBADO';
+                verdictElem.className = 'font-mono text-xs text-green-400 mt-1 font-bold';
+            } else if (finalScore > 50) {
+                scoreElem.className = 'font-bebas text-6xl text-yellow-500';
+                verdictElem.innerText = 'RIESGO ELEVADO // REQUIERE PLAN B';
+                verdictElem.className = 'font-mono text-xs text-yellow-400 mt-1 font-bold';
+            } else {
+                scoreElem.className = 'font-bebas text-6xl text-dali-red';
+                verdictElem.innerText = 'FRACASO INMINENTE // INSUFICIENTE CAPACIDAD';
+                verdictElem.className = 'font-mono text-xs text-dali-red mt-1 font-bold';
+            }
+
+            detailsElem.innerHTML = `
+                PROMEDIO TÁCTICO: EST (${Math.round(totalEstrategia)}%) | FUE (${Math.round(totalFuerza)}%) | LOG (${Math.round(totalLogistica)}%)
+            `;
+        }
+
+        // MODO BELLA CIAO
+        let isBellaCiaoActive = false;
+        function toggleBellaCiao() {
+            isBellaCiaoActive = !isBellaCiaoActive;
+            const body = document.body;
+            const btnText = document.getElementById('txt-bella-ciao');
+
+            if (isBellaCiaoActive) {
+                body.classList.add('pulse-alarm');
+                btnText.innerText = 'DETENER ALARMA';
+            } else {
+                body.classList.remove('pulse-alarm');
+                btnText.innerText = 'MODO BELLA CIAO';
+            }
+        }
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCrewGrid(crewMembers);
+            setupSimulator();
+        });
+    </script>
+</body>
+
+</html>

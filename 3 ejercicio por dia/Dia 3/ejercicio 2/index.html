@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUDO ROYALE | Parchís Clásico Multijugador & IA</title>
+    <meta name="description" content="Juego de Ludo (Parchís) moderno, interactivo y completo en HTML5 Canvas/CSS Grid con IA inteligente, multijugador local y audio Web Audio API.">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+
+    <!-- Modal de Configuración Inicial / Nuevo Juego -->
+    <div id="setup-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="logo-badge">🎲 LUDO ROYALE</div>
+                <h1 class="modal-title">Configurar Partida</h1>
+                <p class="modal-subtitle">Selecciona el modo de juego y personaliza los jugadores</p>
+            </div>
+
+            <div class="mode-selector-group">
+                <label class="mode-option active" data-mode="1p">
+                    <input type="radio" name="game-mode" value="1p" checked>
+                    <div class="mode-content">
+                        <span class="mode-icon">👤 vs 🤖🤖🤖</span>
+                        <span class="mode-name">1 Humano vs 3 IAs</span>
+                        <span class="mode-desc">Tú juegas con el Rojo y la IA controla Verde, Amarillo y Azul</span>
+                    </div>
+                </label>
+
+                <label class="mode-option" data-mode="2p">
+                    <input type="radio" name="game-mode" value="2p">
+                    <div class="mode-content">
+                        <span class="mode-icon">👥 vs 🤖🤖</span>
+                        <span class="mode-name">2 Humanos vs 2 IAs</span>
+                        <span class="mode-desc">2 Jugadores locales compiten contra 2 IAs</span>
+                    </div>
+                </label>
+
+                <label class="mode-option" data-mode="4p">
+                    <input type="radio" name="game-mode" value="4p">
+                    <div class="mode-content">
+                        <span class="mode-icon">👥👥</span>
+                        <span class="mode-name">4 Jugadores Humanos</span>
+                        <span class="mode-desc">Pasa y juega (Pass & Play) local en el mismo dispositivo</span>
+                    </div>
+                </label>
+
+                <label class="mode-option" data-mode="spectate">
+                    <input type="radio" name="game-mode" value="spectate">
+                    <div class="mode-content">
+                        <span class="mode-icon">🤖 vs 🤖</span>
+                        <span class="mode-name">Modo Espectador (4 IAs)</span>
+                        <span class="mode-desc">Observa a 4 inteligencias artificiales competir</span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Reglas Rápidas Configurables -->
+            <div class="rules-quick-settings">
+                <div class="setting-item">
+                    <span class="setting-label">Para salir de casa:</span>
+                    <div class="toggle-group" id="out-rule-toggle">
+                        <button type="button" class="toggle-btn active" data-value="6">Sacar 6</button>
+                        <button type="button" class="toggle-btn" data-value="5">Sacar 5 o 6</button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-label">Velocidad de IA:</span>
+                    <div class="toggle-group" id="ai-speed-toggle">
+                        <button type="button" class="toggle-btn" data-speed="slow">Lenta</button>
+                        <button type="button" class="toggle-btn active" data-speed="normal">Normal</button>
+                        <button type="button" class="toggle-btn" data-speed="fast">Rápida</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="start-game-btn" class="btn-primary-large">
+                    <span>¡COMENZAR PARTIDA!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Victoria -->
+    <div id="victory-modal" class="modal-overlay hidden">
+        <div class="modal-card victory-card">
+            <div class="trophy-animation">🏆</div>
+            <h2 class="victory-title" id="winner-text">¡JUGADOR ROJO GANA!</h2>
+            <p class="victory-subtitle">Ha logrado llevar todas sus fichas al centro de la meta.</p>
+            <div class="podium-results" id="podium-results">
+                <!-- Se llena con JS -->
+            </div>
+            <button type="button" id="restart-game-btn" class="btn-primary-large">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <!-- Layout Principal de la App -->
+    <div class="app-layout">
+        
+        <!-- Header Superior -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="brand-title">
+                    <span class="brand-dice">🎲</span>
+                    <span class="brand-name">LUDO <span class="accent-text">ROYALE</span></span>
+                </div>
+                <div class="match-mode-tag" id="current-mode-tag">1 Humano vs 3 IAs</div>
+            </div>
+
+            <div class="header-center">
+                <div class="turn-announcer" id="turn-announcer">
+                    <span class="turn-dot" id="turn-dot"></span>
+                    <span class="turn-text" id="turn-status-text">Turno: Jugador Rojo</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button id="sound-btn" class="icon-action-btn" title="Activar/Desactivar Sonido" aria-label="Alternar sonido">
+                    <span id="sound-icon">🔊</span>
+                </button>
+                <button id="rules-btn" class="icon-action-btn" title="Ver Reglas del Juego" aria-label="Ver reglas">
+                    <span>📖</span>
+                </button>
+                <button id="reset-match-btn" class="action-btn-danger" title="Reiniciar Partida">
+                    <span>🔄 Nueva Partida</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenedor Principal: Tablero + Paneles Laterales -->
+        <main class="main-game-stage">
+
+            <!-- Panel Izquierdo: Jugadores P1 (Rojo) y P4 (Azul) -->
+            <aside class="players-column left-column">
+                <!-- Jugador 1: Rojo -->
+                <div class="player-card player-red active-turn" id="card-p1">
+                    <div class="player-avatar-badge">
+                        <span class="avatar-icon">🔴</span>
+                        <span class="player-type-label" id="type-p1">Humano</span>
+                    </div>
+                    <div class="player-info">
+                        <h3 class="player-name">Jugador Rojo</h3>
+                        <div class="token-status-mini">
+                            <span title="En Casa" id="stat-home-p1">🏠 4</span>
+                            <span title="En Pista" id="stat-track-p1">🏁 0</span>
+                            <span title="En Meta" id="stat-goal-p1">🎯 0/4</span>
+                        </div>
+                    </div>
+                    <div class="consecutive-six-tracker" title="Seises consecutivos" id="six-p1">
+                        <span class="six-dot"></span><span class="six-dot"></span><span class="six-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Jugador 4: Azul -->
+                <div class="player-card player-blue" id="card-p4">
+                    <div class="player-avatar-badge">
+                        <span class="avatar-icon">🔵</span>
+                        <span class="player-type-label" id="type-p4">IA (Bot)</span>
+                    </div>
+                    <div class="player-info">
+                        <h3 class="player-name">Jugador Azul</h3>
+                        <div class="token-status-mini">
+                            <span title="En Casa" id="stat-home-p4">🏠 4</span>
+                            <span title="En Pista" id="stat-track-p4">🏁 0</span>
+                            <span title="En Meta" id="stat-goal-p4">🎯 0/4</span>
+                        </div>
+                    </div>
+                    <div class="consecutive-six-tracker" title="Seises consecutivos" id="six-p4">
+                        <span class="six-dot"></span><span class="six-dot"></span><span class="six-dot"></span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Centro: Tablero de Ludo 15x15 Simétrico -->
+            <section class="board-wrapper">
+                <div class="board-container" id="ludo-board-container">
+                    <!-- Tablero de Ludo de 15x15 casillas -->
+                    <div id="ludo-board" class="ludo-grid-15x15">
+                        <!-- Las 225 casillas y las fichas se generan dinámicamente con JS -->
+                    </div>
+                </div>
+
+                <!-- Hub Central de Lanzamiento del Dado -->
+                <div class="dice-control-dock" id="dice-dock">
+                    <div class="dice-box" id="dice-clickable" role="button" tabindex="0" title="Haz clic para lanzar el dado">
+                        <div class="dice-cube" id="dice-cube">
+                            <!-- 6 caras del dado 3D con puntos -->
+                            <div class="dice-face face-1"><span class="pip pip-center"></span></div>
+                            <div class="dice-face face-2"><span class="pip pip-top-left"></span><span class="pip pip-bottom-right"></span></div>
+                            <div class="dice-face face-3"><span class="pip pip-top-left"></span><span class="pip pip-center"></span><span class="pip pip-bottom-right"></span></div>
+                            <div class="dice-face face-4"><span class="pip pip-top-left"></span><span class="pip pip-top-right"></span><span class="pip pip-bottom-left"></span><span class="pip pip-bottom-right"></span></div>
+                            <div class="dice-face face-5"><span class="pip pip-top-left"></span><span class="pip pip-top-right"></span><span class="pip pip-center"></span><span class="pip pip-bottom-left"></span><span class="pip pip-bottom-right"></span></div>
+                            <div class="dice-face face-6"><span class="pip pip-top-left"></span><span class="pip pip-top-right"></span><span class="pip pip-mid-left"></span><span class="pip pip-mid-right"></span><span class="pip pip-bottom-left"></span><span class="pip pip-bottom-right"></span></div>
+                        </div>
+                    </div>
+                    <div class="dice-prompt-wrapper">
+                        <button type="button" id="roll-dice-btn" class="btn-roll-action">LANZAR DADO</button>
+                        <span class="dice-hint" id="dice-hint">Toca el dado o presiona Espacio</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Derecho: Jugadores P2 (Verde), P3 (Amarillo) & Registro de Eventos -->
+            <aside class="players-column right-column">
+                <!-- Jugador 2: Verde -->
+                <div class="player-card player-green" id="card-p2">
+                    <div class="player-avatar-badge">
+                        <span class="avatar-icon">🟢</span>
+                        <span class="player-type-label" id="type-p2">IA (Bot)</span>
+                    </div>
+                    <div class="player-info">
+                        <h3 class="player-name">Jugador Verde</h3>
+                        <div class="token-status-mini">
+                            <span title="En Casa" id="stat-home-p2">🏠 4</span>
+                            <span title="En Pista" id="stat-track-p2">🏁 0</span>
+                            <span title="En Meta" id="stat-goal-p2">🎯 0/4</span>
+                        </div>
+                    </div>
+                    <div class="consecutive-six-tracker" title="Seises consecutivos" id="six-p2">
+                        <span class="six-dot"></span><span class="six-dot"></span><span class="six-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Jugador 3: Amarillo -->
+                <div class="player-card player-yellow" id="card-p3">
+                    <div class="player-avatar-badge">
+                        <span class="avatar-icon">🟡</span>
+                        <span class="player-type-label" id="type-p3">IA (Bot)</span>
+                    </div>
+                    <div class="player-info">
+                        <h3 class="player-name">Jugador Amarillo</h3>
+                        <div class="token-status-mini">
+                            <span title="En Casa" id="stat-home-p3">🏠 4</span>
+                            <span title="En Pista" id="stat-track-p3">🏁 0</span>
+                            <span title="En Meta" id="stat-goal-p3">🎯 0/4</span>
+                        </div>
+                    </div>
+                    <div class="consecutive-six-tracker" title="Seises consecutivos" id="six-p3">
+                        <span class="six-dot"></span><span class="six-dot"></span><span class="six-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Registro de Eventos / Game Log -->
+                <div class="game-log-panel">
+                    <div class="log-header">
+                        <span class="log-title">📜 Registro de Jugadas</span>
+                        <button id="clear-log-btn" class="clear-log-btn" title="Limpiar">🧹</button>
+                    </div>
+                    <div class="log-stream" id="log-stream">
+                        <div class="log-entry system-entry">🎮 Partida iniciada. ¡Que gane el mejor!</div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

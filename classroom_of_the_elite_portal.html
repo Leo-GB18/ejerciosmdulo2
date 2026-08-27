@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANHS Portal - Classroom of the Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        anhs: {
+                            red: '#e63946',
+                            gold: '#d4af37',
+                            dark: '#0b0f19',
+                            card: '#161d2f',
+                            border: '#2a344d',
+                            accent: '#3a86ff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-tech {
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .glow-red {
+            box-shadow: 0 0 20px rgba(230, 57, 70, 0.35);
+        }
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(58, 134, 255, 0.35);
+        }
+
+        .glass-panel {
+            background: rgba(22, 29, 47, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-panel-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(230, 57, 70, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px -10px rgba(230, 57, 70, 0.3);
+        }
+
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 0, 0, 0.25) 50%,
+                rgba(0, 0, 0, 0.25)
+            );
+            background-size: 100% 4px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a344d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e63946;
+        }
+
+        .clip-polygon {
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+        }
+
+        .clip-card {
+            clip-path: polygon(0 0, 92% 0, 100% 8%, 100% 100%, 0 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-anhs-red selection:text-white">
+
+    <div class="pointer-events-none fixed inset-0 z-50 scanline opacity-30"></div>
+
+    <div class="sticky top-0 z-40 glass-panel border-b border-slate-800/90 px-4 py-2.5 flex items-center justify-between text-xs font-tech">
+        <div class="flex items-center space-x-4">
+            <button onclick="toggleSidebar()" class="p-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-anhs-red text-slate-300 hover:text-white transition">
+                <i class="fa-solid fa-bars-staggered text-sm"></i>
+            </button>
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-slate-300 hidden sm:inline">ANHS OS v4.2 // SISTEMA S: <span class="text-emerald-400 font-bold">ONLINE</span></span>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 bg-slate-950/80 px-3 py-1 rounded-full border border-slate-800">
+                <i class="fa-solid fa-trophy text-anhs-gold text-xs"></i>
+                <span class="text-slate-400">LÍDER ACTUAL:</span>
+                <span id="topLeaderBadge" class="text-amber-400 font-bold">CLASE A (980 CP)</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-3">
+            <div id="anhsClock" class="text-slate-300 font-mono hidden sm:block bg-slate-900 px-2.5 py-1 rounded border border-slate-800">
+                00:00:00
+            </div>
+            <button id="soundToggleBtn" onclick="toggleSoundEffect()" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-anhs-gold hover:border-anhs-gold transition flex items-center space-x-1" title="Efectos de Audio Táctico">
+                <i class="fa-solid fa-volume-high"></i>
+                <span class="hidden md:inline text-[11px]">AUDIO</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex flex-1 relative">
+
+        <!-- Tactical Side Command Deck -->
+        <aside id="tacticalSidebar" class="fixed md:sticky top-12 left-0 h-[calc(100vh-3rem)] w-64 bg-slate-950/95 md:bg-slate-950/80 backdrop-blur-xl border-r border-slate-800/90 z-40 transition-all duration-300 transform -translate-x-full md:translate-x-0 flex flex-col justify-between p-4 shadow-2xl">
+            <div class="space-y-6">
+                <!-- Portal Brand Logo -->
+                <div class="flex items-center space-x-3 px-2 py-1 cursor-pointer" onclick="scrollToSection('hero')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-anhs-red via-rose-600 to-anhs-gold flex items-center justify-center text-white font-bold text-xl shadow-lg glow-red">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold font-tech text-white tracking-wider leading-none">ANHS<span class="text-anhs-red">.DECK</span></h2>
+                        <span class="text-[10px] text-slate-400 font-tech tracking-widest uppercase">TERMINAL ESTUDIANTIL</span>
+                    </div>
+                </div>
+
+                <!-- Theme / Class Accent Selector -->
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                    <span class="text-[10px] font-tech font-bold uppercase tracking-wider text-slate-400 block mb-2">HUD COLOR THEME</span>
+                    <div class="grid grid-cols-4 gap-1.5 text-center font-tech text-xs">
+                        <button onclick="setHudTheme('classA')" class="py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 hover:bg-amber-500/40 font-bold">A</button>
+                        <button onclick="setHudTheme('classB')" class="py-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/40 hover:bg-blue-500/40 font-bold">B</button>
+                        <button onclick="setHudTheme('classC')" class="py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/40 font-bold">C</button>
+                        <button onclick="setHudTheme('classD')" class="py-1 rounded bg-rose-500/20 text-rose-400 border border-rose-500/40 hover:bg-rose-500/40 font-bold">D</button>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="space-y-1.5 font-tech text-sm font-semibold tracking-wide" id="sidebarNav">
+                    <button onclick="scrollToSection('hero')" data-nav="hero" class="sidebar-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition">
+                        <i class="fa-solid fa-house w-5 text-anhs-red"></i>
+                        <span>INICIO</span>
+                    </button>
+                    <button onclick="scrollToSection('characters')" data-nav="characters" class="sidebar-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition">
+                        <i class="fa-solid fa-users-viewfinder w-5 text-blue-400"></i>
+                        <span>EXPEDIENTES</span>
+                    </button>
+                    <button onclick="scrollToSection('system')" data-nav="system" class="sidebar-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition">
+                        <i class="fa-solid fa-scale-balanced w-5 text-emerald-400"></i>
+                        <span>REGLAMENTOS</span>
+                    </button>
+                    <button onclick="scrollToSection('simulator')" data-nav="simulator" class="sidebar-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition">
+                        <i class="fa-solid fa-chart-line w-5 text-anhs-gold"></i>
+                        <span>SIMULADOR CP</span>
+                    </button>
+                    <button onclick="scrollToSection('quiz')" data-nav="quiz" class="sidebar-nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition">
+                        <i class="fa-solid fa-brain w-5 text-purple-400"></i>
+                        <span>EVALUACIÓN ANHS</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Bottom Tactical Action & User Badge -->
+            <div class="pt-4 border-t border-slate-800/80 space-y-3 font-tech">
+                <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-anhs-red/20 border border-anhs-red flex items-center justify-center text-anhs-red font-bold">
+                        S
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white leading-tight">INVITADO / ID-99</div>
+                        <div class="text-[10px] text-slate-400">ACCESO: RESTRINGIDO</div>
+                    </div>
+                </div>
+
+                <button onclick="scrollToSection('quiz')" class="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-anhs-red to-rose-700 hover:brightness-110 shadow-lg glow-red transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-key text-xs"></i>
+                    <span>EVALUAR MI AULA</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow w-full max-w-full overflow-hidden">
+            <!-- Hero Banner Section -->
+            <section id="hero" class="relative min-h-[85vh] flex items-center justify-center p-6 lg:p-12 overflow-hidden border-b border-slate-800">
+                <!-- Hero background elements -->
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 z-0"></div>
+                <div class="absolute -top-40 -right-40 w-96 h-96 bg-anhs-red/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-anhs-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6 text-left">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-anhs-red/10 border border-anhs-red/30 text-anhs-red text-xs font-tech font-bold uppercase tracking-widest">
+                            <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+                            <span>ACCESO AUTORIZADO // NIVEL A</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-black font-tech tracking-tight uppercase text-white leading-tight">
+                            Tokyo Metropolitan <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-anhs-red via-rose-500 to-anhs-gold">Advanced Nurturing High School</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm sm:text-base font-sans max-w-xl leading-relaxed">
+                            Bienvenido a la terminal oficial del sistema escolar ANHS. En esta institución, la capacidad intelectual, la frialdad estratégica y el trabajo en equipo determinan el valor real de un estudiante.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2 font-tech">
+                            <button onclick="scrollToSection('characters')" class="px-6 py-3 rounded-xl font-bold text-sm uppercase tracking-wider text-white bg-gradient-to-r from-anhs-red to-rose-700 hover:brightness-110 shadow-lg glow-red transition flex items-center space-x-2">
+                                <i class="fa-solid fa-user-secret"></i>
+                                <span>VER EXPEDIENTES</span>
+                            </button>
+                            <button onclick="scrollToSection('simulator')" class="px-6 py-3 rounded-xl font-bold text-sm uppercase tracking-wider text-slate-300 bg-slate-900 border border-slate-700 hover:text-white hover:border-anhs-gold transition flex items-center space-x-2">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <span>SIMULADOR CP</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card (Ayanokoji) -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-panel rounded-2xl p-6 border border-slate-700/80 shadow-2xl relative overflow-hidden group">
+                            <div class="absolute -right-12 -top-12 w-40 h-40 bg-anhs-red/20 rounded-full blur-2xl group-hover:bg-anhs-red/30 transition duration-500"></div>
+                            
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <!-- Student Portrait -->
+                                <div class="relative w-40 h-40 rounded-full p-1 bg-gradient-to-tr from-anhs-red via-slate-700 to-anhs-gold shadow-xl mb-4 group-hover:scale-105 transition duration-500">
+                                    <img src="https://i.pinimg.com/736x/86/c5/50/86c550796e72fe42a5a13e63eed60279.jpg" 
+                                         alt="Ayanokōji Visual" 
+                                         class="w-full h-full rounded-full object-cover filter contrast-125 brightness-90 border-2 border-slate-900">
+                                    <div class="absolute bottom-1 right-1 bg-anhs-red text-white text-xs w-7 h-7 rounded-full flex items-center justify-center font-bold border-2 border-slate-900 shadow">
+                                        S
+                                    </div>
+                                </div>
+
+                                <h3 class="text-2xl font-bold font-tech text-white tracking-wide">Kiyotaka Ayanokōji</h3>
+                                <p class="text-sm text-slate-400 font-sans mb-4">Estudiante Promedio (En Apariencia)</p>
+
+                                <!-- Live Stat Preview Bars -->
+                                <div class="w-full space-y-2.5 text-xs font-tech text-left bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-slate-400">HABILIDAD ACADÉMICA</span>
+                                            <span class="text-anhs-gold font-bold">100 / 100 (A+)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 rounded-full h-1.5">
+                                            <div class="bg-anhs-gold h-1.5 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-slate-400">INTELIGENCIA TÁCTICA</span>
+                                            <span class="text-anhs-red font-bold">100 / 100 (S)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 rounded-full h-1.5">
+                                            <div class="bg-anhs-red h-1.5 rounded-full" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-slate-400">COOPERATIVIDAD</span>
+                                            <span class="text-slate-400 font-bold">20 / 100 (E)</span>
+                                        </div>
+                                        <div class="w-full bg-slate-800 rounded-full h-1.5">
+                                            <div class="bg-slate-500 h-1.5 rounded-full" style="width: 20%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button onclick="openCharacterModal('ayanokoji')" class="mt-5 w-full py-2.5 rounded-lg border border-anhs-red/50 bg-anhs-red/10 text-anhs-red hover:bg-anhs-red hover:text-white font-tech font-bold tracking-wider transition">
+                                    VER EXPEDIENTE COMPLETO
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        <!-- Character Database Section -->
+        <section id="characters" class="py-16 bg-slate-950/80 border-t border-b border-slate-800 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <div class="text-anhs-red font-tech text-sm tracking-widest uppercase font-bold">EXPEDIENTES ESTUDIANTILES</div>
+                        <h2 class="text-3xl sm:text-4xl font-black font-tech uppercase text-white mt-1">Personajes Clave</h2>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="mt-6 md:mt-0 flex flex-wrap gap-2 font-tech" id="classFilters">
+                        <button onclick="filterCharacters('all')" class="filter-btn active px-4 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-white hover:bg-slate-700 text-sm font-semibold transition">TODOS</button>
+                        <button onclick="filterCharacters('Class A')" class="filter-btn px-4 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-amber-400 hover:border-amber-400/50 text-sm font-semibold transition">CLASE A</button>
+                        <button onclick="filterCharacters('Class B')" class="filter-btn px-4 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-blue-400 hover:border-blue-400/50 text-sm font-semibold transition">CLASE B</button>
+                        <button onclick="filterCharacters('Class C')" class="filter-btn px-4 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-emerald-400 hover:border-emerald-400/50 text-sm font-semibold transition">CLASE C</button>
+                        <button onclick="filterCharacters('Class D')" class="filter-btn px-4 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-rose-400 hover:border-rose-400/50 text-sm font-semibold transition">CLASE D</button>
+                    </div>
+                </div>
+
+                <!-- Characters Grid -->
+                <div id="charactersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ANHS S-System & Rules Section -->
+        <section id="system" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-tech font-bold uppercase tracking-widest text-anhs-gold border border-anhs-gold/30 px-3 py-1 rounded-full bg-anhs-gold/10">
+                        REGLAMENTO INSTITUCIONAL
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black font-tech uppercase text-white mt-3">El Sistema S & Reglas</h2>
+                    <p class="text-slate-400 mt-3 font-light">
+                        En ANHS, la libertad absoluta de los estudiantes está ligada a sus resultados colectivos e individuales. Descubre las mecánicas detrás de la supervivencia escolar.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="glass-panel rounded-2xl p-8 border border-slate-800 glass-panel-hover flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-anhs-red/10 border border-anhs-red/30 text-anhs-red flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-coins"></i>
+                            </div>
+                            <h3 class="text-xl font-bold font-tech text-white mb-2">Puntos de Clase (CP)</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Determinan el rango de la clase (A, B, C o D). Cada mes, 1 Punto de Clase equivale a 100 Puntos Privados recibidos por cada alumno de esa clase. Si una clase llega a 0 CP, no recibe asignación económica.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 text-xs font-tech text-anhs-gold font-semibold">
+                            EVALUACIÓN MENSUAL CONTINUA
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass-panel rounded-2xl p-8 border border-slate-800 glass-panel-hover flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-400 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <h3 class="text-xl font-bold font-tech text-white mb-2">Puntos Privados (PP)</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Moneda virtual dentro del campus. Se pueden comprar bienes, alimentos, favores, respuestas de exámenes e incluso cancelar expulsiones acumulando la cifra récord de 20,000,000 de Puntos Privados.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 text-xs font-tech text-blue-400 font-semibold">
+                            MONEDA DE LIBRE COMERCIO
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-panel rounded-2xl p-8 border border-slate-800 glass-panel-hover flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-anhs-gold/10 border border-anhs-gold/30 text-anhs-gold flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-scroll"></i>
+                            </div>
+                            <h3 class="text-xl font-bold font-tech text-white mb-2">Exámenes Especiales</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                                Pruebas no convencionales diseñadas para poner a prueba el trabajo en equipo, la estrategia psicológica, el liderazgo y la capacidad de traición (Supervivencia en Isla desierta, Examen VIP, Votación Unánime).
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800/80 text-xs font-tech text-rose-400 font-semibold">
+                            RIESGO DE EXPULSIÓN PERMANENTE
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive Class Point Leaderboard & Simulator -->
+        <section id="simulator" class="py-20 bg-slate-950/90 border-t border-slate-800 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left: Live Leaderboard -->
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <i class="fa-solid fa-ranking-star text-2xl text-anhs-gold"></i>
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-black font-tech uppercase text-white">Tabla de Clasificación de Clases</h2>
+                                <p class="text-xs text-slate-400 font-tech">Puntos de Clase actualizados en tiempo real</p>
+                            </div>
+                        </div>
+
+                        <!-- Leaderboard List -->
+                        <div id="leaderboardList" class="space-y-4">
+                            <!-- Dynamically generated with JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Simulation Panel -->
+                    <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-slate-800">
+                        <h3 class="text-xl font-bold font-tech text-white mb-2 flex items-center">
+                            <i class="fa-solid fa-sliders text-anhs-red mr-2"></i> Simulador de Examen Especial
+                        </h3>
+                        <p class="text-slate-400 text-xs mb-6 font-sans">
+                            Aplica penalizaciones o recompensas a las clases para observar cómo cambian los puestos e ingresos mensuales por estudiante.
+                        </p>
+
+                        <!-- Controls -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-tech font-bold text-slate-300 mb-1">SELECCIONAR CLASE A AFECTAR</label>
+                                <select id="simTargetClass" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-sm font-tech focus:border-anhs-red focus:outline-none">
+                                    <option value="Class A">Clase A (Líder: Sakayanagi)</option>
+                                    <option value="Class B">Clase B (Líder: Ichinose)</option>
+                                    <option value="Class C">Clase C (Líder: Ryūen)</option>
+                                    <option value="Class D" selected>Clase D (Líder: Horikita / Ayanokōji)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-tech font-bold text-slate-300 mb-1">TIPO DE EVENTO / EXAMEN</label>
+                                <select id="simEventType" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-sm font-tech focus:border-anhs-red focus:outline-none" onchange="updateSimImpactText()">
+                                    <option value="150">Victoria Sobresaliente (+150 CP)</option>
+                                    <option value="75">Estrategia Exitosa (+75 CP)</option>
+                                    <option value="-100">Falta Disciplinaria / Infracción (-100 CP)</option>
+                                    <option value="-200">Sabotaje o Traición Sufrida (-200 CP)</option>
+                                </select>
+                            </div>
+
+                            <!-- Impact Preview -->
+                            <div class="p-3 bg-slate-900/90 rounded-lg border border-slate-800 text-xs text-slate-300 flex justify-between items-center">
+                                <span>Impacto Estimado:</span>
+                                <span id="simImpactBadge" class="font-bold font-tech text-emerald-400 text-sm">+150 Puntos de Clase</span>
+                            </div>
+
+                            <!-- Execute Button -->
+                            <button onclick="applySimulationEvent()" class="w-full py-3 rounded-xl font-tech font-bold text-white bg-gradient-to-r from-anhs-red to-rose-700 hover:brightness-110 transition shadow-lg glow-red uppercase tracking-wider">
+                                Ejecutar Evento en la Escuela
+                            </button>
+
+                            <button onclick="resetLeaderboard()" class="w-full py-2 rounded-lg font-tech text-xs text-slate-400 border border-slate-800 hover:border-slate-600 transition">
+                                Restablecer Valores Iniciales
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive Student Evaluation Test (Quiz) -->
+        <section id="quiz" class="py-20 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center mb-12">
+                    <span class="text-xs font-tech font-bold uppercase tracking-widest text-anhs-red border border-anhs-red/30 px-3 py-1 rounded-full bg-anhs-red/10">
+                        EXAMEN DE ADMISIÓN PSICOLÓGICO Y TÁCTICO
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black font-tech uppercase text-white mt-3">Evaluación de Estudiante ANHS</h2>
+                    <p class="text-slate-400 mt-2 font-light">
+                        Responde a los dilemas morales y analíticos para determinar en qué clase encajas y obtener tu ficha confidencial.
+                    </p>
+                </div>
+
+                <!-- Quiz Container -->
+                <div id="quizContainer" class="glass-panel rounded-2xl p-6 sm:p-10 border border-slate-800 relative">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800 rounded-full h-2 mb-8">
+                        <div id="quizProgressBar" class="bg-gradient-to-r from-anhs-red to-anhs-gold h-2 rounded-full transition-all duration-300" style="width: 20%;"></div>
+                    </div>
+
+                    <!-- Question Content -->
+                    <div id="questionBox">
+                        <!-- Populated dynamic quiz question -->
+                    </div>
+                </div>
+
+                <!-- Result Card (Hidden by default) -->
+                <div id="quizResultBox" class="hidden glass-panel rounded-2xl p-6 sm:p-10 border border-slate-700 glow-red">
+                    <div class="text-center space-y-4">
+                        <div class="inline-block p-3 rounded-full bg-anhs-red/20 text-anhs-red text-3xl mb-2">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black font-tech text-white uppercase">EXPEDIENTE GENERADO CON ÉXITO</h3>
+                        <p class="text-slate-300 text-sm">Tu perfil analítico ha sido procesado por la administración de la escuela.</p>
+                        
+                        <!-- Student ID Badge -->
+                        <div class="max-w-md mx-auto my-6 p-6 rounded-xl bg-slate-900 border-2 border-anhs-gold text-left space-y-4 shadow-2xl relative overflow-hidden">
+                            <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-tech uppercase tracking-widest">ESTUDIANTE REGISTRADO</p>
+                                    <h4 id="resStudentClass" class="text-2xl font-black font-tech text-anhs-gold">CLASE D</h4>
+                                </div>
+                                <span class="px-2.5 py-1 bg-anhs-red/20 border border-anhs-red text-anhs-red text-xs font-tech font-bold rounded">
+                                    ID: ANHS-2026-99
+                                </span>
+                            </div>
+
+                            <div class="space-y-2 text-xs font-tech">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">TIPO DE MENTALIAD:</span>
+                                    <span id="resMindType" class="text-white font-bold">Analítico / Maquiavélico</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">NIVEL DE AMBICIÓ:</span>
+                                    <span id="resAmbition" class="text-anhs-gold font-bold">Rango S</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">INGRESOS MENS. ESTIMADOS:</span>
+                                    <span id="resIncome" class="text-emerald-400 font-bold">80,000 Puntos Privados</span>
+                                </div>
+                            </div>
+
+                            <p id="resDescription" class="text-xs text-slate-300 font-sans italic pt-2 border-t border-slate-800/80">
+                                "Prefieres actuar desde las sombras y usar la lógica fría antes que las emociones. Tu potencial oculto es incalculable."
+                            </p>
+                        </div>
+
+                        <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:border-anhs-red font-tech font-bold text-sm transition">
+                            <i class="fa-solid fa-rotate-right mr-2"></i> Repetir Evaluación
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    </div>
+
+    <!-- Mobile Floating Bottom Action Dock -->
+    <div class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-full border border-slate-700 p-1.5 px-4 flex items-center space-x-6 shadow-2xl glow-red">
+        <button onclick="scrollToSection('hero')" class="text-slate-300 hover:text-anhs-red p-2 text-lg">
+            <i class="fa-solid fa-house"></i>
+        </button>
+        <button onclick="scrollToSection('characters')" class="text-slate-300 hover:text-anhs-red p-2 text-lg">
+            <i class="fa-solid fa-users"></i>
+        </button>
+        <button onclick="scrollToSection('simulator')" class="text-slate-300 hover:text-anhs-gold p-2 text-lg">
+            <i class="fa-solid fa-sliders"></i>
+        </button>
+        <button onclick="scrollToSection('quiz')" class="text-slate-300 hover:text-anhs-red p-2 text-lg">
+            <i class="fa-solid fa-brain"></i>
+        </button>
+    </div>
+
+    <!-- Character Modal -->
+    <div id="characterModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="glass-panel w-full max-w-2xl rounded-2xl border border-slate-700 p-6 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]">
+            <!-- Close Button -->
+            <button onclick="closeCharacterModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-9 h-9 rounded-full bg-slate-900 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Body populated via JS -->
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12 text-slate-400 text-sm font-tech">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded bg-anhs-red flex items-center justify-center text-white font-bold text-base">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="text-white font-bold tracking-wider">ANHS PORTAL FAN SITE</span>
+                    <p class="text-xs text-slate-500 font-sans">Basado en la novela ligera y anime de Shōgo Kinugasa.</p>
+                </div>
+            </div>
+
+            <div class="flex space-x-6 text-xs text-slate-400">
+                <a href="#hero" class="hover:text-anhs-red transition">Inicio</a>
+                <a href="#characters" class="hover:text-anhs-red transition">Estudiantes</a>
+                <a href="#system" class="hover:text-anhs-red transition">Reglamento</a>
+                <a href="#simulator" class="hover:text-anhs-red transition">Simulador</a>
+            </div>
+
+            <div class="text-xs text-slate-500 font-sans text-center md:text-right">
+                © 2026 Classroom of the Elite Fan Experience.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Live Terminal Clock
+        function updateClock() {
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            const clockEl = document.getElementById('anhsClock');
+            if (clockEl) clockEl.innerText = timeStr;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Toggle Sidebar Drawer
+        function toggleSidebar() {
+            const sb = document.getElementById('tacticalSidebar');
+            if (sb) {
+                sb.classList.toggle('-translate-x-full');
+            }
+        }
+
+        // Dynamic HUD Theme Switcher
+        function setHudTheme(theme) {
+            playUiSound(800, 'triangle');
+            const root = document.documentElement;
+            if (theme === 'classA') {
+                root.style.setProperty('--anhs-accent', '#d4af37');
+                document.getElementById('topLeaderBadge').innerText = "HUD: CLASE A (GOLD ELITE)";
+            } else if (theme === 'classB') {
+                root.style.setProperty('--anhs-accent', '#3a86ff');
+                document.getElementById('topLeaderBadge').innerText = "HUD: CLASE B (BLUE HARMONY)";
+            } else if (theme === 'classC') {
+                root.style.setProperty('--anhs-accent', '#10b981');
+                document.getElementById('topLeaderBadge').innerText = "HUD: CLASE C (TYRANT GREEN)";
+            } else {
+                root.style.setProperty('--anhs-accent', '#e63946');
+                document.getElementById('topLeaderBadge').innerText = "HUD: CLASE D (DEFECTIVE RED)";
+            }
+        }
+
+        // Scroll-Spy for Sidebar Links
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'characters', 'system', 'simulator', 'quiz'];
+            const scrollPos = window.scrollY + 200;
+
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    const top = el.offsetTop;
+                    const height = el.offsetHeight;
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
+                            btn.classList.remove('bg-slate-800', 'border-anhs-red', 'text-white');
+                            if (btn.getAttribute('data-nav') === id) {
+                                btn.classList.add('bg-slate-800', 'border-anhs-red', 'text-white');
+                            }
+                        });
+                    }
+                }
+            });
+        });
+
+        // Character Database
+        const charactersData = [
+            {
+                id: 'ayanokoji',
+                name: 'Kiyotaka Ayanokōji',
+                class: 'Class D',
+                title: 'La Obra Maestra de la White Room',
+                quote: 'Todas las personas no son más que herramientas...',
+                avatar: 'https://i.pinimg.com/736x/1f/97/d9/1f97d9df433a48a6b018d6a132763a5d.jpg',
+                bio: 'Ayanokōji es un estudiante aparentemente ordinario que sacó exactamente 50 puntos en todas las materias del examen de ingreso. En realidad, posee una inteligencia prodigiosa y habilidades físicas sobrehumanas desarrolladas en la White Room.',
+                stats: { academic: 100, intelligence: 100, physical: 95, adaptability: 100, social: 20 },
+                classBadgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30'
+            },
+            {
+                id: 'horikita',
+                name: 'Suzune Horikita',
+                class: 'Class D',
+                title: 'Líder Creciente de la Clase D',
+                quote: 'Alcanzaré la Clase A con mis propias fuerzas.',
+                avatar: 'https://i.pinimg.com/1200x/71/2e/bc/712ebc6816e95072f09e9b5781f811bc.jpg',
+                bio: 'Hermana menor del ex-Presidente del Consejo Estudiantil. Orgullosa, distante e híper-competitiva, busca demostrar su valor alcanzando la Clase A cueste lo que cueste.',
+                stats: { academic: 90, intelligence: 85, physical: 75, adaptability: 70, social: 45 },
+                classBadgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30'
+            },
+            {
+                id: 'sakayanagi',
+                name: 'Arisu Sakayanagi',
+                class: 'Class A',
+                title: 'La Reina de la Clase A',
+                quote: 'Un genio verdadero no necesita trucos baratos.',
+                avatar: 'https://i.pinimg.com/736x/4f/51/ae/4f51ae9470a74976ab5d0d3ae433553a.jpg',
+                bio: 'Líder absoluta de la Clase A. A pesar de padecer una enfermedad cardíaca congénita que restringe su movilidad física, su intelecto estratégico y manipulación son prácticamente inigualables.',
+                stats: { academic: 98, intelligence: 98, physical: 15, adaptability: 88, social: 80 },
+                classBadgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/30'
+            },
+            {
+                id: 'ryuen',
+                name: 'Kakeru Ryūen',
+                class: 'Class C',
+                title: 'El Tiranosauro de la Clase C',
+                quote: 'El miedo es la mejor herramienta de control.',
+                avatar: 'https://i.pinimg.com/736x/0a/bb/00/0abb0013468160c1b1c0d98ce63fb520.jpg',
+                bio: 'Gobierna su clase mediante el miedo, la violencia táctica y tácticas sucias. No tiene escrúpulos a la hora de violar las reglas si eso le otorga ventaja sobre sus enemigos.',
+                stats: { academic: 65, intelligence: 88, physical: 85, adaptability: 92, social: 60 },
+                classBadgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
+            },
+            {
+                id: 'ichinose',
+                name: 'Honami Ichinose',
+                class: 'Class B',
+                title: 'Símbolo de Confianza y Unidad',
+                quote: 'Nadie en mi clase se quedará atrás.',
+                avatar: 'https://i.pinimg.com/736x/94/33/d3/9433d3c2116558c1a40a284c1e3d7fe1.jpg',
+                bio: 'Líder benevolente de la Clase B. Se destaca por sus impecables habilidades sociales, empatía ilimitada y capacidad para mantener a toda su clase unida sin expulsiones.',
+                stats: { academic: 85, intelligence: 80, physical: 60, adaptability: 75, social: 98 },
+                classBadgeColor: 'text-blue-400 bg-blue-500/10 border-blue-500/30'
+            },
+            {
+                id: 'karuizawa',
+                name: 'Kei Karuizawa',
+                class: 'Class D',
+                title: 'El Ancla Social de las Chicas',
+                quote: 'Protegeré mi posición social a toda costa.',
+                avatar: 'https://i.pinimg.com/736x/3f/21/11/3f21110073e952e090093e8f944f9336.jpg',
+                bio: 'Aparenta ser una chica egocéntrica e influyente, pero oculta un pasado de intenso acoso escolar. Se convierte en la aliada y "parásito" más leal de Ayanokōji.',
+                stats: { academic: 40, intelligence: 60, physical: 45, adaptability: 80, social: 88 },
+                classBadgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30'
+            },
+            {
+                id: 'kushida',
+                name: 'Kikyō Kushida',
+                class: 'Class D',
+                title: 'La Máscara de Doble Cara',
+                quote: 'Quiero llevarme bien con absolutamente todos...',
+                avatar: 'https://i.pinimg.com/1200x/6a/58/be/6a58be7eaca21d9c804dfb1335967047.jpg',
+                bio: 'Amada por todos por su personalidad alegre y colaborativa. Sin embargo, esconde una naturaleza sociópata y destructiva motivada por la necesidad neurótica de ser admirada.',
+                stats: { academic: 78, intelligence: 75, physical: 70, adaptability: 85, social: 96 },
+                classBadgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30'
+            },
+            {
+                id: 'kouenji',
+                name: 'Rokusuke Kōenji',
+                class: 'Class D',
+                title: 'El Existencialista Impredecible',
+                quote: 'Solo me importa la perfección que representa mi persona.',
+                avatar: 'https://i.pinimg.com/736x/72/61/bd/7261bd9f460d65ceedce6e11cd46ea8b.jpg',
+                bio: 'Heredero del conglomerado Kōenji. Posee facultades físicas y mentales excepcionales comparables a las de Ayanokōji, pero se niega tajantemente a cooperar con la clase a menos que le convenga.',
+                stats: { academic: 92, intelligence: 95, physical: 98, adaptability: 50, social: 10 },
+                classBadgeColor: 'text-rose-400 bg-rose-500/10 border-rose-500/30'
+            }
+        ];
+
+        let leaderboardState = [
+            { className: 'Class A', points: 980, leader: 'Arisu Sakayanagi', color: 'border-amber-400/60 bg-amber-500/5', badge: 'text-amber-400 bg-amber-400/10' },
+            { className: 'Class B', points: 750, leader: 'Honami Ichinose', color: 'border-blue-400/60 bg-blue-500/5', badge: 'text-blue-400 bg-blue-400/10' },
+            { className: 'Class C', points: 560, leader: 'Kakeru Ryūen', color: 'border-emerald-400/60 bg-emerald-500/5', badge: 'text-emerald-400 bg-emerald-400/10' },
+            { className: 'Class D', points: 320, leader: 'Suzune Horikita', color: 'border-rose-400/60 bg-rose-500/5', badge: 'text-rose-400 bg-rose-400/10' }
+        ];
+
+        const quizQuestions = [
+            {
+                question: "¿Cuál es tu filosofía ante una situación conflictiva en un grupo?",
+                options: [
+                    { text: "Analizar la situación fríamente desde las sombras y manipular el resultado sin llamar la atención.", score: { classD: 3, strategy: 'Alta' } },
+                    { text: "Confrontar directamente al oponente y usar la intimidación para imponer el orden.", score: { classC: 3, strategy: 'Directa' } },
+                    { text: "Buscar el consenso perfecto para que nadie resulte lastimado o expulsado.", score: { classB: 3, strategy: 'Cooperativa' } },
+                    { text: "Demostrar superioridad intelectual abrumadora y dictar las ordenes ejecutorias.", score: { classA: 3, strategy: 'Elite' } }
+                ]
+            },
+            {
+                question: "En un examen especial donde debes sacrificar a un compañero para ganar puntos de clase:",
+                options: [
+                    { text: "Sacrifico al peón menos útil. El fin justifica los medios.", score: { classD: 3, strategy: 'Fría' } },
+                    { text: "Niego rotundamente el sacrificio e intento buscar una grieta en las reglas para salvar a todos.", score: { classB: 3, strategy: 'Idealista' } },
+                    { text: "Uso la amenaza del voto en contra para extorsionar Puntos Privados a la víctima.", score: { classC: 3, strategy: 'Mercenaria' } },
+                    { text: "Someto la decisión a un control absoluto asegurando que la élite de la clase permanezca intacta.", score: { classA: 3, strategy: 'Jerárquica' } }
+                ]
+            },
+            {
+                question: "¿Qué valoras más en tu estancia dentro de la academia?",
+                options: [
+                    { text: "La libertad personal y pasar desapercibido mientras observo a los demás.", score: { classD: 3, strategy: 'Neutral' } },
+                    { text: "El estatus absoluto de graduarme desde la Clase A a cualquier precio.", score: { classA: 3, strategy: 'Dominante' } },
+                    { text: "La camaradería sincera y el bienestar de mis amigos.", score: { classB: 3, strategy: 'Social' } },
+                    { text: "El placer de doblegar a mis rivales y romper su espíritu.", score: { classC: 3, strategy: 'Caótica' } }
+                ]
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScores = { classA: 0, classB: 0, classC: 0, classD: 0 };
+        let activeChart = null;
+        let soundEnabled = true;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCharacters('all');
+            renderLeaderboard();
+            renderQuizQuestion();
+            updateSimImpactText();
+        });
+
+        // Smooth Scroll Helper
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if(el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                // Auto close mobile sidebar on tap
+                if (window.innerWidth < 768) {
+                    const sb = document.getElementById('tacticalSidebar');
+                    if (sb) sb.classList.add('-translate-x-full');
+                }
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            toggleSidebar();
+        }
+
+        function playUiSound(freq = 440, type = 'sine') {
+            if (!soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.15);
+            } catch(e) {}
+        }
+
+        function toggleSoundEffect() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            if (soundEnabled) {
+                btn.classList.add('text-anhs-gold', 'border-anhs-gold');
+                playUiSound(880, 'triangle');
+            } else {
+                btn.classList.remove('text-anhs-gold', 'border-anhs-gold');
+            }
+        }
+
+        function renderCharacters(filter = 'all') {
+            const grid = document.getElementById('charactersGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? charactersData 
+                : charactersData.filter(c => c.class === filter);
+
+            filtered.forEach(char => {
+                const card = document.createElement('div');
+                card.className = 'glass-panel rounded-xl p-5 border border-slate-800 glass-panel-hover flex flex-col justify-between group cursor-pointer';
+                card.onclick = () => {
+                    playUiSound(520, 'sine');
+                    openCharacterModal(char.id);
+                };
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative overflow-hidden rounded-lg mb-4 h-52 bg-slate-900">
+                            <img src="${char.avatar}" alt="${char.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 filter contrast-110 brightness-95">
+                            <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded text-xs font-tech font-bold uppercase border ${char.classBadgeColor} bg-slate-950/80 backdrop-blur">
+                                ${char.class}
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold font-tech text-white group-hover:text-anhs-red transition">${char.name}</h3>
+                        <p class="text-xs text-anhs-gold font-tech mb-2">${char.title}</p>
+                        <p class="text-slate-400 text-xs font-sans line-clamp-2 italic">"${char.quote}"</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs font-tech">
+                        <span class="text-slate-400">Ver Expediente</span>
+                        <i class="fa-solid fa-arrow-right text-anhs-red group-hover:translate-x-1 transition"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCharacters(filterClass) {
+            playUiSound(600, 'square');
+            document.querySelectorAll('#classFilters .filter-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'text-white');
+                btn.classList.add('bg-slate-900');
+            });
+            event.target.classList.add('bg-slate-800', 'text-white');
+            renderCharacters(filterClass);
+        }
+
+        function openCharacterModal(id) {
+            const char = charactersData.find(c => c.id === id);
+            if (!char) return;
+
+            const modal = document.getElementById('characterModal');
+            const body = document.getElementById('modalBody');
+
+            body.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-5 text-center">
+                        <div class="relative w-44 h-44 mx-auto rounded-2xl overflow-hidden border-2 border-anhs-red shadow-xl mb-3">
+                            <img src="${char.avatar}" class="w-full h-full object-cover">
+                        </div>
+                        <span class="px-3 py-1 rounded text-xs font-tech font-bold ${char.classBadgeColor}">
+                            ${char.class}
+                        </span>
+                        <h3 class="text-2xl font-bold font-tech text-white mt-2">${char.name}</h3>
+                        <p class="text-xs text-slate-400 font-sans mt-1 px-2 italic">"${char.quote}"</p>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <div>
+                            <h4 class="text-xs font-tech text-anhs-gold font-bold uppercase tracking-wider">EXPEDIENTE CONFIDENCIAL ANHS</h4>
+                            <p class="text-slate-300 text-xs sm:text-sm font-sans mt-1 leading-relaxed">${char.bio}</p>
+                        </div>
+
+                        <!-- Radar Chart Canvas Container -->
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                            <h5 class="text-xs font-tech text-slate-400 mb-2">EVALUACIÓN DE APTITUDES</h5>
+                            <div class="relative h-48">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+
+            // Render Chart.js Radar
+            setTimeout(() => {
+                const ctx = document.getElementById('radarChart').getContext('2d');
+                if (activeChart) activeChart.destroy();
+
+                activeChart = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Académico', 'Inteligencia', 'Físico', 'Adaptabilidad', 'Social'],
+                        datasets: [{
+                            label: char.name,
+                            data: [
+                                char.stats.academic,
+                                char.stats.intelligence,
+                                char.stats.physical,
+                                char.stats.adaptability,
+                                char.stats.social
+                            ],
+                            backgroundColor: 'rgba(230, 57, 70, 0.25)',
+                            borderColor: '#e63946',
+                            pointBackgroundColor: '#d4af37',
+                            pointBorderColor: '#fff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                                pointLabels: {
+                                    color: '#94a3b8',
+                                    font: { family: 'Rajdhani', size: 11, weight: 'bold' }
+                                },
+                                ticks: { display: false },
+                                min: 0,
+                                max: 100
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }, 50);
+        }
+
+        function closeCharacterModal() {
+            const modal = document.getElementById('characterModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboardList');
+            list.innerHTML = '';
+
+            // Sort descending by points
+            leaderboardState.sort((a, b) => b.points - a.points);
+
+            leaderboardState.forEach((item, index) => {
+                const row = document.createElement('div');
+                const monthlyIncome = (item.points * 100).toLocaleString();
+
+                row.className = `p-4 rounded-xl border ${item.color} backdrop-blur transition-all duration-500 flex flex-col sm:flex-row items-center justify-between gap-4`;
+                row.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center font-black font-tech text-lg text-white">
+                            #${index + 1}
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <h4 class="text-xl font-bold font-tech text-white">${item.className}</h4>
+                                <span class="px-2 py-0.5 rounded text-xs font-tech font-bold ${item.badge}">${item.leader}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 font-sans">Ingreso Estudiantil: <strong class="text-emerald-400 font-tech">${monthlyIncome} PP</strong> / mes</p>
+                        </div>
+                    </div>
+                    <div class="text-right font-tech">
+                        <span class="text-2xl font-black text-white">${item.points}</span>
+                        <span class="text-xs text-slate-400 block uppercase">Puntos de Clase</span>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function updateSimImpactText() {
+            const eventVal = parseInt(document.getElementById('simEventType').value);
+            const badge = document.getElementById('simImpactBadge');
+            if (eventVal > 0) {
+                badge.className = "font-bold font-tech text-emerald-400 text-sm";
+                badge.innerText = `+${eventVal} Puntos de Clase`;
+            } else {
+                badge.className = "font-bold font-tech text-rose-400 text-sm";
+                badge.innerText = `${eventVal} Puntos de Clase`;
+            }
+        }
+
+        function applySimulationEvent() {
+            playUiSound(750, 'triangle');
+            const targetClass = document.getElementById('simTargetClass').value;
+            const impact = parseInt(document.getElementById('simEventType').value);
+
+            const targetObj = leaderboardState.find(c => c.className === targetClass);
+            if (targetObj) {
+                targetObj.points = Math.max(0, targetObj.points + impact);
+                renderLeaderboard();
+            }
+        }
+
+        function resetLeaderboard() {
+            playUiSound(400, 'sine');
+            leaderboardState = [
+                { className: 'Class A', points: 980, leader: 'Arisu Sakayanagi', color: 'border-amber-400/60 bg-amber-500/5', badge: 'text-amber-400 bg-amber-400/10' },
+                { className: 'Class B', points: 750, leader: 'Honami Ichinose', color: 'border-blue-400/60 bg-blue-500/5', badge: 'text-blue-400 bg-blue-400/10' },
+                { className: 'Class C', points: 560, leader: 'Kakeru Ryūen', color: 'border-emerald-400/60 bg-emerald-500/5', badge: 'text-emerald-400 bg-emerald-400/10' },
+                { className: 'Class D', points: 320, leader: 'Suzune Horikita', color: 'border-rose-400/60 bg-rose-500/5', badge: 'text-rose-400 bg-rose-400/10' }
+            ];
+            renderLeaderboard();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQuizIndex];
+            const box = document.getElementById('questionBox');
+            
+            const progressPct = ((currentQuizIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quizProgressBar').style.width = `${progressPct}%`;
+
+            box.innerHTML = `
+                <span class="text-xs font-tech text-anhs-gold font-bold">PREGUNTA ${currentQuizIndex + 1} DE ${quizQuestions.length}</span>
+                <h3 class="text-xl sm:text-2xl font-bold font-tech text-white mt-1 mb-6">${q.question}</h3>
+                <div class="space-y-3 font-sans">
+                    ${q.options.map((opt, i) => `
+                        <button onclick="selectQuizAnswer(${i})" class="w-full text-left p-4 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 hover:border-anhs-red/50 text-slate-200 text-sm sm:text-base transition duration-200 flex items-center justify-between group">
+                            <span>${opt.text}</span>
+                            <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-anhs-red transition"></i>
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectQuizAnswer(optionIndex) {
+            playUiSound(700, 'sine');
+            const opt = quizQuestions[currentQuizIndex].options[optionIndex];
+            
+            if (opt.score.classA) quizScores.classA += opt.score.classA;
+            if (opt.score.classB) quizScores.classB += opt.score.classB;
+            if (opt.score.classC) quizScores.classC += opt.score.classC;
+            if (opt.score.classD) quizScores.classD += opt.score.classD;
+
+            currentQuizIndex++;
+
+            if (currentQuizIndex < quizQuestions.length) {
+                renderQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            playUiSound(900, 'triangle');
+            document.getElementById('quizContainer').classList.add('hidden');
+            const resBox = document.getElementById('quizResultBox');
+            resBox.classList.remove('hidden');
+
+            // Find highest score class
+            let assignedClass = 'CLASE D';
+            let mindType = 'Estratégico / Sombra';
+            let desc = '"Prefieres actuar desde las sombras y usar la lógica fría antes que las emociones. Tu potencial oculto es incalculable."';
+            let income = '32,000 Puntos Privados';
+
+            if (quizScores.classA >= quizScores.classB && quizScores.classA >= quizScores.classC && quizScores.classA >= quizScores.classD) {
+                assignedClass = 'CLASE A';
+                mindType = 'Perfeccionista / Rango Superior';
+                desc = '"Inquebrantable y seguro. Exiges excelencia máxima y estás preparado para gobernar la cúspide de la academia."';
+                income = '98,000 Puntos Privados';
+            } else if (quizScores.classB >= quizScores.classC && quizScores.classB >= quizScores.classD) {
+                assignedClass = 'CLASE B';
+                mindType = 'Empático / Liderazgo de Unión';
+                desc = '"Tu valor principal es la lealtad y la empatía colectiva. Haces que tus compañeros te sigan por devoción."';
+                income = '75,000 Puntos Privados';
+            } else if (quizScores.classC >= quizScores.classD) {
+                assignedClass = 'CLASE C';
+                mindType = 'Impensable / Táctico Agresivo';
+                desc = '"No le temes al conflicto y juegas al borde de las reglas. Tu impredecibilidad aterroriza a tus rivales."';
+                income = '56,000 Puntos Privados';
+            }
+
+            document.getElementById('resStudentClass').innerText = assignedClass;
+            document.getElementById('resMindType').innerText = mindType;
+            document.getElementById('resIncome').innerText = income;
+            document.getElementById('resDescription').innerText = desc;
+        }
+
+        function resetQuiz() {
+            playUiSound(500, 'sine');
+            currentQuizIndex = 0;
+            quizScores = { classA: 0, classB: 0, classC: 0, classD: 0 };
+            document.getElementById('quizResultBox').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+    </script>
+</body>
+</html>

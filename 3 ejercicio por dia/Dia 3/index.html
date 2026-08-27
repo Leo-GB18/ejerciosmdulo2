@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chainsaw Man: Bomb Girl Arc | Denji & Reze — Tributo Interactivo</title>
+    <meta name="description" content="Una experiencia de scrollytelling cinemática e interactiva sobre la trágica historia de amor y explosiones entre Denji y Reze en Chainsaw Man.">
+    <meta name="keywords" content="Chainsaw Man, Reze, Denji, Bomb Girl, Anime, Manga, Scrollytelling, Bomb Devil">
+    <meta name="theme-color" content="#0a0a0c">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,400;0,700;0,900;1,400&family=Rubik+Glitch&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-hero" data-active-phase="hero">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-container" class="scroll-progress-container" aria-hidden="true">
+        <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Custom Contextual Cursor -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+        <div class="cursor-icon-wrapper" id="cursor-icon">
+            <!-- Dynamic SVG icon swapped via JS: Pin, Flower, Bomb, Rain -->
+            <svg class="cursor-svg pin-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+            </svg>
+        </div>
+    </div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Dynamic Atmosphere Particle Canvas (Petals -> Sparks -> Explosions -> Rain) -->
+    <canvas id="particles" class="particles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Halftone & Vignette Manga Texture Overlay -->
+    <div class="manga-texture-overlay" aria-hidden="true"></div>
+
+    <!-- Screen Explosion Flash & Tongue Bite FX Overlay -->
+    <div id="explosion-overlay" class="explosion-overlay" aria-hidden="true">
+        <div class="explosion-flash"></div>
+        <div class="explosion-shockwave"></div>
+        <div class="speed-lines"></div>
+        <div class="bomb-scream-text">¡BOOM!</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="site-header" id="header">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo">
+                <span class="manga-tag">チェンソーマン</span>
+                <span class="logo-title">BOMB GIRL <span class="accent-dot">ARC</span></span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegación de capítulos">
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-link active" data-target="hero">Inicio</a></li>
+                    <li><a href="#encuentro" class="nav-link" data-target="encuentro">I. Café & Flores</a></li>
+                    <li><a href="#piscina" class="nav-link" data-target="piscina">II. La Noche</a></li>
+                    <li><a href="#traicion" class="nav-link" data-target="traicion">III. Explosión</a></li>
+                    <li><a href="#callejon" class="nav-link" data-target="callejon">IV. El Callejón</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="sound-btn" class="sound-toggle-btn" title="Alternar audio atmosférico" aria-label="Alternar sonido">
+                    <span class="sound-wave-icon">
+                        <span></span><span></span><span></span><span></span>
+                    </span>
+                    <span class="sound-label" id="sound-label">BGM: OFF</span>
+                </button>
+                <button id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- =================================================================
+             1. HERO SECTION
+             ================================================================= -->
+        <section id="hero" class="story-section hero-section" data-phase="hero">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-eyebrow-wrapper reveal-item">
+                    <span class="hero-pill-badge">ARC TRÁGICO • REZE & DENJI</span>
+                    <span class="japanese-title">ボムガール編</span>
+                </div>
+
+                <h1 class="hero-main-title reveal-item">
+                    <span class="title-line title-saw">EL CHICO MOTOSIERRA</span>
+                    <span class="title-ampersand">&</span>
+                    <span class="title-line title-bomb">LA CHICA BOMBA</span>
+                </h1>
+
+                <p class="hero-subtitle reveal-item">
+                    "Una historia de flores que nacen de la boca, tazas de café caliente y promesas que terminaron en pólvora y cenizas."
+                </p>
+
+                <!-- Cinematic Interactive Trigger -->
+                <div class="hero-interactive-action reveal-item">
+                    <div class="pin-pull-container" id="pin-pull-trigger" role="button" tabindex="0" title="Haz clic o tira de la anilla para detonar">
+                        <div class="reze-choker-ring">
+                            <div class="ring-metal"></div>
+                            <div class="ring-pulse"></div>
+                        </div>
+                        <span class="ring-action-text">TIRA DE LA ANILLA PARA ENTRAR</span>
+                    </div>
+                </div>
+
+                <!-- Hero Story Meta Card -->
+                <div class="hero-meta-grid reveal-item">
+                    <div class="meta-card">
+                        <span class="meta-label">PROTAGONISTA</span>
+                        <span class="meta-val">Denji (Chainsaw Man)</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">EL DEMONIO BOMBA</span>
+                        <span class="meta-val">Reze (KGB Submiser)</span>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-label">DESTINO</span>
+                        <span class="meta-val accent-val">Cafetería Crossroads</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#encuentro" class="hero-scroll-cue" aria-label="Comenzar lectura">
+                <span class="scroll-arrow-down">↓</span>
+                <span class="scroll-hint">Desliza para comenzar la historia</span>
+            </a>
+        </section>
+
+
+        <!-- =================================================================
+             2. FASE 1: EL ENCUENTRO (CAFETERÍA CROSSROADS / CALIDEZ)
+             ================================================================= -->
+        <section id="encuentro" class="story-section encuentro-section" data-phase="encuentro">
+            <div class="coffee-steam-layer" aria-hidden="true"></div>
+            
+            <div class="container section-container">
+                <div class="section-badge-header reveal-item">
+                    <span class="phase-number">ACTO I</span>
+                    <span class="phase-name">CAFÉ, LLUVIA Y LA FLOR DE FLORIPONDIO</span>
+                    <div class="badge-line"></div>
+                </div>
+
+                <div class="story-duo-grid">
+                    <!-- Left Column: Storytelling Narrative -->
+                    <div class="story-text-column reveal-item">
+                        <h2 class="section-title warm-title">Un refugio inesperado bajo la lluvia</h2>
+                        
+                        <p class="story-paragraph highlight-p">
+                            Denji entró a la cafetería <em>Crossroads</em> empapado por el aguacero de Tokyo, buscando solo un techo. Lo que encontró fue una sonrisa cálida detrás de la barra: <strong>Reze</strong>.
+                        </p>
+
+                        <p class="story-paragraph">
+                            Por primera vez en su miserable vida, una chica hermosa no le pedía matar a un demonio ni le trataba como una herramienta. Le regalaba café, postres y le enseñaba con paciencia a <strong>leer y escribir</strong>, guiando sus dedos toscos sobre libretas usadas.
+                        </p>
+
+                        <blockquote class="character-dialogue reze-dialogue">
+                            <span class="dialogue-avatar">🌸</span>
+                            <div class="dialogue-body">
+                                <p class="quote">«Abre la boca, Denji... ¡Tachán! Una flor para ti. ¿No es genial tener trucos de magia en un día lluvioso?»</p>
+                                <span class="speaker-tag">— Reze, Cafetería Crossroads</span>
+                            </div>
+                        </blockquote>
+
+                        <div class="story-tags">
+                            <span class="tag">#PrimeraCita</span>
+                            <span class="tag">#AprenderALeer</span>
+                            <span class="tag">#RatonDeCampo</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Graphic Card -->
+                    <div class="story-visual-column reveal-item">
+                        <div class="manga-polaroid-card warm-card">
+                            <div class="polaroid-image-wrapper">
+                                <div class="coffee-cup-visual">
+                                    <div class="steam steam-1"></div>
+                                    <div class="steam steam-2"></div>
+                                    <div class="steam steam-3"></div>
+                                    <div class="cup-body">
+                                        <div class="latte-art">☕</div>
+                                    </div>
+                                    <div class="flower-bloom-fx">🌸</div>
+                                </div>
+                            </div>
+                            
+                            <div class="polaroid-caption">
+                                <span class="caption-title">La flor que brotó de su garganta</span>
+                                <p class="caption-desc">Un truco aparentemente inocente que ocultaba un detonador biológico de la Unión Soviética.</p>
+                            </div>
+
+                            <div class="card-interactive-note">
+                                <span class="note-icon">💡</span>
+                                <span>Pasa el cursor para liberar el aroma a café y pétalos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================
+             3. FASE 2: LA PISCINA NOCTURNA (ROMANCE & PROPUESTA)
+             ================================================================= -->
+        <section id="piscina" class="story-section piscina-section" data-phase="piscina">
+            <div class="water-caustics-layer" aria-hidden="true"></div>
+            
+            <div class="container section-container">
+                <div class="section-badge-header reveal-item">
+                    <span class="phase-number">ACTO II</span>
+                    <span class="phase-name">EL FESTIVAL DE VERANO & LA PISCINA</span>
+                    <div class="badge-line festival-line"></div>
+                </div>
+
+                <div class="story-duo-grid reversed-grid">
+                    <!-- Left Column: Graphic Interactive Box -->
+                    <div class="story-visual-column reveal-item">
+                        <div class="manga-polaroid-card purple-card">
+                            <div class="night-pool-visual">
+                                <div class="fireworks-burst burst-1"></div>
+                                <div class="fireworks-burst burst-2"></div>
+                                <div class="fireworks-burst burst-3"></div>
+                                <div class="pool-water-reflection">
+                                    <div class="swimmer-glow"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="polaroid-caption">
+                                <span class="caption-title">"¿Nos escapamos juntos, Denji?"</span>
+                                <p class="caption-desc">En la soledad de la escuela vacía, entre saltos al agua desnudos y destellos de fuegos artificiales.</p>
+                            </div>
+
+                            <div class="philosophical-box">
+                                <span class="mouse-label">LA FÁBULA DE ESOPO:</span>
+                                <p class="mouse-quote">«¿Prefieres ser el ratón de ciudad que vive con lujos y peligro constante, o el ratón de campo que vive tranquilo pero en soledad?»</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Story Narrative -->
+                    <div class="story-text-column reveal-item">
+                        <h2 class="section-title purple-title">Fuegos artificiales sobre aguas prohibidas</h2>
+                        
+                        <p class="story-paragraph highlight-p">
+                            Tras infiltrarse en la escuela de noche, Reze llevó a Denji a la piscina. Allí le enseñó a nadar, flotando en el agua bajo el resplandor púrpura de los fuegos artificiales del festival.
+                        </p>
+
+                        <p class="story-paragraph">
+                            Por primera vez, Denji sintió los latidos de su corazón (el corazón de Pochita) acelerarse sin necesidad de un combate. Reze le susurró al oído la promesa más peligrosa: <strong>dejar a los Cazadores de Demonios de Seguridad Pública y huir a un lugar donde nadie los conozca</strong>.
+                        </p>
+
+                        <blockquote class="character-dialogue denji-dialogue">
+                            <span class="dialogue-avatar">🪚</span>
+                            <div class="dialogue-body">
+                                <p class="quote">«Si me voy contigo... ¿podremos desayunar pan con mermelada todos los días? Si es así, me iré al fin del mundo contigo, Reze.»</p>
+                                <span class="speaker-tag">— Denji, sobre el borde de la piscina</span>
+                            </div>
+                        </blockquote>
+
+                        <div class="choice-interactive-hud">
+                            <span class="hud-title">DILEMA DE DENJI:</span>
+                            <div class="choice-buttons">
+                                <button class="choice-btn choice-reze active" data-choice="reze">Huir con Reze (Ratón de Campo)</button>
+                                <button class="choice-btn choice-makima" data-choice="makima">Quedarse con Makima (Ratón de Ciudad)</button>
+                            </div>
+                            <p class="choice-feedback" id="choice-feedback">"Elegiste huir... el anhelo más puro de libertad."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================
+             4. FASE 3: LA TRAICIÓN & EXPLOSIÓN (BOMB DEVIL)
+             ================================================================= -->
+        <section id="traicion" class="story-section traicion-section" data-phase="traicion">
+            <div class="flame-sparks-layer" aria-hidden="true"></div>
+
+            <div class="container section-container">
+                <div class="section-badge-header reveal-item">
+                    <span class="phase-number danger-number">ACTO III</span>
+                    <span class="phase-name danger-name">EL BESO MORTAL & EL DEMONIO BOMBA</span>
+                    <div class="badge-line bomb-line"></div>
+                </div>
+
+                <div class="section-headline-center reveal-item">
+                    <h2 class="section-title bomb-title">«Yo nunca fui a la escuela, Denji.»</h2>
+                    <p class="section-lead-text">
+                        En el momento cúspide del romance, en un festival nocturno iluminado por linternas, Reze mordió la lengua de Denji y tiró de la anilla de su cuello.
+                    </p>
+                </div>
+
+                <!-- Battle & Manga HUD -->
+                <div class="bomb-battle-hud reveal-item">
+                    <div class="hud-top-bar">
+                        <div class="fighter fighter-denji">
+                            <span class="fighter-name">DENJI (CHAINSAW)</span>
+                            <div class="hp-bar"><div class="hp-fill denji-hp"></div></div>
+                            <span class="status-badge">LENGUA CORTADA</span>
+                        </div>
+                        <div class="versus-stamp">VS</div>
+                        <div class="fighter fighter-reze">
+                            <span class="fighter-name">REZE (BOMB DEVIL)</span>
+                            <div class="hp-bar"><div class="hp-fill reze-hp"></div></div>
+                            <span class="status-badge danger">ANILLA DETONADA</span>
+                        </div>
+                    </div>
+
+                    <!-- Transformation Trigger Interactive Block -->
+                    <div class="transformation-interactive-card">
+                        <div class="manga-impact-box" id="detonate-interactive-box">
+                            <div class="bomb-head-silhouette">
+                                <div class="fuse-spark"></div>
+                                <div class="bomb-body-shape"></div>
+                            </div>
+                            <div class="impact-text-group">
+                                <span class="sound-effect-kanji">ドゴォォォン!!</span>
+                                <h3 class="impact-heading">TRANSFORMACIÓN EN GUERRILLERA DE ÉLITE</h3>
+                                <p class="impact-desc">
+                                    Creada y entrenada por los laboratorios secretos de la URSS como un soldado desechable portador del Demonio Bomba. Su misión: extraer el corazón de Pochita.
+                                </p>
+                                <button id="manual-explode-btn" class="detonate-trigger-btn">
+                                    <span class="btn-bomb-icon">💥</span>
+                                    <span>PULSAR PARA DETONAR ONDA DE CHOQUE</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manga Battle Grid -->
+                    <div class="manga-panels-grid">
+                        <div class="manga-panel panel-1">
+                            <span class="panel-num">01. EL BESO</span>
+                            <p>Un beso dulce que cercenó su capacidad de transformarse jalando su cuerda del pecho.</p>
+                        </div>
+                        <div class="manga-panel panel-2">
+                            <span class="panel-num">02. PÓLVORA</span>
+                            <p>Explosiones cinéticas que destrozan rascacielos y aniquilan pelotones enteros de cazadores.</p>
+                        </div>
+                        <div class="manga-panel panel-3">
+                            <span class="panel-num">03. EL TIBURÓN</span>
+                            <p>Beam y Denji cabalgando entre torbellinos de fuego en la batalla decisiva en la bahía de Tokyo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================
+             5. FASE 4: EL CALLEJÓN (TRAGEDIA, LLUVIA & MAKIMA)
+             ================================================================= -->
+        <section id="callejon" class="story-section callejon-section" data-phase="callejon">
+            <div class="rain-overlay-layer" aria-hidden="true"></div>
+
+            <div class="container section-container">
+                <div class="section-badge-header reveal-item">
+                    <span class="phase-number rain-number">ACTO IV • FINAL</span>
+                    <span class="phase-name rain-name">EL CALLEJÓN & EL CAFÉ QUE SE ENFRIÓ</span>
+                    <div class="badge-line rain-line"></div>
+                </div>
+
+                <div class="story-duo-grid">
+                    <!-- Left Column: Tragedy Narrative -->
+                    <div class="story-text-column reveal-item">
+                        <h2 class="section-title rain-title">Ella decidió volver a ser el ratón de campo...</h2>
+                        
+                        <p class="story-paragraph highlight-p">
+                            Tras ser derrotada, Denji le perdonó la vida y le dijo: <em>«Estaré esperándote en la cafetería Crossroads con un ramo de flores. Si vienes, nos iremos juntos.»</em>
+                        </p>
+
+                        <p class="story-paragraph">
+                            Reze subió al tren para huir a la Unión Soviética. Miró por la ventana, dudó, y bajó en la estación. Corrió bajo la lluvia hacia la cafetería. Por primera vez, no seguía órdenes. Iba a elegir a Denji.
+                        </p>
+
+                        <div class="tragedy-climax-box">
+                            <span class="makima-warning">⚠️ LA SOMBRA DE CONTROL</span>
+                            <p class="makima-desc">
+                                Pero en el oscuro callejón a solo una calle de Crossroads, las ratas comenzaron a agruparse bajo la lluvia. Una figura con gabardina y ojos dorados en espiral bloqueó el paso.
+                            </p>
+                        </div>
+
+                        <blockquote class="character-dialogue reze-final-dialogue">
+                            <span class="dialogue-avatar">🥀</span>
+                            <div class="dialogue-body">
+                                <p class="quote">«A mí también... tampoco me habían enseñado a ir a la escuela... Denji...»</p>
+                                <span class="speaker-tag">— Últimos pensamientos de Reze</span>
+                            </div>
+                        </blockquote>
+                    </div>
+
+                    <!-- Right Column: Interactive Memorial Player -->
+                    <div class="story-visual-column reveal-item">
+                        <div class="memorial-player-card">
+                            <div class="player-header">
+                                <span class="player-dot"></span>
+                                <span class="player-title">CROSSROADS CAFE — 18:45 PM</span>
+                            </div>
+
+                            <div class="unreached-elements-list">
+                                <!-- Element 1 -->
+                                <div class="memorial-item" data-item="flores">
+                                    <div class="item-icon">💐</div>
+                                    <div class="item-info">
+                                        <h3 class="item-name">El Ramo de Flores</h3>
+                                        <p class="item-status">Marchitándose sobre la mesa #4</p>
+                                    </div>
+                                    <span class="item-time">Nunca entregado</span>
+                                </div>
+
+                                <!-- Element 2 -->
+                                <div class="memorial-item" data-item="cafe">
+                                    <div class="item-icon">☕</div>
+                                    <div class="item-info">
+                                        <h3 class="item-name">Dos Tazas de Café</h3>
+                                        <p class="item-status">Frías, con dos billetes de tren al lado</p>
+                                    </div>
+                                    <span class="item-time">Esperando</span>
+                                </div>
+
+                                <!-- Element 3 -->
+                                <div class="memorial-item makima-item" data-item="makima">
+                                    <div class="item-icon">🐀</div>
+                                    <div class="item-info">
+                                        <h3 class="item-name">Las Ratas de Makima</h3>
+                                        <p class="item-status">Cerrando el callejón para siempre</p>
+                                    </div>
+                                    <span class="item-time danger-time">Destino sellado</span>
+                                </div>
+                            </div>
+
+                            <div class="memorial-quote-footer">
+                                <p>«Denji esperó hasta que cerraron las puertas. Reze nunca llegó.»</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-manga-title">CHAINSAW MAN</span>
+                    <span class="footer-sub">Tributo al Arco de la Chica Bomba (Volúmenes 5 & 6)</span>
+                    <p class="footer-author">Historia y Arte original por Tatsuki Fujimoto • Shueisha</p>
+                </div>
+                <div class="footer-nav">
+                    <a href="#hero">Inicio</a>
+                    <a href="#encuentro">Cafetería</a>
+                    <a href="#piscina">Piscina</a>
+                    <a href="#traicion">La Batalla</a>
+                    <a href="#callejon">El Callejón</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">Diseñado con HTML5, CSS3 moderno y Vanilla JavaScript Scrollytelling.</p>
+                <div class="footer-tags">
+                    <span>#ChainsawMan</span>
+                    <span>#Reze</span>
+                    <span>#Denji</span>
+                    <span>#BombGirl</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

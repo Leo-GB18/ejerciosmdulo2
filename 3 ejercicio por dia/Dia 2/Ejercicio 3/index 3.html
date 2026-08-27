@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEATH NOTE | El Cuaderno de la Muerte - Tributo Interactivo</title>
+    <meta name="description"
+        content="Landing page interactiva e inmersiva tributo a Death Note. Abre el cuaderno de la muerte, conoce las reglas de los Shinigami y experimenta la regla de los 40 segundos.">
+    <meta name="keywords"
+        content="Death Note, Ryuk, Kira, Light Yagami, L Lawliet, Shinigami, Anime, Cuaderno de la muerte">
+    <meta name="theme-color" content="#050505">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;800&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-dark">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+        <svg class="cursor-feather" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+            <line x1="16" y1="8" x2="2" y2="22"></line>
+            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+        </svg>
+    </div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Noise Grain Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- Red Glitch Overlay for 40s Event -->
+    <div id="glitch-overlay" class="glitch-overlay" aria-hidden="true">
+        <div class="glitch-red-flash"></div>
+        <div class="glitch-scanlines"></div>
+        <div class="glitch-message">
+            <span class="glitch-text" data-text="PARO CARDÍACO">PARO CARDÍACO</span>
+            <p class="glitch-subtext">EL DESTINO HA SIDO ESCRITO</p>
+        </div>
+    </div>
+
+    <!-- Background Particle Canvas (Ash & Mist) -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="site-header" id="header">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo" id="brand-logo">
+                <span class="gothic-brand">DEATH NOTE</span>
+                <span class="kanji-sub">デスノート</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-link active">Inicio</a></li>
+                    <li><a href="#reglas" class="nav-link">Reglas</a></li>
+                    <li><a href="#cuaderno" class="nav-link">El Cuaderno</a></li>
+                    <li><a href="#filosofia" class="nav-link">Kira vs L</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="shinigami-eyes-btn" class="action-btn eyes-toggle" title="Activar Ojos de Shinigami"
+                    aria-label="Activar Ojos de Shinigami">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" fill="currentColor" />
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                    </svg>
+                    <span class="btn-label">Ojos Shinigami</span>
+                </button>
+
+                <button id="audio-toggle-btn" class="action-btn sound-toggle" title="Alternar Efectos de Sonido"
+                    aria-label="Sonido activado">
+                    <svg id="sound-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+
+                <a href="#cuaderno" class="cta-nav-btn">Abrir Libreta</a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-atmosphere">
+                <div class="parallax-layer moon-layer" data-speed="0.08">
+                    <div class="blood-moon"></div>
+                </div>
+
+                <div class="parallax-layer mist-back" data-speed="0.15"></div>
+
+                <!-- Ryuk Silhouette Parallax -->
+                <div class="parallax-layer ryuk-silhouette" id="ryuk-silhouette" data-speed="0.28">
+                    <svg class="ryuk-svg" viewBox="0 0 500 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Shadow Wings / Spikes -->
+                        <path class="ryuk-spikes"
+                            d="M130 180 C80 120 20 150 0 250 C40 240 70 210 110 260 C60 280 10 350 40 440 C80 390 120 370 140 430 C110 480 90 560 140 600 C170 530 200 480 220 540 L280 540 C300 480 330 530 360 600 C410 560 390 480 360 430 C380 370 420 390 460 440 C490 350 440 280 390 260 C430 210 460 240 500 250 C480 150 420 120 370 180 Z"
+                            fill="#08080a" />
+                        <!-- Head & Torso -->
+                        <path
+                            d="M210 200 C200 130 230 90 250 80 C270 90 300 130 290 200 C330 230 360 290 350 380 L150 380 C140 290 170 230 210 200 Z"
+                            fill="#030304" />
+                        <!-- Feathers / Shoulders detail -->
+                        <path d="M180 160 C150 140 130 190 110 220 C140 225 160 200 180 230 C200 190 210 170 180 160 Z"
+                            fill="#0c0c0e" />
+                        <path d="M320 160 C350 140 370 190 390 220 C360 225 340 200 320 230 C300 190 290 170 320 160 Z"
+                            fill="#0c0c0e" />
+                        <!-- Hair Spikes -->
+                        <path d="M230 90 L210 30 L240 65 L250 10 L260 65 L290 30 L270 90 Z" fill="#050506" />
+                        <!-- Ryuk Glowing Eyes -->
+                        <circle class="ryuk-eye eye-left" cx="236" cy="142" r="5.5" fill="#ffcc00" />
+                        <circle class="ryuk-pupil" cx="236" cy="142" r="2.2" fill="#8A0303" />
+                        <circle class="ryuk-eye eye-right" cx="264" cy="142" r="5.5" fill="#ffcc00" />
+                        <circle class="ryuk-pupil" cx="264" cy="142" r="2.2" fill="#8A0303" />
+                        <!-- Sinister Grin -->
+                        <path class="ryuk-mouth" d="M225 172 Q250 195 275 172 Q250 182 225 172 Z" fill="#ffffff"
+                            opacity="0.85" />
+                    </svg>
+                </div>
+
+                <div class="parallax-layer mist-front" data-speed="0.4"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Tributo Oficial a la Obra Maestra</span>
+                </div>
+
+                <h1 class="hero-title" data-lifespan="72 49 18 99">
+                    <span class="gothic-title">DEATH NOTE</span>
+                </h1>
+
+                <p class="hero-japanese-sub">人間を殺すノート — La Libreta que Juzga a los Humanos</p>
+
+                <p class="hero-description">
+                    "El humano cuyo nombre sea escrito en esta libreta morirá." Sumérgete en el oscuro duelo intelectual
+                    entre la justicia absoluta de Kira y el genio deductivo de L.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#cuaderno" class="btn-primary" id="hero-cta-open">
+                        <span class="btn-text">Abrir la Libreta</span>
+                        <span class="btn-blood-glow"></span>
+                    </a>
+                    <a href="#reglas" class="btn-secondary">
+                        <span class="btn-text">Leer las Reglas</span>
+                    </a>
+                </div>
+
+                <div class="hero-quote-banner">
+                    <p class="quote-text">«No importa lo que digan los demás, este mundo está podrido. Y los podridos
+                        deben morir.»</p>
+                    <span class="quote-author">— Light Yagami (Kira)</span>
+                </div>
+            </div>
+
+            <a href="#reglas" class="scroll-indicator" aria-label="Desplazarse hacia abajo">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="scroll-text">Desliza para descender</span>
+            </a>
+        </section>
+
+
+        <!-- 2. How to Use It Section (Reglas) -->
+        <section id="reglas" class="rules-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-tag">HOW TO USE IT</span>
+                    <h2 class="section-title gothic-heading" data-lifespan="94 12 04 63">Reglas de la Libreta</h2>
+                    <div class="red-divider"></div>
+                    <p class="section-subtitle">
+                        Las leyes inmutables escritas en el mundo de los Shinigami. Ignorarlas es imposible; romperlas,
+                        inconcebible.
+                    </p>
+                </div>
+
+                <!-- Parchment Rules Display -->
+                <div class="rules-parchment-wrapper reveal-on-scroll">
+                    <div class="parchment-sheet">
+                        <div class="parchment-inner">
+                            <div class="parchment-header">
+                                <span class="rule-gothic-brand">DEATH NOTE</span>
+                                <span class="rule-eyecatch">HOW TO USE IT : I</span>
+                            </div>
+
+                            <div class="rules-grid">
+                                <!-- Rule 1 -->
+                                <article class="rule-card">
+                                    <div class="rule-number">I</div>
+                                    <div class="rule-body">
+                                        <h3 class="rule-heading">La Regla Primordial</h3>
+                                        <p class="rule-text-en">The human whose name is written in this note shall die.
+                                        </p>
+                                        <p class="rule-text-es">El humano cuyo nombre sea escrito en esta libreta morirá
+                                            irremisiblemente.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Rule 2 -->
+                                <article class="rule-card">
+                                    <div class="rule-number">II</div>
+                                    <div class="rule-body">
+                                        <h3 class="rule-heading">El Rostro de la Víctima</h3>
+                                        <p class="rule-text-en">This note will not take effect unless the writer has the
+                                            person's face in their mind when writing his/her name.</p>
+                                        <p class="rule-text-es">Esta libreta no surtirá efecto a menos que quien escribe
+                                            tenga el rostro de la persona en su mente. Por lo tanto, quienes compartan
+                                            el mismo nombre no se verán afectados.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Rule 3 -->
+                                <article class="rule-card rule-highlight">
+                                    <div class="rule-number">III</div>
+                                    <div class="rule-body">
+                                        <h3 class="rule-heading">La Regla de los 40 Segundos</h3>
+                                        <p class="rule-text-en">If the cause of death is written within 40 seconds of
+                                            writing the person's name, it will happen.</p>
+                                        <p class="rule-text-es">Si la causa de muerte se escribe dentro de los 40
+                                            segundos posteriores a escribir el nombre, ocurrirá tal como se describe.
+                                        </p>
+                                    </div>
+                                </article>
+
+                                <!-- Rule 4 -->
+                                <article class="rule-card">
+                                    <div class="rule-number">IV</div>
+                                    <div class="rule-body">
+                                        <h3 class="rule-heading">Causa por Defecto</h3>
+                                        <p class="rule-text-en">If the cause of death is not specified, the person will
+                                            simply die of a heart attack.</p>
+                                        <p class="rule-text-es">Si la causa de muerte no se especifica, la persona
+                                            morirá simplemente de un <strong>paro cardíaco</strong>.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Rule 5 -->
+                                <article class="rule-card">
+                                    <div class="rule-number">V</div>
+                                    <div class="rule-body">
+                                        <h3 class="rule-heading">Detalles de la Muerte</h3>
+                                        <p class="rule-text-en">After writing the cause of death, details of the death
+                                            should be written in the next 6 minutes and 40 seconds.</p>
+                                        <p class="rule-text-es">Tras escribir la causa, los detalles específicos deben
+                                            redactarse en los siguientes 6 minutos y 40 segundos.</p>
+                                    </div>
+                                </article>
+
+                                <!-- Rule 6 -->
+                                <article class="rule-card">
+                                    <div class="rule-number">VI</div>
+                                    <div class="rule-body">
+                                        <h3 class="rule-heading">El Destino del Portador</h3>
+                                        <p class="rule-text-en">The human who uses the notebook can neither go to Heaven
+                                            nor Hell.</p>
+                                        <p class="rule-text-es">El humano que use este cuaderno no podrá ir al Cielo ni
+                                            al Infierno por toda la eternidad: solo le espera la Nada (Mu).</p>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div class="parchment-footer">
+                                <div class="shinigami-seal">
+                                    <svg viewBox="0 0 100 100" class="seal-svg">
+                                        <circle cx="50" cy="50" r="45" stroke="#8A0303" stroke-width="2" fill="none" />
+                                        <circle cx="50" cy="50" r="38" stroke="#8A0303" stroke-width="1"
+                                            stroke-dasharray="4,2" fill="none" />
+                                        <text x="50" y="45" text-anchor="middle"
+                                            font-family="'Cinzel Decorative', serif" font-size="10"
+                                            fill="#8A0303">SHINIGAMI</text>
+                                        <text x="50" y="62" text-anchor="middle"
+                                            font-family="'UnifrakturMaguntia', cursive" font-size="16"
+                                            fill="#8A0303">RYUK</text>
+                                    </svg>
+                                </div>
+                                <span class="seal-caption">Sello Original del Reino de los Dioses de la Muerte</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. Interactive Notebook Section (El Cuaderno) -->
+        <section id="cuaderno" class="notebook-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-tag pulse-tag">EXPERIENCIA INTERACTIVA</span>
+                    <h2 class="section-title gothic-heading" data-lifespan="88 31 77 12">El Cuaderno de la Muerte</h2>
+                    <div class="red-divider"></div>
+                    <p class="section-subtitle">
+                        Toma la pluma. Escribe el nombre de aquel que consideres merecedor de juicio y observa cómo se
+                        cumplen los 40 segundos fatídicos.
+                    </p>
+                </div>
+
+                <!-- Death Note Realistic Book Layout -->
+                <div class="notebook-container reveal-on-scroll" id="notebook-anchor">
+                    <div class="notebook-spine"></div>
+
+                    <!-- Left Page: Status & Active Timers -->
+                    <div class="notebook-page left-page">
+                        <div class="page-texture"></div>
+                        <div class="page-content">
+                            <div class="notebook-header-left">
+                                <span class="notebook-brand-mini">DEATH NOTE</span>
+                                <span class="page-number">01</span>
+                            </div>
+
+                            <div class="shinigami-watermark">
+                                <svg viewBox="0 0 200 200" fill="none" opacity="0.05">
+                                    <path
+                                        d="M100 20 C60 20 30 50 30 90 C30 130 60 160 80 170 L80 190 L120 190 L120 170 C140 160 170 130 170 90 C170 50 140 20 100 20 Z"
+                                        stroke="#000" stroke-width="4" />
+                                    <circle cx="75" cy="85" r="15" fill="#000" />
+                                    <circle cx="125" cy="85" r="15" fill="#000" />
+                                    <path d="M70 135 Q100 160 130 135" stroke="#000" stroke-width="6" />
+                                </svg>
+                            </div>
+
+                            <div class="control-panel">
+                                <h3 class="panel-title">Instrucciones de Escritura</h3>
+                                <ul class="instruction-list">
+                                    <li>Escribe con total concentración.</li>
+                                    <li>Dispones de <strong>40 segundos</strong> antes de que ocurra el paro cardíaco.
+                                    </li>
+                                    <li>Puedes especificar una causa alterna o dejar la predeterminada.</li>
+                                </ul>
+
+                                <!-- Active Timer HUD -->
+                                <div class="timer-hud" id="timer-hud">
+                                    <div class="hud-header">
+                                        <span class="hud-status-badge" id="hud-status">EN ESPERA</span>
+                                        <span class="hud-time-label">Tiempo Restante</span>
+                                    </div>
+                                    <div class="hud-countdown" id="hud-countdown">00:40.00</div>
+                                    <div class="hud-progress-bar">
+                                        <div class="hud-progress-fill" id="hud-progress-fill"></div>
+                                    </div>
+                                    <div class="hud-heartbeat" id="hud-heartbeat">
+                                        <svg class="ecg-svg" viewBox="0 0 300 40">
+                                            <path class="ecg-line"
+                                                d="M 0 20 L 60 20 L 70 5 L 80 35 L 90 10 L 100 28 L 110 20 L 170 20 L 180 5 L 190 35 L 200 10 L 210 28 L 220 20 L 300 20" />
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Presets / Actions -->
+                                <div class="notebook-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-num" id="total-written-count">0</span>
+                                        <span class="stat-label">Nombres Escritos</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-num" id="total-judged-count">0</span>
+                                        <span class="stat-label">Juicios Cumplidos</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Page: Writing Surface & Log -->
+                    <div class="notebook-page right-page">
+                        <div class="page-texture"></div>
+                        <div class="ruled-lines"></div>
+
+                        <div class="page-content">
+                            <div class="notebook-header-right">
+                                <span class="writing-date" id="current-writing-date"></span>
+                                <span class="page-number">02</span>
+                            </div>
+
+                            <!-- Interactive Input Area -->
+                            <form id="death-note-form" class="death-form" autocomplete="off">
+                                <div class="form-group">
+                                    <label for="victim-name" class="visually-hidden">Nombre de la persona</label>
+                                    <div class="input-wrapper">
+                                        <span class="quill-indicator">✒</span>
+                                        <input type="text" id="victim-name" class="death-input handwriting-input"
+                                            placeholder="Escribe un nombre y presiona Enter..." maxlength="45" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-options">
+                                    <div class="cause-selector">
+                                        <label for="victim-cause" class="cause-label">Causa:</label>
+                                        <select id="victim-cause" class="cause-select">
+                                            <option value="Paro cardíaco">Paro Cardíaco (Predeterminada)</option>
+                                            <option value="Accidente de tránsito inevitable">Accidente de tránsito
+                                                inevitable</option>
+                                            <option value="Caída desde gran altura">Caída desde gran altura</option>
+                                            <option value="Suicidio silencioso y pacífico">Suicidio silencioso y
+                                                pacífico</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" id="write-submit-btn" class="write-btn">
+                                        <span>Escribir en la Libreta</span>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Written Names Area (Simulating Fountain Pen Ink) -->
+                            <div class="written-log-wrapper" id="written-log-wrapper">
+                                <div class="log-empty-state" id="log-empty-state">
+                                    <p class="empty-hint">Las páginas están en blanco. Comienza a escribir...</p>
+                                </div>
+                                <div class="written-entries-list" id="written-entries-list">
+                                    <!-- Dynamic entries appended here via JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. Philosophical Duality Section (Kira vs L) -->
+        <section id="filosofia" class="duality-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-on-scroll">
+                    <span class="section-tag">DUELO DE IDEOLOGÍAS</span>
+                    <h2 class="section-title gothic-heading" data-lifespan="50 19 82 44">Justicia Dividida</h2>
+                    <div class="red-divider"></div>
+                    <p class="section-subtitle">
+                        Dos mentes maestras. Dos visiones implacables del bien y el mal. ¿Quién representa la verdadera
+                        justicia?
+                    </p>
+                </div>
+
+                <div class="duality-grid">
+                    <!-- Kira Card -->
+                    <div class="character-card kira-card reveal-on-scroll">
+                        <div class="card-glow"></div>
+                        <div class="card-badge">JUSTICIA DIVINA</div>
+                        <h3 class="char-name gothic-text" data-lifespan="84 92 11 05">Light Yagami</h3>
+                        <span class="char-alias">«KIRA — EL DIOS DEL NUEVO MUNDO»</span>
+                        <blockquote class="char-quote">
+                            "Yo seré el Dios que reine sobre este nuevo mundo donde solo los bondadosos y trabajadores
+                            tengan derecho a vivir."
+                        </blockquote>
+                        <ul class="char-points">
+                            <li><strong>Método:</strong> Erradicación absoluta de criminales.</li>
+                            <li><strong>Visión:</strong> Paz forzada mediante el miedo al castigo divino.</li>
+                            <li><strong>Arma:</strong> Death Note y el anonimato absoluto.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Versus Badge -->
+                    <div class="vs-badge reveal-on-scroll">
+                        <span class="vs-gothic">VS</span>
+                    </div>
+
+                    <!-- L Card -->
+                    <div class="character-card l-card reveal-on-scroll">
+                        <div class="card-glow"></div>
+                        <div class="card-badge">JUSTICIA LEGAL</div>
+                        <h3 class="char-name gothic-text" data-lifespan="32 10 99 74">L Lawliet</h3>
+                        <span class="char-alias">«EL MEJOR DETECTIVE DEL MUNDO»</span>
+                        <blockquote class="char-quote">
+                            "No importa cuán talentoso seas... tú solo eres un asesino en masa. Y yo soy la justicia."
+                        </blockquote>
+                        <ul class="char-points">
+                            <li><strong>Método:</strong> Deducción lógica, pruebas irrefutables y ley.</li>
+                            <li><strong>Visión:</strong> Nadie está por encima de los derechos humanos y la ley.</li>
+                            <li><strong>Arma:</strong> Intelecto sin precedentes y recursos globales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="gothic-footer-logo">DEATH NOTE</span>
+                    <p class="footer-tagline">Tributo conceptual a la obra maestra de Tsugumi Ohba y Takeshi Obata.</p>
+                </div>
+
+                <div class="footer-shinigami-apple">
+                    <button id="feed-apple-btn" class="apple-btn" title="Alimentar a Ryuk con una manzana"
+                        aria-label="Alimentar a Ryuk">
+                        <span class="apple-emoji">🍎</span>
+                        <span class="apple-counter" id="apple-counter">Manzanas: 0</span>
+                    </button>
+                    <span class="apple-hint" id="apple-hint">A Ryuk le encantan las manzanas jugosas...</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright-text">
+                    Desarrollado con HTML5 semántico, CSS3 moderno y JavaScript puro.
+                </p>
+                <div class="footer-links">
+                    <a href="#hero">Subir</a>
+                    <span>•</span>
+                    <a href="#reglas">Reglas</a>
+                    <span>•</span>
+                    <a href="#cuaderno">La Libreta</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>

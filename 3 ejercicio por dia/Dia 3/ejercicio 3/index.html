@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC BARCELONA | Museo Digital & Templo de Leyendas</title>
+    <meta name="description" content="Museo Digital Interactivo del FC Barcelona. Explora la filosofía del fútbol total, las leyendas inmortales de La Masia y la vitrina dorada de palmarés. Més que un club.">
+    <meta name="keywords" content="FC Barcelona, Barça, Messi, Cruyff, Ronaldinho, Iniesta, Xavi, Puyol, La Masia, Camp Nou, Champions League, Tiki-Taka">
+    <meta name="theme-color" content="#080c14">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-barca">
+
+    <!-- Reading Progress Bar -->
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- 1. Header & Navigation (Glassmorphism) -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Brand Logo -->
+            <a href="#hero" class="brand-link" aria-label="FC Barcelona Inicio">
+                <div class="brand-crest-wrapper">
+                    <!-- SVG Crest Silhouette -->
+                    <svg class="crest-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 5 C75 5 95 18 95 38 C95 68 50 95 50 95 C50 95 5 68 5 38 C5 18 25 5 50 5 Z" fill="#004d98" stroke="#edbb00" stroke-width="4"/>
+                        <path d="M50 5 C65 5 95 18 95 38 C95 68 50 95 50 95 Z" fill="#a50044"/>
+                        <circle cx="50" cy="50" r="16" fill="#edbb00"/>
+                        <path d="M50 38 L50 62 M38 50 L62 50" stroke="#080c14" stroke-width="3"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">FC BARCELONA</span>
+                    <span class="brand-motto">Més que un club</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active" data-nav="hero">Inicio</a></li>
+                    <li><a href="#filosofia" class="nav-link" data-nav="filosofia">Filosofía</a></li>
+                    <li><a href="#leyendas" class="nav-link" data-nav="leyendas">Leyendas</a></li>
+                    <li><a href="#alineacion" class="nav-link" data-nav="alineacion">Pizarra 4-3-3</a></li>
+                    <li><a href="#palmares" class="nav-link" data-nav="palmares">Palmarés</a></li>
+                </ul>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="nav-actions">
+                <button id="audio-anthem-btn" class="anthem-toggle-btn" title="Alternar Himno / Sonido ambiental" aria-label="Sonido">
+                    <span class="anthem-icon">🎺</span>
+                    <span class="anthem-label" id="anthem-label">Cant del Barça</span>
+                </button>
+                
+                <a href="#leyendas" class="nav-cta-btn">
+                    <span>El Salón</span>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-toggle" class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        
+        <!-- =================================================================
+             2. HERO SECTION CINEMÁTICA
+             ================================================================= -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-overlay" aria-hidden="true"></div>
+            <div class="hero-ambient-lights" aria-hidden="true">
+                <div class="light-blue"></div>
+                <div class="light-red"></div>
+                <div class="light-gold"></div>
+            </div>
+
+            <div class="container hero-container">
+                <div class="hero-badge reveal-fade">
+                    <span class="badge-star">★</span>
+                    <span>FUNDADO EN 1899 • MÁS DE UN SIGLO DE GLORIA</span>
+                    <span class="badge-star">★</span>
+                </div>
+
+                <h1 class="hero-main-title reveal-fade">
+                    <span class="gold-gradient-text">EL ADN DEL</span>
+                    <span class="metallic-title">FÚTBOL TOTAL</span>
+                </h1>
+
+                <p class="hero-description reveal-fade">
+                    Desde los cimientos visionarios de <strong>Johan Cruyff</strong> y la cantera dorada de <strong>La Masia</strong>, hasta la cumbre del sextete y la era mesiánica. Bienvenido al templo digital donde el arte, la posesión y la identidad trascienden el deporte.
+                </p>
+
+                <div class="hero-cta-group reveal-fade">
+                    <a href="#leyendas" class="btn-primary-gold">
+                        <span class="btn-icon">👑</span>
+                        <span>Explorar Leyendas</span>
+                    </a>
+                    <a href="#palmares" class="btn-secondary-blaugrana">
+                        <span class="btn-icon">🏆</span>
+                        <span>Ver Palmarés</span>
+                    </a>
+                </div>
+
+                <!-- Hero Live Data Quick Ticker -->
+                <div class="hero-stats-ticker reveal-fade">
+                    <div class="stat-ticker-card">
+                        <span class="ticker-num">125+</span>
+                        <span class="ticker-label">Años de Historia</span>
+                    </div>
+                    <div class="stat-ticker-card">
+                        <span class="ticker-num">100+</span>
+                        <span class="ticker-label">Títulos Oficiales</span>
+                    </div>
+                    <div class="stat-ticker-card">
+                        <span class="ticker-num">12</span>
+                        <span class="ticker-label">Balones de Oro</span>
+                    </div>
+                    <div class="stat-ticker-card highlight-ticker">
+                        <span class="ticker-num">2</span>
+                        <span class="ticker-label">Triplete & Sextete</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#filosofia" class="hero-scroll-indicator" aria-label="Desplazarse a Filosofía">
+                <span class="mouse-scroll">
+                    <span class="mouse-dot"></span>
+                </span>
+                <span class="scroll-label">Descubre el Estilo</span>
+            </a>
+        </section>
+
+
+        <!-- =================================================================
+             3. FILOSOFÍA TÁCTICA & TIKI-TAKA
+             ================================================================= -->
+        <section id="filosofia" class="filosofia-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-fade">
+                    <span class="section-eyebrow">DOCTRINA BLAUGRANA</span>
+                    <h2 class="section-heading">Los 3 Pilares del Estilo</h2>
+                    <div class="gold-divider"></div>
+                    <p class="section-subtext">
+                        «El fútbol es un juego que se juega con el cerebro. Tienes que estar en el lugar adecuado, en el momento adecuado, ni demasiado pronto ni demasiado tarde.» — Johan Cruyff
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <!-- Pillar 1: Posesión y Posición -->
+                    <div class="pillar-card reveal-fade">
+                        <div class="pillar-glow"></div>
+                        <div class="pillar-icon-wrapper">
+                            <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                                <path d="M2 12h20"></path>
+                            </svg>
+                        </div>
+                        <h3 class="pillar-title">1. Posesión & Posición</h3>
+                        <span class="pillar-subtitle">Rondos, Tercer Hombre y Superioridad Numérica</span>
+                        <p class="pillar-desc">
+                            El balón es el único protagonista. Dominar los espacios creando triángulos de pase constantes para desgastar física y mentalmente al adversario. Si nosotros tenemos el balón, el rival no puede marcar.
+                        </p>
+                        <div class="metric-meter">
+                            <div class="meter-header">
+                                <span>Posesión Promedio Era Dorada</span>
+                                <strong class="meter-val">68.4%</strong>
+                            </div>
+                            <div class="meter-bar"><div class="meter-fill" style="width: 68.4%;"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2: Presión Tras Pérdida -->
+                    <div class="pillar-card highlight-pillar reveal-fade">
+                        <div class="pillar-glow gold-glow"></div>
+                        <div class="pillar-icon-wrapper">
+                            <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="pillar-title">2. Presión Inmediata</h3>
+                        <span class="pillar-subtitle">La Regla Sagrada de los 5 Segundos</span>
+                        <p class="pillar-desc">
+                            Al perder la posesión, el equipo no retrocede: asfixia en campo contrario. 5 segundos de presión en bloque alto para recuperar la pelota inmediatamente en zona de peligro letal.
+                        </p>
+                        <div class="metric-meter">
+                            <div class="meter-header">
+                                <span>Tiempo de Recuperación Clave</span>
+                                <strong class="meter-val">5.2 seg</strong>
+                            </div>
+                            <div class="meter-bar"><div class="meter-fill gold-fill" style="width: 85%;"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3: La Masia -->
+                    <div class="pillar-card reveal-fade">
+                        <div class="pillar-glow"></div>
+                        <div class="pillar-icon-wrapper">
+                            <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="pillar-title">3. La Masia</h3>
+                        <span class="pillar-subtitle">La Cantera Más Influyente del Planeta</span>
+                        <p class="pillar-desc">
+                            Más que una residencia deportiva: una escuela de valores, humildad y técnica. El único club en la historia en copar el podio del Balón de Oro con 3 canteranos simultáneos (Messi, Iniesta, Xavi en 2010).
+                        </p>
+                        <div class="metric-meter">
+                            <div class="meter-header">
+                                <span>Canteranos en el Sextete 2009</span>
+                                <strong class="meter-val">73% del XI</strong>
+                            </div>
+                            <div class="meter-bar"><div class="meter-fill" style="width: 73%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================
+             4. EL SALÓN DE LAS ESTRELLAS (LEYENDAS & FILTROS)
+             ================================================================= -->
+        <section id="leyendas" class="leyendas-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-fade">
+                    <span class="section-eyebrow">HALL OF FAME</span>
+                    <h2 class="section-heading">Leyendas Inmortales</h2>
+                    <div class="gold-divider"></div>
+                    <p class="section-subtext">
+                        Los arquitectos, genios y guerreros que forjaron la leyenda del FC Barcelona sobre el césped del Camp Nou.
+                    </p>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="filters-bar reveal-fade" role="toolbar" aria-label="Filtros de leyendas">
+                    <button class="filter-btn active" data-filter="all">
+                        <span>Todos (10)</span>
+                    </button>
+                    <button class="filter-btn" data-filter="ataque">
+                        <span>Ataque & Mágicos</span>
+                    </button>
+                    <button class="filter-btn" data-filter="mediocampo">
+                        <span>Cerebros & Mediocampo</span>
+                    </button>
+                    <button class="filter-btn" data-filter="defensa">
+                        <span>Muro & Defensa</span>
+                    </button>
+                    <button class="filter-btn" data-filter="masia">
+                        <span>Orgullo La Masia</span>
+                    </button>
+                </div>
+
+                <!-- Players Grid -->
+                <div class="players-grid" id="players-grid">
+                    
+                    <!-- Player 1: Messi -->
+                    <article class="player-card" data-category="ataque masia" data-tilt>
+                        <div class="card-watermark-number">10</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge gold-badge">GOAT • 8x Balón de Oro</div>
+                                <span class="country-flag" title="Argentina">🇦🇷</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«La Pulga • El Rey del Fútbol»</span>
+                                <h3 class="player-name">Lionel Messi</h3>
+                                <span class="player-position">Extremo Derecho / Falso 9 • 2004 - 2021</span>
+                            </div>
+
+                            <!-- Mini-Grid Stats -->
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">778</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">672</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">305</span>
+                                    <span class="stat-label">Asistencias</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">35</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Llegué a Barcelona con 13 años y un sueño. Aquí me formé como persona y futbolista. El Barça siempre será mi casa.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 2: Johan Cruyff -->
+                    <article class="player-card" data-category="ataque" data-tilt>
+                        <div class="card-watermark-number">14</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge blaugrana-badge">El Padre del ADN Barça</div>
+                                <span class="country-flag" title="Países Bajos">🇳🇱</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«El Flaco • El Salvador»</span>
+                                <h3 class="player-name">Johan Cruyff</h3>
+                                <span class="player-position">Delantero & Entrenador • 1973 - 1978 / 1988 - 1996</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">180</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">60</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">1ª UCL</span>
+                                    <span class="stat-label">Wembley 92</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">15</span>
+                                    <span class="stat-label">Títulos Totales</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Salid al campo y disfrutad. Prefiero ganar 5-4 que ganar 1-0.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 3: Ronaldinho -->
+                    <article class="player-card" data-category="ataque" data-tilt>
+                        <div class="card-watermark-number">10</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge gold-badge">Balón de Oro 2005</div>
+                                <span class="country-flag" title="Brasil">🇧🇷</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«La Sonrisa de la Magia»</span>
+                                <h3 class="player-name">Ronaldinho Gaúcho</h3>
+                                <span class="player-position">Extremo Izquierdo / Mediapunta • 2003 - 2008</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">207</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">94</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">71</span>
+                                    <span class="stat-label">Asistencias</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">5</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «El fútbol es alegría. Es una fiesta donde puedes inventar algo nuevo en cada segundo que tocas la pelota.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 4: Andrés Iniesta -->
+                    <article class="player-card" data-category="mediocampo masia" data-tilt>
+                        <div class="card-watermark-number">08</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge masia-badge">Genio de La Masia</div>
+                                <span class="country-flag" title="España">🇪🇸</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«Don Andrés • El Ilusionista»</span>
+                                <h3 class="player-name">Andrés Iniesta</h3>
+                                <span class="player-position">Centrocampista • 2002 - 2018</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">674</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">57</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">138</span>
+                                    <span class="stat-label">Asistencias</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">32</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «No juego para ganar Balones de Oro, juego para ser feliz y hacer feliz a la gente que viene a vernos.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 5: Xavi Hernández -->
+                    <article class="player-card" data-category="mediocampo masia" data-tilt>
+                        <div class="card-watermark-number">06</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge masia-badge">El Metrónomo del Fútbol</div>
+                                <span class="country-flag" title="España / Cataluña">🇪🇸</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«El Motor Táctico del Tiki-Taka»</span>
+                                <h3 class="player-name">Xavi Hernández</h3>
+                                <span class="player-position">Organizador / Mediocentro • 1998 - 2015</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">767</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">85</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">184</span>
+                                    <span class="stat-label">Asistencias</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">25</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Paso, recibo, miro, paso. El fútbol es sencillo pero jugar al fútbol sencillo es la cosa más difícil del mundo.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 6: Carles Puyol -->
+                    <article class="player-card" data-category="defensa masia" data-tilt>
+                        <div class="card-watermark-number">05</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge gold-badge">El Gran Capitán</div>
+                                <span class="country-flag" title="España / Cataluña">🇪🇸</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«Tiburón • El Corazón del Barça»</span>
+                                <h3 class="player-name">Carles Puyol</h3>
+                                <span class="player-position">Defensa Central • 1999 - 2014</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">593</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">18</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">3</span>
+                                    <span class="stat-label">Champions</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">21</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «No tengo la técnica de Romario ni la velocidad de Overmars, pero trabajo más duro que nadie por este escudo.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 7: Lamine Yamal -->
+                    <article class="player-card" data-category="ataque masia" data-tilt>
+                        <div class="card-watermark-number">19</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge masia-badge">Golden Boy • Presente y Futuro</div>
+                                <span class="country-flag" title="España">🇪🇸</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«La Joya de Rocafonda (304)»</span>
+                                <h3 class="player-name">Lamine Yamal</h3>
+                                <span class="player-position">Extremo Derecho • 2023 - Presente</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">17</span>
+                                    <span class="stat-label">Años de Edad</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">Euro 24</span>
+                                    <span class="stat-label">Campeón</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">Kopa '24</span>
+                                    <span class="stat-label">Ganador</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">#1</span>
+                                    <span class="stat-label">Futuro Mundial</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Sueño con ganar la Champions con el Barça y levantar títulos con la afición que siempre creyó en mí.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 8: Gerard Piqué -->
+                    <article class="player-card" data-category="defensa masia" data-tilt>
+                        <div class="card-watermark-number">03</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge blaugrana-badge">Leyenda Defensiva</div>
+                                <span class="country-flag" title="España / Cataluña">🇪🇸</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«Piquenbauer • Puro Sentimiento»</span>
+                                <h3 class="player-name">Gerard Piqué</h3>
+                                <span class="player-position">Defensa Central • 2008 - 2022</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">616</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">53</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">3</span>
+                                    <span class="stat-label">Champions</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">30</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Nací aquí y moriré aquí. He ganado todo lo que soñé con el club de mi vida.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 9: Hristo Stoichkov -->
+                    <article class="player-card" data-category="ataque" data-tilt>
+                        <div class="card-watermark-number">08</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge gold-badge">Balón de Oro 1994</div>
+                                <span class="country-flag" title="Bulgaria">🇧🇬</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«El Pistolero del Dream Team»</span>
+                                <h3 class="player-name">Hristo Stoichkov</h3>
+                                <span class="player-position">Delantero • 1990 - 1995 / 1996 - 1998</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">255</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">117</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">1</span>
+                                    <span class="stat-label">B. de Oro</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">14</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Para jugar en el Barça hay que tener carácter y orgullo. Esta camiseta se defiende a muerte.»
+                            </blockquote>
+                        </div>
+                    </article>
+
+                    <!-- Player 10: Sergio Busquets -->
+                    <article class="player-card" data-category="mediocampo masia" data-tilt>
+                        <div class="card-watermark-number">05</div>
+                        <div class="card-glass-body">
+                            <div class="card-top-row">
+                                <div class="player-badge masia-badge">El Pivote Perfecto</div>
+                                <span class="country-flag" title="España">🇪🇸</span>
+                            </div>
+
+                            <div class="player-identity">
+                                <span class="player-nickname">«Busi • La Brújula Silenciosa»</span>
+                                <h3 class="player-name">Sergio Busquets</h3>
+                                <span class="player-position">Pivote Defensivo • 2008 - 2023</span>
+                            </div>
+
+                            <div class="player-stats-grid">
+                                <div class="stat-box">
+                                    <span class="stat-value">722</span>
+                                    <span class="stat-label">Partidos</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">18</span>
+                                    <span class="stat-label">Goles</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">45</span>
+                                    <span class="stat-label">Asistencias</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value gold-stat">32</span>
+                                    <span class="stat-label">Títulos</span>
+                                </div>
+                            </div>
+
+                            <blockquote class="player-quote">
+                                «Ves el partido y no ves a Busquets. Ves a Busquets y ves todo el partido.» — Vicente del Bosque
+                            </blockquote>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================
+             5. PIZARRA TÁCTICA INTERACTIVA 4-3-3 (DREAM TEAM HISTÓRICO)
+             ================================================================= -->
+        <section id="alineacion" class="alineacion-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-fade">
+                    <span class="section-eyebrow">PIZARRA DIGITAL</span>
+                    <h2 class="section-heading">El XI Histórico Blaugrana</h2>
+                    <div class="gold-divider"></div>
+                    <p class="section-subtext">
+                        El 4-3-3 legendario que deslumbró al planeta. Haz clic en cada jugador para ver su rol táctico en el campo.
+                    </p>
+                </div>
+
+                <div class="tactical-board-wrapper reveal-fade">
+                    <!-- Football Pitch Graphic -->
+                    <div class="pitch-container" id="pitch-container">
+                        <div class="pitch-lines">
+                            <div class="center-circle"></div>
+                            <div class="center-line"></div>
+                            <div class="penalty-box top-box"></div>
+                            <div class="penalty-box bottom-box"></div>
+                        </div>
+
+                        <!-- 11 Players on Pitch -->
+                        <!-- GK -->
+                        <div class="pitch-node pos-gk" data-name="Víctor Valdés" data-dorsal="1" data-role="Portero de Élite y salida limpia de balón">
+                            <span class="node-num">1</span>
+                            <span class="node-label">Valdés</span>
+                        </div>
+
+                        <!-- DEF -->
+                        <div class="pitch-node pos-rb" data-name="Dani Alves" data-dorsal="2" data-role="Lateral profundo, socio letal de Messi">
+                            <span class="node-num">2</span>
+                            <span class="node-label">Alves</span>
+                        </div>
+                        <div class="pitch-node pos-rcb" data-name="Gerard Piqué" data-dorsal="3" data-role="Central elegante, salida de balón y juego aéreo">
+                            <span class="node-num">3</span>
+                            <span class="node-label">Piqué</span>
+                        </div>
+                        <div class="pitch-node pos-lcb" data-name="Carles Puyol" data-dorsal="5" data-role="Capitán eterno, contundencia y liderazgo">
+                            <span class="node-num">5</span>
+                            <span class="node-label">Puyol (C)</span>
+                        </div>
+                        <div class="pitch-node pos-lb" data-name="Jordi Alba" data-dorsal="18" data-role="Velocidad supersónica por el carril zurdo">
+                            <span class="node-num">18</span>
+                            <span class="node-label">J. Alba</span>
+                        </div>
+
+                        <!-- MID -->
+                        <div class="pitch-node pos-dm" data-name="Sergio Busquets" data-dorsal="5" data-role="Pivote único, pase a un toque y equilibrio táctico">
+                            <span class="node-num">5</span>
+                            <span class="node-label">Busquets</span>
+                        </div>
+                        <div class="pitch-node pos-rcm" data-name="Xavi Hernández" data-dorsal="6" data-role="El arquitecto, ritmo del juego y precisión milimétrica">
+                            <span class="node-num">6</span>
+                            <span class="node-label">Xavi</span>
+                        </div>
+                        <div class="pitch-node pos-lcm" data-name="Andrés Iniesta" data-dorsal="8" data-role="Magia pura, regate en una baldosa y clarividencia">
+                            <span class="node-num">8</span>
+                            <span class="node-label">Iniesta</span>
+                        </div>
+
+                        <!-- FWD -->
+                        <div class="pitch-node pos-rw" data-name="Lionel Messi" data-dorsal="10" data-role="El mejor de la historia, desborde, gol y creación absoluta">
+                            <span class="node-num">10</span>
+                            <span class="node-label">Messi</span>
+                        </div>
+                        <div class="pitch-node pos-cf" data-name="Johan Cruyff" data-dorsal="14" data-role="Falso 9 / Delantero total, movilidad y genialidad">
+                            <span class="node-num">14</span>
+                            <span class="node-label">Cruyff</span>
+                        </div>
+                        <div class="pitch-node pos-lw" data-name="Ronaldinho" data-dorsal="10" data-role="Extremo mágico, fantasía, elasticidad y sonrisa">
+                            <span class="node-num">10</span>
+                            <span class="node-label">Ronaldinho</span>
+                        </div>
+                    </div>
+
+                    <!-- Tactical Insight Panel -->
+                    <div class="tactical-info-card" id="tactical-info-card">
+                        <div class="info-card-header">
+                            <span class="role-badge" id="tactical-dorsal">#10</span>
+                            <h3 class="role-player-name" id="tactical-player-name">Lionel Messi</h3>
+                        </div>
+                        <p class="role-desc" id="tactical-player-desc">
+                            Haz clic sobre cualquier jugador en la pizarra para inspeccionar su rol táctico y contribución al sistema de juego blaugrana.
+                        </p>
+                        <div class="system-summary">
+                            <span class="summary-tag">SISTEMA: 4-3-3 CLÁSICO</span>
+                            <span class="summary-tag">ESTILO: FÚTBOL POSICIONAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================
+             6. VITRINA DE PALMARÉS (COUNT-UP ANIMATION)
+             ================================================================= -->
+        <section id="palmares" class="palmares-section section-padding">
+            <div class="container">
+                <div class="section-header text-center reveal-fade">
+                    <span class="section-eyebrow">LA VITRINA DE ORO</span>
+                    <h2 class="section-heading">Palmarés Incomparable</h2>
+                    <div class="gold-divider"></div>
+                    <p class="section-subtext">
+                        Más de un siglo acumulando las coronas más codiciadas del fútbol europeo y mundial.
+                    </p>
+                </div>
+
+                <div class="trophies-grid" id="trophies-grid">
+                    <!-- Trophy 1: Champions -->
+                    <div class="trophy-card reveal-fade">
+                        <div class="trophy-halo"></div>
+                        <div class="trophy-icon">🏆</div>
+                        <div class="trophy-count-wrapper">
+                            <span class="counter-number" data-target="5">0</span>
+                        </div>
+                        <h3 class="trophy-name">Champions League</h3>
+                        <p class="trophy-years">1992 • 2006 • 2009 • 2011 • 2015</p>
+                    </div>
+
+                    <!-- Trophy 2: Ligas -->
+                    <div class="trophy-card reveal-fade">
+                        <div class="trophy-halo"></div>
+                        <div class="trophy-icon">🥇</div>
+                        <div class="trophy-count-wrapper">
+                            <span class="counter-number" data-target="27">0</span>
+                        </div>
+                        <h3 class="trophy-name">Ligas de España</h3>
+                        <p class="trophy-years">Dominio absoluto del campeonato español</p>
+                    </div>
+
+                    <!-- Trophy 3: Copas del Rey -->
+                    <div class="trophy-card reveal-fade">
+                        <div class="trophy-halo"></div>
+                        <div class="trophy-icon">👑</div>
+                        <div class="trophy-count-wrapper">
+                            <span class="counter-number" data-target="31">0</span>
+                        </div>
+                        <h3 class="trophy-name">Copas del Rey</h3>
+                        <p class="trophy-years">Rey absoluto de Copas en España</p>
+                    </div>
+
+                    <!-- Trophy 4: Mundiales de Clubes -->
+                    <div class="trophy-card reveal-fade">
+                        <div class="trophy-halo"></div>
+                        <div class="trophy-icon">🌍</div>
+                        <div class="trophy-count-wrapper">
+                            <span class="counter-number" data-target="3">0</span>
+                        </div>
+                        <h3 class="trophy-name">Mundiales de Clubes</h3>
+                        <p class="trophy-years">2009 • 2011 • 2015 (Conquistando el mundo)</p>
+                    </div>
+                </div>
+
+                <!-- Epic Milestone Banner -->
+                <div class="milestone-banner reveal-fade">
+                    <div class="milestone-content">
+                        <span class="milestone-badge">HITO HISTÓRICO ÚNICO</span>
+                        <h3 class="milestone-title">EL SEXTETE DE 2009 & DOBLE TRIPLETE</h3>
+                        <p class="milestone-text">
+                            El FC Barcelona es el primer club en la historia del fútbol mundial en conquistar los 6 títulos oficiales posibles en un solo año natural (Copa, Liga, Champions, Supercopa de España, Supercopa de Europa y Mundial de Clubes).
+                        </p>
+                    </div>
+                    <div class="milestone-trophies-badge">
+                        <span>6 / 6 🏆</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================
+         7. FOOTER (MUSEO DIGITAL)
+         ================================================================= -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <div class="footer-logo">
+                        <span class="brand-title">FC BARCELONA</span>
+                        <span class="brand-motto">Més que un club</span>
+                    </div>
+                    <p class="footer-tagline">
+                        Tributo interactivo de alto rendimiento al legado inmortal del Fútbol Club Barcelona. Creado para hinchas y apasionados de la filosofía del fútbol total.
+                    </p>
+                </div>
+
+                <div class="footer-nav-col">
+                    <h4 class="footer-col-title">Secciones</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Inicio</a></li>
+                        <li><a href="#filosofia">Filosofía Táctica</a></li>
+                        <li><a href="#leyendas">Salón de Leyendas</a></li>
+                        <li><a href="#alineacion">Pizarra 4-3-3</a></li>
+                        <li><a href="#palmares">Vitrina de Trofeos</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-crest-col">
+                    <div class="styled-css-crest">
+                        <div class="crest-top">
+                            <div class="crest-cross">✚</div>
+                            <div class="crest-senyera">||||</div>
+                        </div>
+                        <div class="crest-middle-strip">FCB</div>
+                        <div class="crest-bottom">
+                            <div class="crest-stripes">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="crest-ball">⚽</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">
+                    © 2026 Museo Digital FC Barcelona. Desarrollado con HTML5 semántico, CSS3 moderno y Vanilla JavaScript.
+                </p>
+                <button id="scroll-to-top-btn" class="scroll-top-btn" title="Volver al inicio" aria-label="Volver arriba">
+                    <span>↑ Subir</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
